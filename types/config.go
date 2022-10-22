@@ -1,8 +1,7 @@
 package types
 
 type MLSConfig struct {
-  StflipAddress string `json:"stflip_address"`
-  StflipABI string `json:"stflip_abi"`
+  MLSAddress string `json:"stflip_address"`
   RebaserAddress string `json:"rebaser_address"`
   RebaserABI string `json:"rebaser_abi"`
   RebaserPK string `json:"rebaser_pk"`

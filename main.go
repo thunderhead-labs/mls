@@ -11,6 +11,7 @@ import (
 
   "github.com/thunderhead-labs/mls/models"
   "github.com/thunderhead-labs/mls/types"
+  "github.com/thunderhead-labs/mls/contracts"
   "github.com/Mandala/go-log"
 )
 
@@ -19,14 +20,12 @@ var (
 )
 
 func NewMLS(ctx context.Context, config *types.MLSConfig, db *sql.DB) *types.MLS {
-  // create mls state
-  count, err := models.States().Count(ctx, db)
+  primaryNode, err := ethclient.DialContext(ctx, config.PrimaryNode)
   if err != nil {
     logger.Fatal(err)
   }
-  logger.Info(fmt.Sprintf("count: %d", count))
 
-  primaryNode, err := ethclient.DialContext(ctx, config.PrimaryNode)
+  instance, err := contracts.NewMLS(config.MLSContract, primaryNode)
   if err != nil {
     logger.Fatal(err)
   }
@@ -35,6 +34,9 @@ func NewMLS(ctx context.Context, config *types.MLSConfig, db *sql.DB) *types.MLS
     Config: config,
     DB: db,
     PrimaryNode: primaryNode,
+    MLSContract: instance,
+    ctx: ctx,
+    logger: logger,
     // nil,
   }
 }
