@@ -23,11 +23,11 @@ import (
 
 // State is an object representing the database table.
 type State struct {
-	ID               int64 `boil:"id" json:"id" toml:"id" yaml:"id"`
-	Height           int64 `boil:"height" json:"height" toml:"height" yaml:"height"`
-	PrevRebaseFactor int64 `boil:"prev_rebase_factor" json:"prev_rebase_factor" toml:"prev_rebase_factor" yaml:"prev_rebase_factor"`
-	Underlying       int64 `boil:"underlying" json:"underlying" toml:"underlying" yaml:"underlying"`
-	Epoch            int64 `boil:"epoch" json:"epoch" toml:"epoch" yaml:"epoch"`
+	ID               int64  `boil:"id" json:"id" toml:"id" yaml:"id"`
+	Height           int64  `boil:"height" json:"height" toml:"height" yaml:"height"`
+	PrevRebaseFactor string `boil:"prev_rebase_factor" json:"prev_rebase_factor" toml:"prev_rebase_factor" yaml:"prev_rebase_factor"`
+	Underlying       string `boil:"underlying" json:"underlying" toml:"underlying" yaml:"underlying"`
+	Epoch            int64  `boil:"epoch" json:"epoch" toml:"epoch" yaml:"epoch"`
 
 	R *stateR `boil:"-" json:"-" toml:"-" yaml:"-"`
 	L stateL  `boil:"-" json:"-" toml:"-" yaml:"-"`
@@ -63,17 +63,40 @@ var StateTableColumns = struct {
 
 // Generated where
 
+type whereHelperstring struct{ field string }
+
+func (w whereHelperstring) EQ(x string) qm.QueryMod  { return qmhelper.Where(w.field, qmhelper.EQ, x) }
+func (w whereHelperstring) NEQ(x string) qm.QueryMod { return qmhelper.Where(w.field, qmhelper.NEQ, x) }
+func (w whereHelperstring) LT(x string) qm.QueryMod  { return qmhelper.Where(w.field, qmhelper.LT, x) }
+func (w whereHelperstring) LTE(x string) qm.QueryMod { return qmhelper.Where(w.field, qmhelper.LTE, x) }
+func (w whereHelperstring) GT(x string) qm.QueryMod  { return qmhelper.Where(w.field, qmhelper.GT, x) }
+func (w whereHelperstring) GTE(x string) qm.QueryMod { return qmhelper.Where(w.field, qmhelper.GTE, x) }
+func (w whereHelperstring) IN(slice []string) qm.QueryMod {
+	values := make([]interface{}, 0, len(slice))
+	for _, value := range slice {
+		values = append(values, value)
+	}
+	return qm.WhereIn(fmt.Sprintf("%s IN ?", w.field), values...)
+}
+func (w whereHelperstring) NIN(slice []string) qm.QueryMod {
+	values := make([]interface{}, 0, len(slice))
+	for _, value := range slice {
+		values = append(values, value)
+	}
+	return qm.WhereNotIn(fmt.Sprintf("%s NOT IN ?", w.field), values...)
+}
+
 var StateWhere = struct {
 	ID               whereHelperint64
 	Height           whereHelperint64
-	PrevRebaseFactor whereHelperint64
-	Underlying       whereHelperint64
+	PrevRebaseFactor whereHelperstring
+	Underlying       whereHelperstring
 	Epoch            whereHelperint64
 }{
 	ID:               whereHelperint64{field: "\"state\".\"id\""},
 	Height:           whereHelperint64{field: "\"state\".\"height\""},
-	PrevRebaseFactor: whereHelperint64{field: "\"state\".\"prev_rebase_factor\""},
-	Underlying:       whereHelperint64{field: "\"state\".\"underlying\""},
+	PrevRebaseFactor: whereHelperstring{field: "\"state\".\"prev_rebase_factor\""},
+	Underlying:       whereHelperstring{field: "\"state\".\"underlying\""},
 	Epoch:            whereHelperint64{field: "\"state\".\"epoch\""},
 }
 

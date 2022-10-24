@@ -1,6 +1,6 @@
 package types
 
 type Minter interface {
-  GetMints() error
-  ConfirmMints() error
+  GetMints(height int64) error
+  ConfirmMints(height int64) error
 }
