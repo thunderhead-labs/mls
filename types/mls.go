@@ -20,15 +20,18 @@ import (
 )
 
 type MLSConfig struct {
-  MLSAddress string `json:"stflip_address"`
-  RebaserAddress string `json:"rebaser_address"`
-  RebaserABI string `json:"rebaser_abi"`
-  RebaserPK string `json:"rebaser_pk"`
-  PrimaryNode string `json:"primary_node"`
-  SecondaryNode string `json:"secondary_node"`
-  RewardShare float64 `json:"reward_share"`
-  BurnerConfig interface{} `json:"burner_config"`
-  MinterConfig interface{} `json:"minter_config"`
+  MLSAddress string `json:"stflip_address"` // address of the main MLS contract (YamV3 fork, ../contracts/MLS.sol)
+  RebaserAddress string `json:"rebaser_address"` // address of the Rebaser contract (../contracts/Rebaser.sol
+  RebaserPK string `json:"rebaser_pk"` // private key of the rebaser (for signing transactions)
+  PrimaryNode string `json:"primary_node"` // primary node to query EVM chain information
+  SecondaryNode string `json:"secondary_node"` // secondary node to query EVM chain information (currently unused)
+  RewardShare float64 `json:"reward_share"` // percentage of rewards to split
+  EVMReorgProtection uint64 `json:"evm_reorg_protection"` // number of blocks before head that will be used as the latest block
+  OffchainReorgProtection uint64 `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
+  RebaseInterval uint64 `json:"rebase_interval"` // number of blocks between rebase events
+  BurnerConfig interface{} `json:"burner_config"` // custom config for the burner
+  MinterConfig interface{} `json:"minter_config"` // custom config for the minter
+  OracleConfig interface {} `json:"oracle_config"` // custom config for the oracle querying the balances of the 3rd party chain nodes
 }
 
 type MLS struct {
@@ -42,6 +45,7 @@ type MLS struct {
   Burner Burner
 }
 
+// create new MLS instance
 func NewMLS(ctx context.Context, config *MLSConfig, db *sql.DB, logger *log.Logger, minter Minter, burner Burner) *MLS {
   primaryNode, err := ethclient.DialContext(ctx, config.PrimaryNode)
   if err != nil {
@@ -100,6 +104,7 @@ func (m *MLS) InitializeState() {
   var epoch *big.Int = big.NewInt(0)
   eventSignature := []byte("Rebase(uint256,uint256,uint256)")
   eventHash := crypto.Keccak256Hash(eventSignature)
+
   // get the last setRebase event
   contractAddress := common.HexToAddress(m.Config.MLSAddress)
 
@@ -144,6 +149,49 @@ func (m *MLS) InitializeState() {
   err = state.Insert(m.Ctx, m.DB, boil.Infer())
   if err != nil {
     m.Logger.Fatal(err)
+  }
+}
+
+// main loop
+func (m *MLS) Start() {
+  state, err := models.States().One(m.Ctx, m.DB)
+  if err != nil {
+    m.Logger.Fatal(err)
+  }
+
+  m.Logger.Info(fmt.Sprintf("Starting MLS at epoch %d, prev_rebase_factor %s, underlying %s, height %d", state.Epoch, state.PrevRebaseFactor, state.Underlying, state.Height))
+
+  // start the minter
+  for {
+    // get latest chain height
+    height, err := m.PrimaryNode.BlockNumber(m.Ctx)
+    if err != nil {
+      m.Logger.Fatal(err)
+    }
+  
+    if int64(height - m.Config.EVMReorgProtection) > state.Height {
+      // these will update the state's underlying value to match
+      err := m.Minter.GetMints(height)
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
+
+      err = m.Minter.ConfirmMints(height)
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
+
+      err = m.Burner.GetBurns(height)
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
+
+      err = m.Burner.ConfirmBurns(height)
+      if err != nil {
+        m.Logger.Fatal(err)
+      } 
+    
+    }
   }
 }
 
