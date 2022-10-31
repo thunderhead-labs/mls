@@ -3,12 +3,15 @@ generate_models:
 	sqlite3 test.db < $(schema)
 	
 	printf '%s\n' '[sqlite3]' 'dbname="test.db"' > test.sqlboiler.toml
+	# save cat schema to a var
+	
+	printf 'package models \nconst Schema = "%s"' '$(shell cat $(schema))' > models/schema.go
 
 	sqlboiler --wipe --config test.sqlboiler.toml sqlite3
 
 	echo "Removing redundant files..."
 
-	rm test.sqlboiler.toml
+	# rm test.sqlboiler.toml
 	rm test.db
 
 compile_soldity:
