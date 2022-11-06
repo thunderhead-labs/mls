@@ -1,0 +1,30 @@
+package test
+
+import (
+  "testing" 
+)
+
+type TestLogger struct {
+  t *testing.T
+}
+
+func NewTestLogger(t *testing.T) *TestLogger {
+  return &TestLogger{t: t}
+}
+
+func (l *TestLogger) Info(args ...interface{}) {
+  l.t.Log(args...)
+}
+
+func (l *TestLogger) Debug(args ...interface{}) {
+  l.t.Log(args...)
+}
+
+func (l *TestLogger) Error(args ...interface{}) {
+  l.t.Error(args...)
+}
+
+func (l *TestLogger) Fatal(args ...interface{}) {
+  l.t.Fatal(args...)
+}
+

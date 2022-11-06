@@ -6,8 +6,6 @@ import (
   "math/big"
   "context"
 
-  "github.com/Mandala/go-log"
-
   "github.com/volatiletech/sqlboiler/v4/boil"
 
   mlsContract "github.com/thunderhead-labs/mls/contracts/mls"
@@ -17,6 +15,7 @@ import (
   "github.com/ethereum/go-ethereum/ethclient"
   "github.com/ethereum/go-ethereum/common"
   "github.com/ethereum/go-ethereum/crypto"
+  "github.com/ethereum/go-ethereum/accounts/abi/bind"
 )
 
 type MLSConfig struct {
@@ -40,13 +39,13 @@ type MLS struct {
   PrimaryNode *ethclient.Client
   MLSContract *mlsContract.MLS
   Ctx context.Context
-  Logger *log.Logger
+  Logger Logger
   Minter Minter
   Burner Burner
 }
 
 // create new MLS instance
-func NewMLS(ctx context.Context, config *MLSConfig, db *sql.DB, logger *log.Logger, minter Minter, burner Burner) *MLS {
+func NewMLS(ctx context.Context, config *MLSConfig, db *sql.DB, logger Logger, minter Minter, burner Burner) *MLS {
   primaryNode, err := ethclient.DialContext(ctx, config.PrimaryNode)
   if err != nil {
     logger.Fatal(err)
@@ -91,12 +90,18 @@ func (m *MLS) InitializeState() {
     m.Logger.Fatal(err)
   }
 
-  prev_rebase_factor, err := m.MLSContract.YamsScalingFactor(nil)
+  opts := &bind.CallOpts{
+    BlockNumber: big.NewInt(int64(height)),
+    From: common.HexToAddress("0x0000000000000000000000000000000000000000"),
+    Context: m.Ctx,
+  }
+
+  prev_rebase_factor, err := m.MLSContract.YamsScalingFactor(opts)
   if err != nil {
     m.Logger.Fatal(err)
   }
 
-  underlying, err := m.MLSContract.InitSupply(nil)
+  underlying, err := m.MLSContract.InitSupply(opts)
   if err != nil {
     m.Logger.Fatal(err)
   }
