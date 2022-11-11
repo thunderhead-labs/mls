@@ -28,6 +28,8 @@ type State struct {
 	PrevRebaseFactor string `boil:"prev_rebase_factor" json:"prev_rebase_factor" toml:"prev_rebase_factor" yaml:"prev_rebase_factor"`
 	Underlying       string `boil:"underlying" json:"underlying" toml:"underlying" yaml:"underlying"`
 	Epoch            int64  `boil:"epoch" json:"epoch" toml:"epoch" yaml:"epoch"`
+	PendingMints     int64  `boil:"pending_mints" json:"pending_mints" toml:"pending_mints" yaml:"pending_mints"`
+	PendingBurns     int64  `boil:"pending_burns" json:"pending_burns" toml:"pending_burns" yaml:"pending_burns"`
 
 	R *stateR `boil:"-" json:"-" toml:"-" yaml:"-"`
 	L stateL  `boil:"-" json:"-" toml:"-" yaml:"-"`
@@ -39,12 +41,16 @@ var StateColumns = struct {
 	PrevRebaseFactor string
 	Underlying       string
 	Epoch            string
+	PendingMints     string
+	PendingBurns     string
 }{
 	ID:               "id",
 	Height:           "height",
 	PrevRebaseFactor: "prev_rebase_factor",
 	Underlying:       "underlying",
 	Epoch:            "epoch",
+	PendingMints:     "pending_mints",
+	PendingBurns:     "pending_burns",
 }
 
 var StateTableColumns = struct {
@@ -53,12 +59,16 @@ var StateTableColumns = struct {
 	PrevRebaseFactor string
 	Underlying       string
 	Epoch            string
+	PendingMints     string
+	PendingBurns     string
 }{
 	ID:               "state.id",
 	Height:           "state.height",
 	PrevRebaseFactor: "state.prev_rebase_factor",
 	Underlying:       "state.underlying",
 	Epoch:            "state.epoch",
+	PendingMints:     "state.pending_mints",
+	PendingBurns:     "state.pending_burns",
 }
 
 // Generated where
@@ -92,12 +102,16 @@ var StateWhere = struct {
 	PrevRebaseFactor whereHelperstring
 	Underlying       whereHelperstring
 	Epoch            whereHelperint64
+	PendingMints     whereHelperint64
+	PendingBurns     whereHelperint64
 }{
 	ID:               whereHelperint64{field: "\"state\".\"id\""},
 	Height:           whereHelperint64{field: "\"state\".\"height\""},
 	PrevRebaseFactor: whereHelperstring{field: "\"state\".\"prev_rebase_factor\""},
 	Underlying:       whereHelperstring{field: "\"state\".\"underlying\""},
 	Epoch:            whereHelperint64{field: "\"state\".\"epoch\""},
+	PendingMints:     whereHelperint64{field: "\"state\".\"pending_mints\""},
+	PendingBurns:     whereHelperint64{field: "\"state\".\"pending_burns\""},
 }
 
 // StateRels is where relationship names are stored.
@@ -117,8 +131,8 @@ func (*stateR) NewStruct() *stateR {
 type stateL struct{}
 
 var (
-	stateAllColumns            = []string{"id", "height", "prev_rebase_factor", "underlying", "epoch"}
-	stateColumnsWithoutDefault = []string{"height", "prev_rebase_factor", "underlying", "epoch"}
+	stateAllColumns            = []string{"id", "height", "prev_rebase_factor", "underlying", "epoch", "pending_mints", "pending_burns"}
+	stateColumnsWithoutDefault = []string{"height", "prev_rebase_factor", "underlying", "epoch", "pending_mints", "pending_burns"}
 	stateColumnsWithDefault    = []string{"id"}
 	statePrimaryKeyColumns     = []string{"id"}
 	stateGeneratedColumns      = []string{"id"}

@@ -5,5 +5,5 @@ import (
 )
 
 type Oracle interface {
-  GetBalances(height int64) (*big.Int, error)
+  GetBalances(height uint64) (*big.Int, error)
 }

@@ -5,6 +5,7 @@ import (
   "database/sql"
   "math/big"
   "context"
+  "crypto/ecdsa"
 
   "github.com/volatiletech/sqlboiler/v4/boil"
 
@@ -28,9 +29,10 @@ type MLSConfig struct {
   EVMReorgProtection uint64 `json:"evm_reorg_protection"` // number of blocks before head that will be used as the latest block
   OffchainReorgProtection uint64 `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
   RebaseInterval uint64 `json:"rebase_interval"` // number of blocks between rebase events
-  BurnerConfig interface{} `json:"burner_config"` // custom config for the burner
-  MinterConfig interface{} `json:"minter_config"` // custom config for the minter
-  OracleConfig interface {} `json:"oracle_config"` // custom config for the oracle querying the balances of the 3rd party chain nodes
+  // TODO: is this really necessary?
+  // BurnerConfig interface{} `json:"burner_config"` // custom config for the burner
+  // MinterConfig interface{} `json:"minter_config"` // custom config for the minter
+  // OracleConfig interface {} `json:"oracle_config"` // custom config for the oracle querying the balances of the 3rd party chain nodes
 }
 
 type MLS struct {
@@ -42,10 +44,12 @@ type MLS struct {
   Logger Logger
   Minter Minter
   Burner Burner
+  Oracle Oracle
+  RebaserKey *ecdsa.PrivateKey
 }
 
 // create new MLS instance
-func NewMLS(ctx context.Context, config *MLSConfig, db *sql.DB, logger Logger, minter Minter, burner Burner) *MLS {
+func NewMLS(ctx context.Context, config *MLSConfig, db *sql.DB, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS {
   primaryNode, err := ethclient.DialContext(ctx, config.PrimaryNode)
   if err != nil {
     logger.Fatal(err)
@@ -57,6 +61,8 @@ func NewMLS(ctx context.Context, config *MLSConfig, db *sql.DB, logger Logger, m
     logger.Fatal(err)
   }
 
+  rebaserKey := crypto.ToECDSAUnsafe(common.FromHex(config.RebaserPK))
+
   return &MLS{
     Config: config,
     DB: db,
@@ -66,7 +72,8 @@ func NewMLS(ctx context.Context, config *MLSConfig, db *sql.DB, logger Logger, m
     Logger: logger,
     Minter: minter,
     Burner: burner,
-    // nil,
+    Oracle: oracle,
+    RebaserKey: rebaserKey,
   }
 }
 
@@ -200,3 +207,86 @@ func (m *MLS) Start() {
   }
 }
 
+func (m *MLS) Rebase(height uint64) error {
+  err := m.Minter.GetMints(height)
+  if err != nil {
+    return err
+  }
+
+  err = m.Minter.ConfirmMints(height)
+  if err != nil {
+    return err
+  }
+
+  err = m.Burner.GetBurns(height)
+  if err != nil {
+    return err
+  }
+
+  err = m.Burner.ConfirmBurns(height)
+  if err != nil {
+    return err
+  }
+
+  offChainBalance, err := m.Oracle.GetBalances(height)
+  if err != nil {
+    return err
+  }
+
+  state, err := models.States().One(m.Ctx, m.DB)
+  if err != nil {
+    return err
+  }
+
+  contractUnderlying, err := m.MLSContract.InitSupply(&bind.CallOpts{
+    BlockNumber: big.NewInt(int64(height)),
+    From: common.HexToAddress("0x0000000000000000000000000000000000000000"),
+    Context: m.Ctx,
+  })
+  if err != nil {
+    return err
+  }
+
+  internalDecimals, err := m.MLSContract.InternalDecimals(&bind.CallOpts{
+    BlockNumber: big.NewInt(int64(height)),
+    From: common.HexToAddress("0x0000000000000000000000000000000000000000"),
+    Context: m.Ctx,
+  })
+  if err != nil {
+    return err
+  }
+
+  // TODO: verify contract underlying matches state underlying
+  // investigate whther uint64 is enough for this
+
+  pendingMints := big.NewInt(state.PendingMints)
+  pendingBurns := big.NewInt(state.PendingBurns)
+  // calculate (offChainBalance + pendingMints - pendingBurns) * internalDecimals / contractUnderlying
+  newRebaseFactor := big.NewInt(0)
+  newRebaseFactor.Add(offChainBalance, pendingMints)
+  newRebaseFactor.Sub(newRebaseFactor, pendingBurns)
+  newRebaseFactor.Mul(newRebaseFactor, internalDecimals)
+  newRebaseFactor.Div(newRebaseFactor, contractUnderlying)
+
+  // TODO: implement chain id
+  auth := bind.NewKeyedTransactor(m.RebaserKey)
+  auth.Context = m.Ctx
+
+  // TODO: think about nonces
+  // TODO: use seperate rebaser contract
+
+  tx, err := m.MLSContract.SetRebase(auth, newRebaseFactor, big.NewInt(state.Epoch))
+  if err != nil {
+    return err
+  }
+
+  // wait for transaction to be mined
+  _, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+  if err != nil {
+    return err
+  }
+
+  m.Logger.Info(fmt.Sprintf("Rebased to %d, tx %s, height %d", newRebaseFactor, tx.Hash().String(), height))
+
+  return nil
+}

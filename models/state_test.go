@@ -568,7 +568,7 @@ func testStatesSelect(t *testing.T) {
 }
 
 var (
-	stateDBTypes = map[string]string{`ID`: `INTEGER`, `Height`: `INTEGER`, `PrevRebaseFactor`: `TEXT`, `Underlying`: `TEXT`, `Epoch`: `INTEGER`}
+	stateDBTypes = map[string]string{`ID`: `INTEGER`, `Height`: `INTEGER`, `PrevRebaseFactor`: `TEXT`, `Underlying`: `TEXT`, `Epoch`: `INTEGER`, `PendingMints`: `INTEGER`, `PendingBurns`: `INTEGER`}
 	_            = bytes.MinRead
 )
 

@@ -8,6 +8,7 @@ import (
   "path/filepath"
   "testing"
   "os"
+  "encoding/hex"
 
   // rebaserContract "github.com/thunderhead-labs/mls/contracts/rebaser"
   mlsContract "github.com/thunderhead-labs/mls/contracts/mls"
@@ -46,7 +47,7 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
   return mlsAddress, common.Address{}, nil
 }
 
-func CreateTestMLS(t *testing.T, ctx context.Context) (*mTypes.MLS, error) {
+func CreateTestMLS(t *testing.T, ctx context.Context, mlsConfig mTypes.MLSConfig, minterConfig MinterConfig, burnerConfig BurnerConfig, oracleConfig OracleConfig) (*mTypes.MLS, error) {
   // log to testing output
   logger := NewTestLogger(t)
 
@@ -58,11 +59,15 @@ func CreateTestMLS(t *testing.T, ctx context.Context) (*mTypes.MLS, error) {
   IPCPath := filepath.Join(tempDir, "geth.ipc")
 
   // wait for IPC to be available
-  for _, _ = range []int{1, 2, 3, 4, 5} {
+  for i, _ := range []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10} {
     _, err := os.Stat(IPCPath)
     if err == nil {
       break
     }
+    if i == 10 {
+      return nil, err
+    }
+
     time.Sleep(1 * time.Second)
   }
 
@@ -91,20 +96,16 @@ func CreateTestMLS(t *testing.T, ctx context.Context) (*mTypes.MLS, error) {
     return nil, err
   }
 
-  if err != nil {
-    return nil, err
-  }
+  minter := NewMinter(nil, &minterConfig)
+  burner := NewBurner(nil, &burnerConfig)
+  oracle := NewOracle(nil, &oracleConfig)
 
-  config := &mTypes.MLSConfig{
-    MLSAddress: MLSAddress.Hex(),
-    RebaserAddress: RebaserAddress.Hex(),
-    RebaserPK: "0x0000000000000000000000000000000000000000000000000000000000000001",
-    PrimaryNode: IPCPath,
-    SecondaryNode: "",
-    RewardShare: 0.5,
-  }
-
-  m := mTypes.NewMLS(ctx, config, db, logger, nil, nil)
+  mlsConfig.MLSAddress = MLSAddress.Hex()
+  mlsConfig.RebaserAddress = RebaserAddress.Hex()
+  mlsConfig.RebaserPK = "0x" + hex.EncodeToString(rebaserKey.D.Bytes())
+  mlsConfig.PrimaryNode = IPCPath
+  
+  m := mTypes.NewMLS(ctx, mlsConfig, db, logger, minter, burner, oracle)
 
   return m, nil
 }
