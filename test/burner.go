@@ -23,12 +23,12 @@ func NewBurner(mls *mTypes.MLS, config *BurnerConfig) *TestBurner {
 }
 
 func (b *TestBurner) GetBurns(height uint64) error {
-  state, err := models.State().One(b.MLS.Ctx, b.MLS.DB)
+  state, err := models.States().One(b.MLS.Ctx, b.MLS.DB)
   if err != nil {
     return err
   }
 
-  state.PendingBurns = height*uint64(b.BurnerConfig.BurnedPerBlock)
+  state.PendingBurns = int64(height*uint64(b.BurnerConfig.BurnedPerBlock))
 
   _, err = state.Update(b.MLS.Ctx, b.MLS.DB, boil.Whitelist("pending_burns"))
   if err != nil {

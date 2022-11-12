@@ -11,14 +11,13 @@ func TestMain(t *testing.T) {
   defer cancel()
 
   mlsConfig := mTypes.MLSConfig{
-    MLSAddress: common.Address{},
-    RebaserAddress: common.Address{},
-    RebaserPK: common.Address{},
-    PrimaryNode: nil,
-    SecondaryNode: nil,
+    MLSAddress: "",
+    RebaserAddress: "",
+    RebaserPK: "",
+    PrimaryNode: "",
+    SecondaryNode: "",
     RewardShare: 0,
     EVMReorgProtection: 0,
-    OffChainReorgProtection: 0,
     RebaseInterval: 0,
   }
 

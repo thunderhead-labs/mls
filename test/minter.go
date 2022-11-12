@@ -23,12 +23,12 @@ func NewMinter(mls *mTypes.MLS, config *MinterConfig) *TestMinter {
 }
 
 func (m *TestMinter) GetMints(height uint64) error {
-  state, err := models.State().One(m.MLS.Ctx, m.MLS.DB)
+  state, err := models.States().One(m.MLS.Ctx, m.MLS.DB)
   if err != nil {
     return err
   }
 
-  state.PendingMints = height*uint64(m.MinterConfig.MintedPerBlock)
+  state.PendingMints = int64(height*uint64(m.MinterConfig.MintedPerBlock))
 
   _, err = state.Update(m.MLS.Ctx, m.MLS.DB, boil.Whitelist("pending_mints"))
   if err != nil {

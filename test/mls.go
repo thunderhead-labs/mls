@@ -105,7 +105,11 @@ func CreateTestMLS(t *testing.T, ctx context.Context, mlsConfig mTypes.MLSConfig
   mlsConfig.RebaserPK = "0x" + hex.EncodeToString(rebaserKey.D.Bytes())
   mlsConfig.PrimaryNode = IPCPath
   
-  m := mTypes.NewMLS(ctx, mlsConfig, db, logger, minter, burner, oracle)
+  m := mTypes.NewMLS(ctx, &mlsConfig, db, logger, minter, burner, oracle)
+
+  minter.MLS = m
+  burner.MLS = m
+  oracle.MLS = m
 
   return m, nil
 }

@@ -3,9 +3,7 @@ package test
 import (
   "math/big"
 
-  "github.com/thunderhead-labs/mls/models"
   mTypes "github.com/thunderhead-labs/mls/types"
-  "github.com/volatiletech/sqlboiler/v4/boil"
 )
 
 type OracleConfig struct {
@@ -17,13 +15,13 @@ type TestOracle struct {
   OracleConfig *OracleConfig
 }
 
-func NewOracle(mls *mTypes.MLS, config *OracleConfig) (*TestOracle, error) {
+func NewOracle(mls *mTypes.MLS, config *OracleConfig) (*TestOracle) {
   return &TestOracle{
     MLS: mls,
     OracleConfig: config,
-  }, nil
+  }
 }
 
-func (o *TestOracle) GetBalances(height int64) (*big.Int, error) {
-  return big.NewInt(height*o.OracleConfig.CreatedPerBlock), nil
+func (o *TestOracle) GetBalances(height uint64) (*big.Int, error) {
+  return big.NewInt(int64(height) * o.OracleConfig.CreatedPerBlock), nil
 }
