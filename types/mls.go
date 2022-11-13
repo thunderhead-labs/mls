@@ -183,26 +183,7 @@ func (m *MLS) Start() {
   
     if int64(height - m.Config.EVMReorgProtection) > state.Height {
       // these will update the state's underlying value to match
-      err := m.Minter.GetMints(height)
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
-
-      err = m.Minter.ConfirmMints(height)
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
-
-      err = m.Burner.GetBurns(height)
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
-
-      err = m.Burner.ConfirmBurns(height)
-      if err != nil {
-        m.Logger.Fatal(err)
-      } 
-    
+      m.Rebase(height)
     }
   }
 }
@@ -244,7 +225,13 @@ func (m *MLS) Rebase(height uint64) error {
     Context: m.Ctx,
   })
   if err != nil {
+    m.Logger.Info("Error getting contract underlying")
     return err
+  }
+
+  if contractUnderlying.Int64() == 0 {
+    m.Logger.Info("Contract underlying is 0, skipping rebase")
+    return nil
   }
 
   internalDecimals, err := m.MLSContract.InternalDecimals(&bind.CallOpts{
@@ -256,17 +243,31 @@ func (m *MLS) Rebase(height uint64) error {
     return err
   }
 
-  // TODO: verify contract underlying matches state underlying
-  // investigate whther uint64 is enough for this
+  base, err := m.MLSContract.BASE(&bind.CallOpts{
+    BlockNumber: big.NewInt(int64(height)),
+    Context: m.Ctx,
+  })
+  if err != nil {
+    return err
+  }
 
-  pendingMints := big.NewInt(state.PendingMints)
-  pendingBurns := big.NewInt(state.PendingBurns)
+  f := new(big.Int)
+  f.Div(internalDecimals, base)
+
+  // TODO: verify contract underlying matches state underlying
+
+  pendingMints, _ := new(big.Int).SetString(state.PendingMints, 10)
+  pendingBurns, _ := new(big.Int).SetString(state.PendingBurns, 10)
+
   // calculate (offChainBalance + pendingMints - pendingBurns) * internalDecimals / contractUnderlying
   newRebaseFactor := big.NewInt(0)
   newRebaseFactor.Add(offChainBalance, pendingMints)
   newRebaseFactor.Sub(newRebaseFactor, pendingBurns)
   newRebaseFactor.Mul(newRebaseFactor, internalDecimals)
+  m.Logger.Info("newRebaseFactor", "newRebaseFactor", newRebaseFactor)
   newRebaseFactor.Div(newRebaseFactor, contractUnderlying)
+
+  m.Logger.Info(fmt.Sprintf("Rebasing with epoch %d, prev_rebase_factor %s, underlying %s, contractUnderlying %s, pendingMints %s, pendingBurns %s, newRebaseFactor %s, height %d", state.Epoch, state.PrevRebaseFactor, state.Underlying, contractUnderlying, pendingMints.String(), pendingBurns.String(), newRebaseFactor.String(), height))
 
   // TODO: implement chain id
   auth := bind.NewKeyedTransactor(m.RebaserKey)
@@ -275,7 +276,7 @@ func (m *MLS) Rebase(height uint64) error {
   // TODO: think about nonces
   // TODO: use seperate rebaser contract
 
-  tx, err := m.MLSContract.SetRebase(auth, newRebaseFactor, big.NewInt(state.Epoch))
+  tx, err := m.MLSContract.SetRebase(auth, big.NewInt(state.Epoch), newRebaseFactor)
   if err != nil {
     return err
   }
