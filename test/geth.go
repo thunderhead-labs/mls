@@ -62,7 +62,7 @@ func StartTestGethNode(ctx context.Context) error {
       ConstantinopleBlock: big.NewInt(0),
       PetersburgBlock:     big.NewInt(0),
       BerlinBlock:         big.NewInt(0),
-      Clique:              &params.CliqueConfig{Period: 5, Epoch: 30000},
+      Clique:              &params.CliqueConfig{Period: 2, Epoch: 15000},
     },
     Difficulty:          big.NewInt(1),
     GasLimit:            8000000000000000000,
@@ -109,7 +109,8 @@ func StartTestGethNode(ctx context.Context) error {
     return err
   }
 
-  cmd = exec.CommandContext(ctx, "geth", "--datadir", tempDir, "--networkid", "12345", "--unlock", crypto.PubkeyToAddress(rebaserKey.PublicKey).Hex(), "--mine", "--allow-insecure-unlock", "--password", passwordFilePath)
+  cmd = exec.CommandContext(ctx, "geth", "--datadir", tempDir, "--networkid", "12345", "--unlock", crypto.PubkeyToAddress(rebaserKey.PublicKey).Hex(), "--mine", "--allow-insecure-unlock", "--password", passwordFilePath, "--rpc", "--rpcaddr", "0.0.0.0", "--rpcport", "8545", "--rpccorsdomain", "https://remix.ethereum.org")
+
   cmd.Stdout = os.Stdout
   cmd.Stderr = os.Stderr
   err = cmd.Start()

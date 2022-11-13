@@ -4,6 +4,10 @@ import (
   mTypes "github.com/thunderhead-labs/mls/types"
   "testing"
   "context"
+  "math/big"
+
+  "github.com/ethereum/go-ethereum/common"
+  "github.com/ethereum/go-ethereum/accounts/abi/bind"
 )
 
 func TestMain(t *testing.T) {
@@ -23,15 +27,15 @@ func TestMain(t *testing.T) {
 
   // in theory, it should rebase by +40 units every block
   burnerConfig := BurnerConfig{
-    BurnedPerBlock: 10,
+    BurnedPerBlock: new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil),
   }
 
   minterConfig := MinterConfig{
-    MintedPerBlock: 20,
+    MintedPerBlock: new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil),
   }
 
   oracleConfig := OracleConfig{
-    CreatedPerBlock: 30,
+    CreatedPerBlock: new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil),
   }
 
   m, err := CreateTestMLS(t, ctx, mlsConfig, minterConfig, burnerConfig, oracleConfig)
@@ -43,7 +47,55 @@ func TestMain(t *testing.T) {
     m.InitializeState()
   })
 
-  t.Run("TestRebase", func(t *testing.T) {
-    m.Rebase(1)
+  a := t.Run("TestRebase", func(t *testing.T) {
+    auth := bind.NewKeyedTransactor(m.RebaserKey)
+    auth.Context = m.Ctx
+
+    tx, err := m.MLSContract.SetMinter(auth, common.HexToAddress(m.Config.RebaserAddress))
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    a := new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil), big.NewInt(500))
+    tx, err = m.MLSContract.Mint(auth, common.HexToAddress("0x0000000000000000000000000000000000000000"), a)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    _, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    currentBlock, err := m.PrimaryNode.BlockNumber(ctx)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    err = m.Rebase(currentBlock)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    balance, err := m.MLSContract.BalanceOf(nil, common.HexToAddress("0x0000000000000000000000000000000000000000"))
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    // correctBalance := (minterConfig.MintedPerBlock - burnerConfig.BurnedPerBlock + oracleConfig.CreatedPerBlock) * int64(currentBlock)
+    correctBalance := new(big.Int).Mul(new(big.Int).Add(new(big.Int).Sub(minterConfig.MintedPerBlock, burnerConfig.BurnedPerBlock), oracleConfig.CreatedPerBlock), new(big.Int).SetUint64(currentBlock))
+
+    if balance.Cmp(correctBalance) != 0 {
+      t.Fatalf("Incorrect balance: %d, should be: %d", balance, correctBalance)
+    } 
   })
+
+  // wait for previous test to finish
+  for !a {
+  }
+  t.Run("TestMainLoop", func(t *testing.T) {
+    m.Start()
+  })
+
+  return
 }

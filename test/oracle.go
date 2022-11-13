@@ -7,7 +7,7 @@ import (
 )
 
 type OracleConfig struct {
-  CreatedPerBlock int64
+  CreatedPerBlock *big.Int
 }
 
 type TestOracle struct {
@@ -23,5 +23,6 @@ func NewOracle(mls *mTypes.MLS, config *OracleConfig) (*TestOracle) {
 }
 
 func (o *TestOracle) GetBalances(height uint64) (*big.Int, error) {
-  return big.NewInt(int64(height) * o.OracleConfig.CreatedPerBlock), nil
+  h := new(big.Int).SetUint64(height)
+  return new(big.Int).Mul(h, o.OracleConfig.CreatedPerBlock), nil
 }

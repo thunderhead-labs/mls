@@ -33,12 +33,23 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
 //
   // fmt.Println("rebaser address", rebaserAddress.Hex())
   // deploy mls contract
-  mlsAddress, tx, _, err := mlsContract.DeployMLS(bind.NewKeyedTransactor(rebaserKey), client)
+  mlsAddress, tx, mlsContract, err := mlsContract.DeployMLS(bind.NewKeyedTransactor(rebaserKey), client)
   if err != nil {
     return common.Address{}, common.Address{}, err
   }
 
-  // wait for the transaction to be mined
+  _, err = bind.WaitMined(context.Background(), client, tx)
+  if err != nil {
+    return common.Address{}, common.Address{}, err
+  }
+
+  auth := bind.NewKeyedTransactor(rebaserKey)
+
+  tx, err = mlsContract.Initialize(auth, "test", "test", 18) 
+  if err != nil {
+    return common.Address{}, common.Address{}, err
+  }
+
   _, err = bind.WaitMined(context.Background(), client, tx)
   if err != nil {
     return common.Address{}, common.Address{}, err
