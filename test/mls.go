@@ -6,7 +6,6 @@ import (
   _ "github.com/mattn/go-sqlite3"
   "time"
   "path/filepath"
-  "testing"
   "os"
   "encoding/hex"
 
@@ -25,7 +24,7 @@ import (
 func InitializeTestContracts(client *ethclient.Client) (common.Address, common.Address, error) {
   // TODO: figure out why this is not working (gas exceed allowance)
 
-  // rebaserAddress, _, _, err := rebaserContract.DeployRebaser(bind.NewKeyedTransactor(rebaserKey), client, crypto.PubkeyToAddress(rebaserKey.PublicKey), crypto.PubkeyToAddress(rebaserKey.PublicKey), crypto.PubkeyToAddress(rebaserKey.PublicKey))
+  // rebaserAddress, _, _, err := rebaserContract.DeployRebaser(bind.NewKeyedTransactor(RebaserKey), client, crypto.PubkeyToAddress(rebaserKey.PublicKey), crypto.PubkeyToAddress(rebaserKey.PublicKey), crypto.PubkeyToAddress(rebaserKey.PublicKey))
   // if err != nil {
     // fmt.Println("cannot deploy rebaser")
     // return common.Address{}, common.Address{}, err
@@ -33,7 +32,7 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
 //
   // fmt.Println("rebaser address", rebaserAddress.Hex())
   // deploy mls contract
-  mlsAddress, tx, mlsContract, err := mlsContract.DeployMLS(bind.NewKeyedTransactor(rebaserKey), client)
+  mlsAddress, tx, mlsContract, err := mlsContract.DeployMLS(bind.NewKeyedTransactor(RebaserKey), client)
   if err != nil {
     return common.Address{}, common.Address{}, err
   }
@@ -43,7 +42,7 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
     return common.Address{}, common.Address{}, err
   }
 
-  auth := bind.NewKeyedTransactor(rebaserKey)
+  auth := bind.NewKeyedTransactor(RebaserKey)
 
   tx, err = mlsContract.Initialize(auth, "test", "test", 18) 
   if err != nil {
@@ -58,16 +57,26 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
   return mlsAddress, common.Address{}, nil
 }
 
-func CreateTestMLS(t *testing.T, ctx context.Context, mlsConfig mTypes.MLSConfig, minterConfig MinterConfig, burnerConfig BurnerConfig, oracleConfig OracleConfig) (*mTypes.MLS, error) {
-  // log to testing output
-  logger := NewTestLogger(t)
+// SetupTestMLS sets up the environment to create an MLS (geth node, initialize contracts, create a database)
+func SetupTestMLSEnvironment(ctx context.Context) (*mTypes.MLSConfig, error) {
+  mlsConfig := mTypes.MLSConfig{
+    DBPath: "",
+    MLSAddress: "",
+    RebaserAddress: "",
+    RebaserPK: "",
+    PrimaryNode: "",
+    SecondaryNode: "",
+    RewardShare: 0,
+    EVMReorgProtection: 0,
+    RebaseInterval: 1, // rebase every block
+  }
 
   err := StartTestGethNode(ctx)
   if err != nil {
     return nil, err
   }
 
-  IPCPath := filepath.Join(tempDir, "geth.ipc")
+  IPCPath := filepath.Join(TempDir, "geth.ipc")
 
   // wait for IPC to be available
   for i, _ := range []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10} {
@@ -82,7 +91,7 @@ func CreateTestMLS(t *testing.T, ctx context.Context, mlsConfig mTypes.MLSConfig
     time.Sleep(1 * time.Second)
   }
 
-  dbPath := filepath.Join(tempDir, "mls.db")
+  dbPath := filepath.Join(TempDir, "mls.db")
   db, err := sql.Open("sqlite3", dbPath)
   if err != nil {
     return nil, err
@@ -100,27 +109,16 @@ func CreateTestMLS(t *testing.T, ctx context.Context, mlsConfig mTypes.MLSConfig
     return nil, err
   }
 
-  time.Sleep(5 * time.Second)
-
   MLSAddress, RebaserAddress, err := InitializeTestContracts(node)
   if err != nil {
     return nil, err
   }
 
-  minter := NewMinter(nil, &minterConfig)
-  burner := NewBurner(nil, &burnerConfig)
-  oracle := NewOracle(nil, &oracleConfig)
-
   mlsConfig.MLSAddress = MLSAddress.Hex()
   mlsConfig.RebaserAddress = RebaserAddress.Hex()
-  mlsConfig.RebaserPK = "0x" + hex.EncodeToString(rebaserKey.D.Bytes())
+  mlsConfig.RebaserPK = "0x" + hex.EncodeToString(RebaserKey.D.Bytes())
   mlsConfig.PrimaryNode = IPCPath
+  mlsConfig.DBPath = dbPath
   
-  m := mTypes.NewMLS(ctx, &mlsConfig, db, logger, minter, burner, oracle)
-
-  minter.MLS = m
-  burner.MLS = m
-  oracle.MLS = m
-
-  return m, nil
+  return &mlsConfig, nil
 }

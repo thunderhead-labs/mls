@@ -18,8 +18,8 @@ import (
 )
 
 var (
-  rebaserKey, _ = crypto.HexToECDSA("0000000000000000000000000000000000000000000000000000000000000001")
-  tempDir, _ = filepath.Abs("./.mls-tmp")
+  RebaserKey, _ = crypto.HexToECDSA("0000000000000000000000000000000000000000000000000000000000000001")
+  TempDir, _ = filepath.Abs("./.mls-tmp")
 )
 
 func MarshalGenesis(genesis *core.Genesis) ([]byte, error) {
@@ -47,9 +47,9 @@ func MarshalGenesis(genesis *core.Genesis) ([]byte, error) {
 // start a geth node for localnet
 func StartTestGethNode(ctx context.Context) error {
   // delete directory
-  os.RemoveAll(tempDir)
+  os.RemoveAll(TempDir)
 
-  err := os.MkdirAll(tempDir, 0755)
+  err := os.MkdirAll(TempDir, 0755)
 
   genesis := core.Genesis{
     Config: &params.ChainConfig{
@@ -66,34 +66,34 @@ func StartTestGethNode(ctx context.Context) error {
     },
     Difficulty:          big.NewInt(1),
     GasLimit:            8000000000000000000,
-    ExtraData:           []byte(fmt.Sprintf("0x0000000000000000000000000000000000000000000000000000000000000000%s0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", crypto.PubkeyToAddress(rebaserKey.PublicKey).Hex()[2:])),
+    ExtraData:           []byte(fmt.Sprintf("0x0000000000000000000000000000000000000000000000000000000000000000%s0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", crypto.PubkeyToAddress(RebaserKey.PublicKey).Hex()[2:])),
     Alloc: core.GenesisAlloc{
-      crypto.PubkeyToAddress(rebaserKey.PublicKey): {Balance: big.NewInt(1000000000000000000)},
+      crypto.PubkeyToAddress(RebaserKey.PublicKey): {Balance: big.NewInt(1000000000000000000)},
     },
   }
 
   genesisBytes, err := MarshalGenesis(&genesis)
-  genesisFilePath := filepath.Join(tempDir, "genesis.json")
+  genesisFilePath := filepath.Join(TempDir, "genesis.json")
   err = os.WriteFile(genesisFilePath, genesisBytes, 0644)
   if err != nil {
     return err
   }
 
   // create empty password file
-  passwordFilePath := filepath.Join(tempDir, "password.txt")
+  passwordFilePath := filepath.Join(TempDir, "password.txt")
   err = os.WriteFile(passwordFilePath, []byte(""), 0644)
   if err != nil {
     return err
   }
 
-  k := hex.EncodeToString(crypto.FromECDSA(rebaserKey))
-  privKeyFilePath := filepath.Join(tempDir, "privkey.txt")
+  k := hex.EncodeToString(crypto.FromECDSA(RebaserKey))
+  privKeyFilePath := filepath.Join(TempDir, "privkey.txt")
   err = os.WriteFile(privKeyFilePath, []byte(k), 0644)
   if err != nil {
     return err
   }
 
-  cmd := exec.Command("geth", "account", "import", privKeyFilePath, "--datadir", tempDir, "--password", passwordFilePath)
+  cmd := exec.Command("geth", "account", "import", privKeyFilePath, "--datadir", TempDir, "--password", passwordFilePath)
   cmd.Stdout = os.Stdout
   cmd.Stderr = os.Stderr
   err = cmd.Run()
@@ -101,7 +101,7 @@ func StartTestGethNode(ctx context.Context) error {
     return err
   }
 
-  cmd = exec.Command("geth", "init", "--datadir", tempDir, genesisFilePath)
+  cmd = exec.Command("geth", "init", "--datadir", TempDir, genesisFilePath)
   cmd.Stdout = os.Stdout
   cmd.Stderr = os.Stderr
   err = cmd.Run()
@@ -109,7 +109,7 @@ func StartTestGethNode(ctx context.Context) error {
     return err
   }
 
-  cmd = exec.CommandContext(ctx, "geth", "--datadir", tempDir, "--networkid", "12345", "--unlock", crypto.PubkeyToAddress(rebaserKey.PublicKey).Hex(), "--mine", "--allow-insecure-unlock", "--password", passwordFilePath, "--rpc", "--rpcaddr", "0.0.0.0", "--rpcport", "8545", "--rpccorsdomain", "https://remix.ethereum.org")
+  cmd = exec.CommandContext(ctx, "geth", "--datadir", TempDir, "--networkid", "12345", "--unlock", crypto.PubkeyToAddress(RebaserKey.PublicKey).Hex(), "--mine", "--allow-insecure-unlock", "--password", passwordFilePath, "--rpc", "--rpcaddr", "0.0.0.0", "--rpcport", "8545", "--rpccorsdomain", "https://remix.ethereum.org")
 
   cmd.Stdout = os.Stdout
   cmd.Stderr = os.Stderr
@@ -120,7 +120,7 @@ func StartTestGethNode(ctx context.Context) error {
 
   go func() {
     <-ctx.Done()
-    os.RemoveAll(tempDir)
+    os.RemoveAll(TempDir)
     cmd.Process.Kill()
   }()
 

@@ -14,17 +14,6 @@ func TestMain(t *testing.T) {
   ctx, cancel := context.WithCancel(context.Background())
   defer cancel()
 
-  mlsConfig := mTypes.MLSConfig{
-    MLSAddress: "",
-    RebaserAddress: "",
-    RebaserPK: "",
-    PrimaryNode: "",
-    SecondaryNode: "",
-    RewardShare: 0,
-    EVMReorgProtection: 0,
-    RebaseInterval: 0,
-  }
-
   // in theory, it should rebase by +40 units every block
   burnerConfig := BurnerConfig{
     BurnedPerBlock: new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil),
@@ -38,10 +27,21 @@ func TestMain(t *testing.T) {
     CreatedPerBlock: new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil),
   }
 
-  m, err := CreateTestMLS(t, ctx, mlsConfig, minterConfig, burnerConfig, oracleConfig)
+  minter := NewMinter(nil, &minterConfig)
+  burner := NewBurner(nil, &burnerConfig)
+  oracle := NewOracle(nil, &oracleConfig)
+
+  config, err := SetupTestMLSEnvironment(ctx)
   if err != nil {
     t.Fatal(err)
   }
+
+  logger := NewTestLogger(t)
+  m := mTypes.NewMLS(ctx, config, logger, minter, burner, oracle)
+
+  minter.MLS = m
+  burner.MLS = m
+  oracle.MLS = m
 
   t.Run("TestInit", func(t *testing.T) {
     m.InitializeState()
