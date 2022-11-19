@@ -29,6 +29,7 @@ type MLSConfig struct {
   EVMReorgProtection uint64 `json:"evm_reorg_protection"` // number of blocks before head that will be used as the latest block
   OffchainReorgProtection uint64 `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
   RebaseInterval uint64 `json:"rebase_interval"` // number of blocks between rebase events
+  DBPath string `json:"db_path"` // path to the database
   // TODO: is this really necessary?
   // BurnerConfig interface{} `json:"burner_config"` // custom config for the burner
   // MinterConfig interface{} `json:"minter_config"` // custom config for the minter
@@ -49,7 +50,12 @@ type MLS struct {
 }
 
 // create new MLS instance
-func NewMLS(ctx context.Context, config *MLSConfig, db *sql.DB, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS {
+func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS {
+  db, err := sql.Open("sqlite3", config.DBPath)
+  if err != nil {
+    logger.Fatal(err)
+  }
+
   primaryNode, err := ethclient.DialContext(ctx, config.PrimaryNode)
   if err != nil {
     logger.Fatal(err)
