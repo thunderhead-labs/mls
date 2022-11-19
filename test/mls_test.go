@@ -47,7 +47,7 @@ func TestMain(t *testing.T) {
     m.InitializeState()
   })
 
-  a := t.Run("TestRebase", func(t *testing.T) {
+  t.Run("TestRebase", func(t *testing.T) {
     auth := bind.NewKeyedTransactor(m.RebaserKey)
     auth.Context = m.Ctx
 
@@ -91,11 +91,11 @@ func TestMain(t *testing.T) {
   })
 
   // wait for previous test to finish
-  for !a {
-  }
-  t.Run("TestMainLoop", func(t *testing.T) {
-    m.Start()
-  })
+  // for !a {
+  // }
+  // t.Run("TestMainLoop", func(t *testing.T) {
+    // m.Start()
+  // })
 
   return
 }

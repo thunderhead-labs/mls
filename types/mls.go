@@ -200,7 +200,7 @@ func (m *MLS) Rebase(height uint64) error {
     return err
   }
 
-  err = m.Minter.ConfirmMints(height)
+  pendingMints, err := m.Minter.ConfirmMints(height)
   if err != nil {
     return err
   }
@@ -210,7 +210,7 @@ func (m *MLS) Rebase(height uint64) error {
     return err
   }
 
-  err = m.Burner.ConfirmBurns(height)
+  pendingBurns, err := m.Burner.ConfirmBurns(height)
   if err != nil {
     return err
   }
@@ -261,9 +261,6 @@ func (m *MLS) Rebase(height uint64) error {
   f.Div(internalDecimals, base)
 
   // TODO: verify contract underlying matches state underlying
-
-  pendingMints, _ := new(big.Int).SetString(state.PendingMints, 10)
-  pendingBurns, _ := new(big.Int).SetString(state.PendingBurns, 10)
 
   // calculate (offChainBalance + pendingMints - pendingBurns) * internalDecimals / contractUnderlying
   newRebaseFactor := big.NewInt(0)
