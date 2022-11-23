@@ -2,6 +2,10 @@ package test
 
 import (
   mTypes "github.com/thunderhead-labs/mls/types"
+  "github.com/thunderhead-labs/mls/models"
+
+  "github.com/volatiletech/sqlboiler/v4/boil"
+
   "testing"
   "context"
   "math/big"
@@ -56,8 +60,19 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    a := new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil), big.NewInt(500))
+    a := new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil), big.NewInt(500))
     tx, err = m.MLSContract.Mint(auth, common.HexToAddress("0x0000000000000000000000000000000000000000"), a)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    state, err := models.States().One(m.Ctx, m.DB)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    state.Underlying = a.Mul(a, big.NewInt(1000000)).String() // yams are 100000 times more than fragments
+    _, err = state.Update(m.Ctx, m.DB, boil.Infer())
     if err != nil {
       t.Fatal(err)
     }
@@ -89,13 +104,6 @@ func TestMain(t *testing.T) {
       t.Fatalf("Incorrect balance: %d, should be: %d", balance, correctBalance)
     } 
   })
-
-  // wait for previous test to finish
-  // for !a {
-  // }
-  // t.Run("TestMainLoop", func(t *testing.T) {
-    // m.Start()
-  // })
 
   return
 }

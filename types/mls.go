@@ -33,10 +33,7 @@ type MLSConfig struct {
   OffchainReorgProtection uint64 `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
   RebaseInterval uint64 `json:"rebase_interval"` // number of blocks between rebase events
   DBPath string `json:"db_path"` // path to the database
-  // TODO: is this really necessary?
-  // BurnerConfig interface{} `json:"burner_config"` // custom config for the burner
-  // MinterConfig interface{} `json:"minter_config"` // custom config for the minter
-  // OracleConfig interface {} `json:"oracle_config"` // custom config for the oracle querying the balances of the 3rd party chain nodes
+  ChainID int64 `json:"chain_id"` // chain id of the EVM chain
 }
 
 type MLS struct {
@@ -285,7 +282,10 @@ func (m *MLS) Rebase(height uint64) error {
   f := new(big.Int)
   f.Div(internalDecimals, base)
 
-  // TODO: verify contract underlying matches state underlying
+  // verify contract underlying matches state underlying state.Underlying == contractUnderlying.String()
+  if state.Underlying != contractUnderlying.String() {
+    m.Logger.Fatal(fmt.Sprintf("Contract underlying %s does not match state underlying %s, skipping rebase", contractUnderlying.String(), state.Underlying))
+  }
 
   // calculate (offChainBalance + pendingMints - pendingBurns) * internalDecimals / contractUnderlying
   newRebaseFactor := big.NewInt(0)
@@ -297,8 +297,7 @@ func (m *MLS) Rebase(height uint64) error {
 
   m.Logger.Info(fmt.Sprintf("Rebasing with epoch %d, prev_rebase_factor %s, underlying %s, contractUnderlying %s, pendingMints %s, pendingBurns %s, newRebaseFactor %s, height %d", state.Epoch, state.PrevRebaseFactor, state.Underlying, contractUnderlying, pendingMints.String(), pendingBurns.String(), newRebaseFactor.String(), height))
 
-  // TODO: implement chain id
-  auth, err := bind.NewKeyedTransactorWithChainID(m.RebaserKey, big.NewInt(5))
+  auth, err := bind.NewKeyedTransactorWithChainID(m.RebaserKey, big.NewInt(m.Config.ChainID))
   if err != nil {
     return err
   }

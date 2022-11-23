@@ -69,6 +69,7 @@ func SetupTestMLSEnvironment(ctx context.Context) (*mTypes.MLSConfig, error) {
     RewardShare: 0,
     EVMReorgProtection: 0,
     RebaseInterval: 1, // rebase every block
+    ChainID: 12345,
   }
 
   err := StartTestGethNode(ctx)
