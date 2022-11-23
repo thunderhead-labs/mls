@@ -6,6 +6,7 @@ import (
   "math/big"
   "context"
   "crypto/ecdsa"
+  "time"
 
   _ "github.com/mattn/go-sqlite3"
 
@@ -205,11 +206,16 @@ func (m *MLS) Start() {
     if err != nil {
       m.Logger.Fatal(err)
     }
+
+    m.Logger.Info(fmt.Sprintf("Current height: %d, Next rebase at %d", height, state.Height+int64(m.Config.EVMReorgProtection)))
   
     if int64(height - m.Config.EVMReorgProtection) > state.Height {
-      // these will update the state's underlying value to match
-      m.Rebase(height)
+      err := m.Rebase(height)
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
     }
+    time.Sleep(2 * time.Second)
   }
 }
 
@@ -292,7 +298,10 @@ func (m *MLS) Rebase(height uint64) error {
   m.Logger.Info(fmt.Sprintf("Rebasing with epoch %d, prev_rebase_factor %s, underlying %s, contractUnderlying %s, pendingMints %s, pendingBurns %s, newRebaseFactor %s, height %d", state.Epoch, state.PrevRebaseFactor, state.Underlying, contractUnderlying, pendingMints.String(), pendingBurns.String(), newRebaseFactor.String(), height))
 
   // TODO: implement chain id
-  auth := bind.NewKeyedTransactor(m.RebaserKey)
+  auth, err := bind.NewKeyedTransactorWithChainID(m.RebaserKey, big.NewInt(5))
+  if err != nil {
+    return err
+  }
   auth.Context = m.Ctx
 
   // TODO: think about nonces
@@ -300,6 +309,7 @@ func (m *MLS) Rebase(height uint64) error {
 
   tx, err := m.MLSContract.SetRebase(auth, big.NewInt(state.Epoch), newRebaseFactor)
   if err != nil {
+    m.Logger.Info("Error setting rebase")
     return err
   }
 
