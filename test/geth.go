@@ -62,7 +62,7 @@ func StartTestGethNode(ctx context.Context) error {
       ConstantinopleBlock: big.NewInt(0),
       PetersburgBlock:     big.NewInt(0),
       BerlinBlock:         big.NewInt(0),
-      Clique:              &params.CliqueConfig{Period: 2, Epoch: 15000},
+      Clique:              &params.CliqueConfig{Period: 1, Epoch: 7500},
     },
     Difficulty:          big.NewInt(1),
     GasLimit:            8000000000000000000,
