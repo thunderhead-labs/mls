@@ -90,6 +90,19 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 func (m *MLS) InitializeState() {
   // create mls state
   count, err := models.States().Count(m.Ctx, m.DB)
+  if err.Error() == "models: failed to count state rows: no such table: state" {
+    m.Logger.Info("No database schema found, creating new schema")
+
+    // execute "CREATE TABLE"
+    _, err = m.DB.ExecContext(m.Ctx, models.Schema)
+    if err != nil {
+      m.Logger.Fatal(err)
+    }
+
+    count = 0
+  } else if err != nil {
+    m.Logger.Fatal(err)
+  }
 
   if err != nil {
     m.Logger.Fatal(err)
