@@ -29,9 +29,9 @@ type MLSConfig struct {
   PrimaryNode string `json:"primary_node"` // primary node to query EVM chain information
   SecondaryNode string `json:"secondary_node"` // secondary node to query EVM chain information (currently unused)
   RewardShare float64 `json:"reward_share"` // percentage of rewards to split
-  EVMReorgProtection uint64 `json:"evm_reorg_protection"` // number of blocks before head that will be used as the latest block
-  OffchainReorgProtection uint64 `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
-  RebaseInterval uint64 `json:"rebase_interval"` // number of blocks between rebase events
+  EVMReorgProtection int64 `json:"evm_reorg_protection"` // number of blocks before head that will be used as the latest block
+  OffchainReorgProtection int64 `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
+  RebaseInterval int64 `json:"rebase_interval"` // number of blocks between rebase events
   DBPath string `json:"db_path"` // path to the database
   ChainID int64 `json:"chain_id"` // chain id of the EVM chain
 }
@@ -204,14 +204,38 @@ func (m *MLS) Start() {
       m.Logger.Fatal(err)
     }
 
-    m.Logger.Info(fmt.Sprintf("Current height: %d, Next rebase at %d", height, state.Height+int64(m.Config.EVMReorgProtection)))
   
-    if int64(height - m.Config.EVMReorgProtection) > state.Height {
-      err := m.Rebase(height)
+    // if the rebaser is behind it will do 5 rebases
+    targetHeight := state.Height + m.Config.RebaseInterval
+    m.Logger.Info(fmt.Sprintf("Current height: %d, Next rebase at %d", height, targetHeight + m.Config.EVMReorgProtection))
+    if targetHeight <= int64(height) - m.Config.EVMReorgProtection {
+      err := m.Rebase(uint64(targetHeight))
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
+      state.Epoch += 1
+      state.Height = targetHeight
+      _, err = state.Update(m.Ctx, m.DB, boil.Infer())
       if err != nil {
         m.Logger.Fatal(err)
       }
     }
+
+    // if the rebaser is behind it will only do the latest rebase
+    // if height - m.Config.EVMReorgProtection % m.Config.RebaseInterval == 0 {
+      // err := m.Rebase(height - m.Config.EVMReorgProtection)
+      // if err != nil {
+        // m.Logger.Fatal(err)
+      // }
+//
+      // state.Height = height - m.Config.EVMReorgProtection
+      // state.Epoch += 1
+      // _, err = state.Update(m.Ctx, m.DB, boil.Infer())
+      // if err != nil {
+        // m.Logger.Fatal(err)
+      // }
+    // }
+
     time.Sleep(2 * time.Second)
   }
 }
@@ -219,31 +243,37 @@ func (m *MLS) Start() {
 func (m *MLS) Rebase(height uint64) error {
   err := m.Minter.GetMints(height)
   if err != nil {
+    m.Logger.Info("Failed to get mints")
     return err
   }
 
   pendingMints, err := m.Minter.ConfirmMints(height)
   if err != nil {
+    m.Logger.Info("Failed to confirm mints")
     return err
   }
 
   err = m.Burner.GetBurns(height)
   if err != nil {
+    m.Logger.Info("Failed to get burns")
     return err
   }
 
   pendingBurns, err := m.Burner.ConfirmBurns(height)
   if err != nil {
+    m.Logger.Info("Failed to confirm burns")
     return err
   }
 
   offChainBalance, err := m.Oracle.GetBalances(height)
   if err != nil {
+    m.Logger.Info("Error getting balances from oracle")
     return err
   }
 
   state, err := models.States().One(m.Ctx, m.DB)
   if err != nil {
+    m.Logger.Info(err)
     return err
   }
 
@@ -276,6 +306,7 @@ func (m *MLS) Rebase(height uint64) error {
     Context: m.Ctx,
   })
   if err != nil {
+    m.Logger.Info("Error getting contract base")
     return err
   }
 
@@ -299,11 +330,11 @@ func (m *MLS) Rebase(height uint64) error {
 
   auth, err := bind.NewKeyedTransactorWithChainID(m.RebaserKey, big.NewInt(m.Config.ChainID))
   if err != nil {
+    m.Logger.Info("Error creating rebaser transactor")
     return err
   }
   auth.Context = m.Ctx
 
-  // TODO: think about nonces
   // TODO: use seperate rebaser contract
 
   tx, err := m.MLSContract.SetRebase(auth, big.NewInt(state.Epoch), newRebaseFactor)
@@ -312,9 +343,12 @@ func (m *MLS) Rebase(height uint64) error {
     return err
   }
 
+  m.Logger.Info(fmt.Sprintf("Rebase tx sent: %s", tx.Hash().Hex()))
+
   // wait for transaction to be mined
   _, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
   if err != nil {
+    m.Logger.Info("Error waiting for rebase tx to be mined")
     return err
   }
 
