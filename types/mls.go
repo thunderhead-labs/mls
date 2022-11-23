@@ -7,6 +7,8 @@ import (
   "context"
   "crypto/ecdsa"
 
+  _ "github.com/mattn/go-sqlite3"
+
   "github.com/volatiletech/sqlboiler/v4/boil"
 
   mlsContract "github.com/thunderhead-labs/mls/contracts/mls"
@@ -51,6 +53,7 @@ type MLS struct {
 
 // create new MLS instance
 func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS {
+  logger.Info("Opening MLS database at " + config.DBPath)
   db, err := sql.Open("sqlite3", config.DBPath)
   if err != nil {
     logger.Fatal(err)
@@ -87,6 +90,7 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 func (m *MLS) InitializeState() {
   // create mls state
   count, err := models.States().Count(m.Ctx, m.DB)
+
   if err != nil {
     m.Logger.Fatal(err)
   }
