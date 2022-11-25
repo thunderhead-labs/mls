@@ -47,6 +47,7 @@ type MLS struct {
   Burner Burner
   Oracle Oracle
   RebaserKey *ecdsa.PrivateKey
+  CurrentTx *sql.Tx // current database transaction
 }
 
 // create new MLS instance
@@ -86,14 +87,20 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 
 // if there is no state, initialize it from the current state of the MLSContract
 func (m *MLS) InitializeState() {
+  tx, err := m.DB.Begin()
+  if err != nil {
+    m.Logger.Fatal(err)
+  }
+  m.CurrentTx = tx
+
   // create mls state
-  count, err := models.States().Count(m.Ctx, m.DB)
+  count, err := models.States().Count(m.Ctx, m.CurrentTx)
   if err != nil {
     if err.Error() == "models: failed to count state rows: no such table: state" {
       m.Logger.Info("No database schema found, creating new schema")
 
       // execute "CREATE TABLE"
-      _, err = m.DB.ExecContext(m.Ctx, models.Schema)
+      _, err = m.CurrentTx.ExecContext(m.Ctx, models.Schema)
       if err != nil {
         m.Logger.Fatal(err)
       }
@@ -181,7 +188,12 @@ func (m *MLS) InitializeState() {
     Height: int64(height),
   }
 
-  err = state.Insert(m.Ctx, m.DB, boil.Infer())
+  err = state.Insert(m.Ctx, m.CurrentTx, boil.Infer())
+  if err != nil {
+    m.Logger.Fatal(err)
+  }
+
+  err = m.CurrentTx.Commit()
   if err != nil {
     m.Logger.Fatal(err)
   }
@@ -206,42 +218,64 @@ func (m *MLS) Start() {
 
   
     // if the rebaser is behind it will do 5 rebases
-    targetHeight := state.Height + m.Config.RebaseInterval
-    m.Logger.Info(fmt.Sprintf("Current height: %d, Next rebase at %d", height, targetHeight + m.Config.EVMReorgProtection))
-    if targetHeight <= int64(height) - m.Config.EVMReorgProtection {
-      err := m.Rebase(uint64(targetHeight))
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
-      state.Epoch += 1
-      state.Height = targetHeight
-      _, err = state.Update(m.Ctx, m.DB, boil.Infer())
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
-    }
-
-    // if the rebaser is behind it will only do the latest rebase
-    // if height - m.Config.EVMReorgProtection % m.Config.RebaseInterval == 0 {
-      // err := m.Rebase(height - m.Config.EVMReorgProtection)
+    // targetHeight := state.Height + m.Config.RebaseInterval
+    // m.Logger.Info(fmt.Sprintf("Current height: %d, Next rebase at %d", height, targetHeight + m.Config.EVMReorgProtection))
+    // if targetHeight <= int64(height) - m.Config.EVMReorgProtection {
+      // err := m.Rebase(uint64(targetHeight))
       // if err != nil {
         // m.Logger.Fatal(err)
       // }
-//
-      // state.Height = height - m.Config.EVMReorgProtection
       // state.Epoch += 1
+      // state.Height = targetHeight
       // _, err = state.Update(m.Ctx, m.DB, boil.Infer())
       // if err != nil {
         // m.Logger.Fatal(err)
       // }
     // }
 
+    // if the rebaser is behind it will only do the latest rebase
+    safeHeight := int64(height) - m.Config.EVMReorgProtection
+    if safeHeight % m.Config.RebaseInterval == 0 {
+      tx, err := m.DB.Begin()
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
+
+      m.CurrentTx = tx
+
+      err = m.Rebase(uint64(safeHeight))
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
+
+      state.Height = safeHeight
+      state.Epoch += 1
+      _, err = state.Update(m.Ctx, m.CurrentTx, boil.Infer())
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
+
+      err = m.CurrentTx.Commit()
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
+    } else {
+      m.Logger.Info(fmt.Sprintf("Current (safe)height: %d, Next rebase at %d", safeHeight, safeHeight + m.Config.RebaseInterval - safeHeight % m.Config.RebaseInterval))
+    }
+
     time.Sleep(2 * time.Second)
   }
 }
 
 func (m *MLS) Rebase(height uint64) error {
-  err := m.Minter.GetMints(height)
+  t, err := m.DB.Begin()
+  if err != nil {
+    m.Logger.Fatal(err)
+  }
+
+  m.CurrentTx = t
+
+  err = m.Minter.GetMints(height)
   if err != nil {
     m.Logger.Info("Failed to get mints")
     return err
@@ -271,9 +305,9 @@ func (m *MLS) Rebase(height uint64) error {
     return err
   }
 
-  state, err := models.States().One(m.Ctx, m.DB)
+  state, err := models.States().One(m.Ctx, m.CurrentTx)
   if err != nil {
-    m.Logger.Info(err)
+    m.Logger.Info("303", err)
     return err
   }
 
@@ -353,6 +387,11 @@ func (m *MLS) Rebase(height uint64) error {
   }
 
   m.Logger.Info(fmt.Sprintf("Rebased to %d, tx %s, height %d", newRebaseFactor, tx.Hash().String(), height))
+
+  err = m.CurrentTx.Commit()
+  if err != nil {
+    m.Logger.Fatal(err)
+  }
 
   return nil
 }
