@@ -122,10 +122,14 @@ func (m *MLS) InitializeState() {
     m.Logger.Fatal("More than one state object found")
   }
 
-  height, err := m.PrimaryNode.BlockNumber(m.Ctx)
+  h, err := m.PrimaryNode.BlockNumber(m.Ctx)
   if err != nil {
     m.Logger.Fatal(err)
   }
+  h = h - uint64(m.Config.EVMReorgProtection)
+
+  // last rebase
+  height := h - (h % uint64(m.Config.RebaseInterval))
 
   opts := &bind.CallOpts{
     BlockNumber: big.NewInt(int64(height)),
@@ -163,6 +167,11 @@ func (m *MLS) InitializeState() {
   if err != nil {
     m.Logger.Fatal(err)
   }
+  // reverse the logs so we get the most recent one
+  for i, j := 0, len(logs)-1; i < j; i, j = i+1, j-1 {
+    logs[i], logs[j] = logs[j], logs[i]
+  }
+
   if len(logs) == 0 {
     m.Logger.Info("No rebase events found, initializing empty contract")
   } else {
@@ -268,14 +277,7 @@ func (m *MLS) Start() {
 }
 
 func (m *MLS) Rebase(height uint64) error {
-  t, err := m.DB.Begin()
-  if err != nil {
-    m.Logger.Fatal(err)
-  }
-
-  m.CurrentTx = t
-
-  err = m.Minter.GetMints(height)
+  err := m.Minter.GetMints(height)
   if err != nil {
     m.Logger.Info("Failed to get mints")
     return err
@@ -307,7 +309,6 @@ func (m *MLS) Rebase(height uint64) error {
 
   state, err := models.States().One(m.Ctx, m.CurrentTx)
   if err != nil {
-    m.Logger.Info("303", err)
     return err
   }
 
@@ -387,11 +388,6 @@ func (m *MLS) Rebase(height uint64) error {
   }
 
   m.Logger.Info(fmt.Sprintf("Rebased to %d, tx %s, height %d", newRebaseFactor, tx.Hash().String(), height))
-
-  err = m.CurrentTx.Commit()
-  if err != nil {
-    m.Logger.Fatal(err)
-  }
 
   return nil
 }

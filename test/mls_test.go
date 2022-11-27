@@ -87,7 +87,18 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
+    x, err := m.DB.BeginTx(ctx, nil)
+    if err != nil {
+      t.Fatal(err)
+    }
+    m.CurrentTx = x
+
     err = m.Rebase(currentBlock)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    err = m.CurrentTx.Commit()
     if err != nil {
       t.Fatal(err)
     }
