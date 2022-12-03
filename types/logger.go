@@ -5,4 +5,5 @@ type Logger interface{
   Debug(...interface{})
   Error(...interface{})
   Fatal(...interface{})
+  Send(...interface{})
 }

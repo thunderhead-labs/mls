@@ -28,3 +28,6 @@ func (l *TestLogger) Fatal(args ...interface{}) {
   l.t.Fatal(args...)
 }
 
+func (l *TestLogger) Send(args ...interface{}) {
+  l.t.Log(args...)
+}

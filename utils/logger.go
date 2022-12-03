@@ -1,0 +1,74 @@
+package utils
+
+import (
+  "github.com/mandala/go-log"
+  "os"
+  "fmt"
+
+  tg "github.com/go-telegram-bot-api/telegram-bot-api"
+  "github.com/slack-go/slack"
+)
+
+type LoggerConfig struct {
+  TelegramToken string `json:"telegram_token"`
+  ChatId int64 `json:"telegram_chat"`
+  SlackToken string `json:"slack_token"`
+  SlackChannel string `json:"slack_channel"`
+}
+
+type Logger struct {
+  Config *LoggerConfig
+  TelegramBot *tg.BotAPI
+  TelegramChat *tg.Chat
+  SlackClient *slack.Client
+  Log *log.Logger
+}
+
+func NewLogger(config *LoggerConfig) (*Logger) {
+  telegramClient, _ := tg.NewBotAPI(config.TelegramToken)
+
+  chat, _ := telegramClient.GetChat(tg.ChatConfig{
+    ChatID: config.ChatId,
+  })
+
+  slackClient := slack.New(config.SlackToken)
+
+  return &Logger {
+    Config: config,
+    TelegramBot: telegramClient,
+    TelegramChat: &chat,
+    SlackClient: slackClient,
+    Log: log.New(os.Stderr),
+  }
+}
+
+func (l *Logger) Send(v ...interface{}) {
+  msg := fmt.Sprint(v...)
+  message := tg.NewMessage(l.TelegramChat.ID, msg)
+  _, err := l.TelegramBot.Send(message)
+  if err != nil {
+    l.Log.Error(err)
+  }
+
+  _, _, err = l.SlackClient.PostMessage(l.Config.SlackChannel, slack.MsgOptionText(msg, false))
+  if err != nil {
+    l.Log.Error(err)
+  }
+}
+
+func (l *Logger) Info(v ...interface{}) {
+  l.Log.Info(v...)
+}
+
+func (l *Logger) Debug(v ...interface{}) {
+  l.Log.Debug(v...)
+}
+
+func (l *Logger) Error(v ...interface{}) {
+  l.Log.Error(v...)
+}
+
+func (l *Logger) Fatal(v ...interface{}) {
+  l.Log.Fatal(v...)
+  l.Send("Fatal error: ", fmt.Sprint(v...))
+}
