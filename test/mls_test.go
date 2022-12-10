@@ -2,9 +2,7 @@ package test
 
 import (
   mTypes "github.com/thunderhead-labs/mls/types"
-  "github.com/thunderhead-labs/mls/models"
-
-  "github.com/volatiletech/sqlboiler/v4/boil"
+  "github.com/thunderhead-labs/mls/utils"
 
   "testing"
   "context"
@@ -66,16 +64,11 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    state, err := models.States().One(m.Ctx, m.DB)
-    if err != nil {
-      t.Fatal(err)
-    }
+    var state mTypes.State
+    m.DB.First(&state, 1)
 
-    state.Underlying = a.Mul(a, big.NewInt(1000000)).String() // yams are 100000 times more than fragments
-    _, err = state.Update(m.Ctx, m.DB, boil.Infer())
-    if err != nil {
-      t.Fatal(err)
-    }
+    state.Underlying = utils.BigInt(*a.Mul(a, big.NewInt(1000000))) // yams are 100000 times more than fragments
+    m.DB.Save(&state)
 
     _, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
     if err != nil {
@@ -87,10 +80,7 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    x, err := m.DB.BeginTx(ctx, nil)
-    if err != nil {
-      t.Fatal(err)
-    }
+    x := m.DB.Begin()
     m.CurrentTx = x
 
     err = m.Rebase(currentBlock)
@@ -98,10 +88,7 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    err = m.CurrentTx.Commit()
-    if err != nil {
-      t.Fatal(err)
-    }
+    m.CurrentTx.Commit()
 
     balance, err := m.MLSContract.BalanceOf(nil, common.HexToAddress("0x0000000000000000000000000000000000000000"))
     if err != nil {

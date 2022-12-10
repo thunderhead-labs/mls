@@ -4,7 +4,6 @@ import (
   "context"
   "os"
   "os/exec"
-  _ "github.com/mattn/go-sqlite3"
   "fmt"
   "path/filepath"
   "math/big"

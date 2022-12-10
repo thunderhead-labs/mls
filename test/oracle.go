@@ -3,7 +3,6 @@ package test
 import (
   "math/big"
 
-  // "github.com/thunderhead-labs/mls/models"
   mTypes "github.com/thunderhead-labs/mls/types"
 )
 
@@ -26,12 +25,5 @@ func NewOracle(mls *mTypes.MLS, config *OracleConfig) (*TestOracle) {
 func (o *TestOracle) GetBalances(height uint64) (*big.Int, error) {
   h := new(big.Int).SetUint64(height)
 
-  // state, err := models.States().One(o.MLS.Ctx, o.MLS.DB)
-  // if err != nil {
-    // return nil, err
-  // }
-//
-  // state.Underlying = new(big.Int).Mul(h, o.OracleConfig.CreatedPerBlock)
-//
   return new(big.Int).Mul(h, o.OracleConfig.CreatedPerBlock), nil
 }

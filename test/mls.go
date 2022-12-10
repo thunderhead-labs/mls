@@ -2,8 +2,6 @@ package test
 
 import (
   "context"
-  "database/sql"
-  _ "github.com/mattn/go-sqlite3"
   "time"
   "path/filepath"
   "os"
@@ -12,7 +10,6 @@ import (
   // rebaserContract "github.com/thunderhead-labs/mls/contracts/rebaser"
   mlsContract "github.com/thunderhead-labs/mls/contracts/mls"
   mTypes "github.com/thunderhead-labs/mls/types"
-  "github.com/thunderhead-labs/mls/models"
 
   "github.com/ethereum/go-ethereum/accounts/abi/bind"
   "github.com/ethereum/go-ethereum/ethclient"
@@ -93,17 +90,6 @@ func SetupTestMLSEnvironment(ctx context.Context) (*mTypes.MLSConfig, error) {
   }
 
   dbPath := filepath.Join(TempDir, "mls.db")
-  db, err := sql.Open("sqlite3", dbPath)
-  if err != nil {
-    return nil, err
-  }
-
-  schema := models.Schema
-
-  _, err = db.ExecContext(ctx, schema)
-  if err != nil {
-    return nil, err
-  }
 
   node, err := ethclient.Dial(IPCPath)
   if err != nil {

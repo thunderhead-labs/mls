@@ -2,24 +2,22 @@ package types
 
 import (
   "fmt"
-  "database/sql"
   "math/big"
   "context"
   "crypto/ecdsa"
   "time"
 
-  _ "github.com/mattn/go-sqlite3"
-
-  "github.com/volatiletech/sqlboiler/v4/boil"
-
   mlsContract "github.com/thunderhead-labs/mls/contracts/mls"
-  "github.com/thunderhead-labs/mls/models"
+  "github.com/thunderhead-labs/mls/utils"
 
   ethereum "github.com/ethereum/go-ethereum"
   "github.com/ethereum/go-ethereum/ethclient"
   "github.com/ethereum/go-ethereum/common"
   "github.com/ethereum/go-ethereum/crypto"
   "github.com/ethereum/go-ethereum/accounts/abi/bind"
+
+  "gorm.io/gorm"
+  "gorm.io/driver/sqlite"
 )
 
 type MLSConfig struct {
@@ -32,13 +30,13 @@ type MLSConfig struct {
   EVMReorgProtection int64 `json:"evm_reorg_protection"` // number of blocks before head that will be used as the latest block
   OffchainReorgProtection int64 `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
   RebaseInterval int64 `json:"rebase_interval"` // number of blocks between rebase events
-  DBPath string `json:"db_path"` // path to the database
+  DBPath string `json:"m.DB_path"` // path to the database
   ChainID int64 `json:"chain_id"` // chain id of the EVM chain
 }
 
 type MLS struct {
   Config *MLSConfig
-  DB *sql.DB
+  DB *gorm.DB
   PrimaryNode *ethclient.Client
   MLSContract *mlsContract.MLS
   Ctx context.Context
@@ -47,13 +45,24 @@ type MLS struct {
   Burner Burner
   Oracle Oracle
   RebaserKey *ecdsa.PrivateKey
-  CurrentTx *sql.Tx // current database transaction
+  CurrentTx *gorm.DB
+}
+
+
+// CREATE TABLE IF NOT EXISTS state(id integer not null primary key, height integer not null, prev_rebase_factor text not null, underlying text not null, epoch integer not null);
+type State struct {
+  gorm.Model
+  Height int64 `gorm:"not null"`
+  // both should be stored as strings to avoid precision loss
+  PrevRebaseFactor utils.BigInt `gorm:"not null;type:string"`
+  Underlying utils.BigInt `gorm:"not null;type:string"`
+  Epoch int64 `gorm:"not null"`
 }
 
 // create new MLS instance
 func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS {
   logger.Info("Opening MLS database at " + config.DBPath)
-  db, err := sql.Open("sqlite3", config.DBPath)
+  db, err := gorm.Open(sqlite.Open(config.DBPath), nil)
   if err != nil {
     logger.Fatal(err)
   }
@@ -87,40 +96,21 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 
 // if there is no state, initialize it from the current state of the MLSContract
 func (m *MLS) InitializeState() {
-  tx, err := m.DB.Begin()
-  if err != nil {
-    m.Logger.Fatal(err)
-  }
+  m.DB.AutoMigrate(&State{})
+
+  tx := m.DB.Begin()
   m.CurrentTx = tx
 
-  // create mls state
-  count, err := models.States().Count(m.Ctx, m.CurrentTx)
-  if err != nil {
-    if err.Error() == "models: failed to count state rows: no such table: state" {
-      m.Logger.Info("No database schema found, creating new schema")
+  var count int64
+  m.CurrentTx.Model(&State{}).Count(&count)
 
-      // execute "CREATE TABLE"
-      _, err = m.CurrentTx.ExecContext(m.Ctx, models.Schema)
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
-
-      count = 0
-    } else {
-      m.Logger.Fatal(err)
-    }
-  }
-
-  if err != nil {
-    m.Logger.Fatal(err)
-  }
   m.Logger.Info(fmt.Sprintf("Number of state objects: %d", count))
   if count == 1 {
     m.Logger.Info("State already initialized")
     return
   } else if count > 1 {
     m.Logger.Fatal("More than one state object found")
-  }
+  } 
 
   h, err := m.PrimaryNode.BlockNumber(m.Ctx)
   if err != nil {
@@ -188,32 +178,23 @@ func (m *MLS) InitializeState() {
 
   m.Logger.Info(fmt.Sprintf("Initializing state with epoch %d, prev_rebase_factor %d, underlying %s, height %d", epoch, prev_rebase_factor, underlying.String(), height))
 
-  // create the state
-  state := &models.State{
-    ID: 1,
-    Epoch: epoch.Int64(),
-    PrevRebaseFactor: prev_rebase_factor.String(),
-    Underlying: underlying.String(),
+
+  state := State{
     Height: int64(height),
+    PrevRebaseFactor: utils.BigInt(*prev_rebase_factor),
+    Underlying: utils.BigInt(*underlying),
+    Epoch: epoch.Int64(),
   }
 
-  err = state.Insert(m.Ctx, m.CurrentTx, boil.Infer())
-  if err != nil {
-    m.Logger.Fatal(err)
-  }
+  m.CurrentTx.Create(&state)
 
-  err = m.CurrentTx.Commit()
-  if err != nil {
-    m.Logger.Fatal(err)
-  }
+  m.CurrentTx.Commit()
 }
 
 // main loop
 func (m *MLS) Start() {
-  state, err := models.States().One(m.Ctx, m.DB)
-  if err != nil {
-    m.Logger.Fatal(err)
-  }
+  var state State
+  m.DB.First(&state)
 
   m.Logger.Info(fmt.Sprintf("Starting MLS at epoch %d, prev_rebase_factor %s, underlying %s, height %d", state.Epoch, state.PrevRebaseFactor, state.Underlying, state.Height))
 
@@ -245,11 +226,7 @@ func (m *MLS) Start() {
     // if the rebaser is behind it will only do the latest rebase
     safeHeight := int64(height) - m.Config.EVMReorgProtection
     if safeHeight % m.Config.RebaseInterval == 0 {
-      tx, err := m.DB.Begin()
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
-
+      tx := m.DB.Begin()
       m.CurrentTx = tx
 
       err = m.Rebase(uint64(safeHeight))
@@ -257,19 +234,13 @@ func (m *MLS) Start() {
         m.Logger.Fatal(err)
       }
 
-      state, err := models.States().One(m.Ctx, m.CurrentTx)
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
+      m.DB.First(&state)
 
       state.Height = safeHeight
       state.Epoch += 1
-      _, err = state.Update(m.Ctx, m.CurrentTx, boil.Infer())
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
+      m.DB.Save(&state)
 
-      err = m.CurrentTx.Commit()
+      err = m.CurrentTx.Commit().Error
       if err != nil {
         m.Logger.Fatal(err)
       }
@@ -312,10 +283,8 @@ func (m *MLS) Rebase(height uint64) error {
     return err
   }
 
-  state, err := models.States().One(m.Ctx, m.CurrentTx)
-  if err != nil {
-    return err
-  }
+  var state State
+  m.DB.First(&state, "id = 1")
 
   contractUnderlying, err := m.MLSContract.InitSupply(&bind.CallOpts{
     BlockNumber: big.NewInt(int64(height)),
@@ -353,9 +322,10 @@ func (m *MLS) Rebase(height uint64) error {
   f := new(big.Int)
   f.Div(internalDecimals, base)
 
+  b := big.Int(state.Underlying)
   // verify contract underlying matches state underlying state.Underlying == contractUnderlying.String()
-  if state.Underlying != contractUnderlying.String() {
-    m.Logger.Fatal(fmt.Sprintf("Contract underlying %s does not match state underlying %s, skipping rebase", contractUnderlying.String(), state.Underlying))
+  if b.String() != contractUnderlying.String(){
+    m.Logger.Fatal(fmt.Sprintf("Contract underlying %s does not match state underlying %s, skipping rebase", contractUnderlying.String(), big.Int(*big.NewInt(100))))
   }
 
   // calculate (offChainBalance + pendingMints - pendingBurns) * internalDecimals / contractUnderlying
