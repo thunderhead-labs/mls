@@ -2,10 +2,10 @@ package test
 
 import (
   "context"
-  "time"
   "path/filepath"
-  "os"
   "encoding/hex"
+  "testing"
+  "os"
 
   // rebaserContract "github.com/thunderhead-labs/mls/contracts/rebaser"
   mlsContract "github.com/thunderhead-labs/mls/contracts/mls"
@@ -28,8 +28,14 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
   // }
 //
   // fmt.Println("rebaser address", rebaserAddress.Hex())
+
   // deploy mls contract
-  mlsAddress, tx, _, err := mlsContract.DeployMLS(bind.NewKeyedTransactor(RebaserKey), client)
+  auth, err := bind.NewKeyedTransactorWithChainID(RebaserKey, ChainID)
+  if err != nil {
+    return common.Address{}, common.Address{}, err
+  }
+
+  mlsAddress, tx, _, err := mlsContract.DeployMLS(auth, client)
   if err != nil {
     return common.Address{}, common.Address{}, err
   }
@@ -54,6 +60,21 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
   return mlsAddress, common.Address{}, nil
 }
 
+func CreateTestMLS(t *testing.T) (*mTypes.MLS, error) {
+  config, err := SetupTestMLSEnvironment(context.Background())
+  if err != nil {
+    return nil, err
+  }
+
+  logger := NewTestLogger(t)
+  mls := mTypes.NewMLS(context.Background(), config, logger, nil, nil, nil)
+  if err != nil {
+    return nil, err
+  }
+
+  return mls, nil
+}
+
 // SetupTestMLS sets up the environment to create an MLS (geth node, initialize contracts, create a database)
 func SetupTestMLSEnvironment(ctx context.Context) (*mTypes.MLSConfig, error) {
   mlsConfig := mTypes.MLSConfig{
@@ -69,34 +90,17 @@ func SetupTestMLSEnvironment(ctx context.Context) (*mTypes.MLSConfig, error) {
     ChainID: 12345,
   }
 
-  err := StartTestGethNode(ctx)
+  // make the TempDir (make sure the path exists)
+  err := os.MkdirAll(TempDir, os.ModePerm)
   if err != nil {
     return nil, err
-  }
-
-  IPCPath := filepath.Join(TempDir, "geth.ipc")
-
-  // wait for IPC to be available
-  for i, _ := range []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10} {
-    _, err := os.Stat(IPCPath)
-    if err == nil {
-      break
-    }
-    if i == 10 {
-      return nil, err
-    }
-
-    time.Sleep(1 * time.Second)
   }
 
   dbPath := filepath.Join(TempDir, "mls.db")
 
-  node, err := ethclient.Dial(IPCPath)
-  if err != nil {
-    return nil, err
-  }
+  client, err := GetTestClient()
 
-  MLSAddress, RebaserAddress, err := InitializeTestContracts(node)
+  MLSAddress, RebaserAddress, err := InitializeTestContracts(client)
   if err != nil {
     return nil, err
   }
@@ -104,8 +108,8 @@ func SetupTestMLSEnvironment(ctx context.Context) (*mTypes.MLSConfig, error) {
   mlsConfig.MLSAddress = MLSAddress.Hex()
   mlsConfig.RebaserAddress = RebaserAddress.Hex()
   mlsConfig.RebaserPK = "0x" + hex.EncodeToString(RebaserKey.D.Bytes())
-  mlsConfig.PrimaryNode = IPCPath
   mlsConfig.DBPath = dbPath
+  mlsConfig.PrimaryNode = filepath.Join(TempDir, "geth.ipc")
   
   return &mlsConfig, nil
 }

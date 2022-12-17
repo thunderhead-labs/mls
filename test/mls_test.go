@@ -33,13 +33,14 @@ func TestMain(t *testing.T) {
   burner := NewBurner(nil, &burnerConfig)
   oracle := NewOracle(nil, &oracleConfig)
 
-  config, err := SetupTestMLSEnvironment(ctx)
+  m, err := CreateTestMLS(t)
   if err != nil {
     t.Fatal(err)
   }
 
-  logger := NewTestLogger(t)
-  m := mTypes.NewMLS(ctx, config, logger, minter, burner, oracle)
+  m.Minter = minter
+  m.Burner = burner
+  m.Oracle = oracle
 
   minter.MLS = m
   burner.MLS = m
@@ -50,7 +51,12 @@ func TestMain(t *testing.T) {
   })
 
   t.Run("TestRebase", func(t *testing.T) {
-    auth := bind.NewKeyedTransactor(m.RebaserKey)
+    // auth := bind.NewKeyedTransactor(m.RebaserKey)
+    auth, err := bind.NewKeyedTransactorWithChainID(m.RebaserKey, big.NewInt(m.Config.ChainID))
+    if err != nil {
+      t.Fatal(err)
+    }
+
     auth.Context = m.Ctx
 
     tx, err := m.MLSContract.SetMinter(auth, common.HexToAddress(m.Config.RebaserAddress))
@@ -64,11 +70,13 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
+    m.CurrentTx = m.DB.Begin()
+
     var state mTypes.State
-    m.DB.First(&state, 1)
+    m.CurrentTx.First(&state, 1)
 
     state.Underlying = utils.BigInt(*a.Mul(a, big.NewInt(1000000))) // yams are 100000 times more than fragments
-    m.DB.Save(&state)
+    m.CurrentTx.Save(&state)
 
     _, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
     if err != nil {
@@ -79,9 +87,6 @@ func TestMain(t *testing.T) {
     if err != nil {
       t.Fatal(err)
     }
-
-    x := m.DB.Begin()
-    m.CurrentTx = x
 
     err = m.Rebase(currentBlock)
     if err != nil {

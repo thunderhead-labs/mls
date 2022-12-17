@@ -1,127 +1,66 @@
 package test 
 
 import (
-  "context"
-  "os"
-  "os/exec"
-  "fmt"
   "path/filepath"
   "math/big"
-  "encoding/json"
-  "encoding/hex"
 
   "github.com/ethereum/go-ethereum/crypto"
   "github.com/ethereum/go-ethereum/core"
   "github.com/ethereum/go-ethereum/params"
-  "github.com/ethereum/go-ethereum/common"
+  "github.com/ethereum/go-ethereum/ethclient"
+  "github.com/ethereum/go-ethereum/node"
+  "github.com/ethereum/go-ethereum/eth"
+  "github.com/ethereum/go-ethereum/eth/ethconfig"
+  "github.com/ethereum/go-ethereum/consensus/ethash"
 )
 
 var (
   RebaserKey, _ = crypto.HexToECDSA("0000000000000000000000000000000000000000000000000000000000000001")
+  RebaserAddress = crypto.PubkeyToAddress(RebaserKey.PublicKey)
   TempDir, _ = filepath.Abs("./.mls-tmp")
+  ChainID = big.NewInt(12345)
 )
 
-func MarshalGenesis(genesis *core.Genesis) ([]byte, error) {
-  type acc struct {
-    Balance string `json:"balance"`
-  }
-
-  type alloc map[common.Address]acc
-
-  // create alloc
-  a := make(alloc)
-  for addr, account := range genesis.Alloc {
-   a[addr] = acc{Balance: account.Balance.String()}
-  }
-
-  return json.MarshalIndent(&struct {
-    Config     *params.ChainConfig `json:"config"`
-    Difficulty string `json:"difficulty"`
-    GasLimit   string `json:"gasLimit"`
-    Alloc      alloc `json:"alloc"`
-    ExtraData  string             `json:"extraData"`
-  }{ genesis.Config, genesis.Difficulty.String(), fmt.Sprintf("%d", genesis.GasLimit), a, string(genesis.ExtraData)}, "", "  ")
+var genesis = &core.Genesis{
+  Config: params.AllEthashProtocolChanges,
+  Alloc: core.GenesisAlloc{
+    RebaserAddress: {Balance: big.NewInt(1000000000000000000)},
+  },
+  BaseFee: big.NewInt(params.InitialBaseFee),
+  GasLimit: 100000000,
+  Difficulty: big.NewInt(1),
 }
 
-// start a geth node for localnet
-func StartTestGethNode(ctx context.Context) error {
-  // delete directory
-  os.RemoveAll(TempDir)
-
-  err := os.MkdirAll(TempDir, 0755)
-
-  genesis := core.Genesis{
-    Config: &params.ChainConfig{
-      ChainID:             big.NewInt(12345),
-      HomesteadBlock:      big.NewInt(0),
-      EIP150Block:         big.NewInt(0),
-      EIP155Block:         big.NewInt(0),
-      EIP158Block:         big.NewInt(0),
-      ByzantiumBlock:      big.NewInt(0),
-      ConstantinopleBlock: big.NewInt(0),
-      PetersburgBlock:     big.NewInt(0),
-      BerlinBlock:         big.NewInt(0),
-      Clique:              &params.CliqueConfig{Period: 1, Epoch: 7500},
-    },
-    Difficulty:          big.NewInt(1),
-    GasLimit:            8000000000000000000,
-    ExtraData:           []byte(fmt.Sprintf("0x0000000000000000000000000000000000000000000000000000000000000000%s0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", crypto.PubkeyToAddress(RebaserKey.PublicKey).Hex()[2:])),
-    Alloc: core.GenesisAlloc{
-      crypto.PubkeyToAddress(RebaserKey.PublicKey): {Balance: big.NewInt(1000000000000000000)},
-    },
-  }
-
-  genesisBytes, err := MarshalGenesis(&genesis)
-  genesisFilePath := filepath.Join(TempDir, "genesis.json")
-  err = os.WriteFile(genesisFilePath, genesisBytes, 0644)
+func GetTestClient() (*ethclient.Client, error) {
+  n, err := node.New(&node.Config{
+    IPCPath: filepath.Join(TempDir, "geth.ipc"),
+  })
   if err != nil {
-    return err
+    return nil, err
   }
 
-  // create empty password file
-  passwordFilePath := filepath.Join(TempDir, "password.txt")
-  err = os.WriteFile(passwordFilePath, []byte(""), 0644)
+  genesis.Config.ChainID = ChainID
+  config := &ethconfig.Config{Genesis: genesis}
+  config.Ethash.PowMode = ethash.ModeTest
+  config.Miner.Etherbase = RebaserAddress
+
+  ethservice, err := eth.New(n, config)
   if err != nil {
-    return err
+    return nil, err
   }
 
-  k := hex.EncodeToString(crypto.FromECDSA(RebaserKey))
-  privKeyFilePath := filepath.Join(TempDir, "privkey.txt")
-  err = os.WriteFile(privKeyFilePath, []byte(k), 0644)
+  // start the node without logs
+  if err := n.Start(); err != nil {
+    return nil, err
+  }
+  if err := ethservice.APIBackend.StartMining(1); err != nil {
+    return nil, err
+  }
+
+  client, err := n.Attach()
   if err != nil {
-    return err
+    return nil, err
   }
 
-  cmd := exec.Command("geth", "account", "import", privKeyFilePath, "--datadir", TempDir, "--password", passwordFilePath)
-  cmd.Stdout = os.Stdout
-  cmd.Stderr = os.Stderr
-  err = cmd.Run()
-  if err != nil {
-    return err
-  }
-
-  cmd = exec.Command("geth", "init", "--datadir", TempDir, genesisFilePath)
-  cmd.Stdout = os.Stdout
-  cmd.Stderr = os.Stderr
-  err = cmd.Run()
-  if err != nil {
-    return err
-  }
-
-  cmd = exec.CommandContext(ctx, "geth", "--datadir", TempDir, "--networkid", "12345", "--unlock", crypto.PubkeyToAddress(RebaserKey.PublicKey).Hex(), "--mine", "--allow-insecure-unlock", "--password", passwordFilePath, "--rpc", "--rpcaddr", "0.0.0.0", "--rpcport", "8545", "--rpccorsdomain", "https://remix.ethereum.org")
-
-  cmd.Stdout = os.Stdout
-  cmd.Stderr = os.Stderr
-  err = cmd.Start()
-  if err != nil {
-    return err
-  }
-
-  go func() {
-    <-ctx.Done()
-    os.RemoveAll(TempDir)
-    cmd.Process.Kill()
-  }()
-
-  return nil
+  return ethclient.NewClient(client), nil
 }

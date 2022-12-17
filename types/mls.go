@@ -49,7 +49,6 @@ type MLS struct {
 }
 
 
-// CREATE TABLE IF NOT EXISTS state(id integer not null primary key, height integer not null, prev_rebase_factor text not null, underlying text not null, epoch integer not null);
 type State struct {
   gorm.Model
   Height int64 `gorm:"not null"`
@@ -58,6 +57,7 @@ type State struct {
   Underlying utils.BigInt `gorm:"not null;type:string"`
   Epoch int64 `gorm:"not null"`
 }
+
 
 // create new MLS instance
 func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS {
@@ -284,7 +284,7 @@ func (m *MLS) Rebase(height uint64) error {
   }
 
   var state State
-  m.DB.First(&state, "id = 1")
+  m.CurrentTx.First(&state, "id = 1")
 
   contractUnderlying, err := m.MLSContract.InitSupply(&bind.CallOpts{
     BlockNumber: big.NewInt(int64(height)),
@@ -325,7 +325,7 @@ func (m *MLS) Rebase(height uint64) error {
   b := big.Int(state.Underlying)
   // verify contract underlying matches state underlying state.Underlying == contractUnderlying.String()
   if b.String() != contractUnderlying.String(){
-    m.Logger.Fatal(fmt.Sprintf("Contract underlying %s does not match state underlying %s, skipping rebase", contractUnderlying.String(), big.Int(*big.NewInt(100))))
+    m.Logger.Fatal(fmt.Sprintf("Contract underlying %s does not match state underlying %s, skipping rebase", contractUnderlying.String(), b.String()))
   }
 
   // calculate (offChainBalance + pendingMints - pendingBurns) * internalDecimals / contractUnderlying
