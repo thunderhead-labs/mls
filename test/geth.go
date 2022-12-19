@@ -12,6 +12,7 @@ import (
   "github.com/ethereum/go-ethereum/eth"
   "github.com/ethereum/go-ethereum/eth/ethconfig"
   "github.com/ethereum/go-ethereum/consensus/ethash"
+  "github.com/ethereum/go-ethereum/accounts/abi/bind"
 )
 
 var (
@@ -29,6 +30,15 @@ var genesis = &core.Genesis{
   BaseFee: big.NewInt(params.InitialBaseFee),
   GasLimit: 100000000,
   Difficulty: big.NewInt(1),
+}
+
+func GetTestAuth() (*bind.TransactOpts, error) {
+  auth, err := bind.NewKeyedTransactorWithChainID(RebaserKey, ChainID)
+  if err != nil {
+    return nil, err
+  }
+
+  return auth, nil
 }
 
 func GetTestClient() (*ethclient.Client, error) {
