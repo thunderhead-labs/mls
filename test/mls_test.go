@@ -33,7 +33,7 @@ func TestMain(t *testing.T) {
   burner := NewBurner(nil, &burnerConfig)
   oracle := NewOracle(nil, &oracleConfig)
 
-  m, err := CreateTestMLS(t)
+  m, err := CreateTestMLS(t, ".mls-test")
   if err != nil {
     t.Fatal(err)
   }

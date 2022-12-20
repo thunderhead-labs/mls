@@ -60,8 +60,8 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
   return mlsAddress, common.Address{}, nil
 }
 
-func CreateTestMLS(t *testing.T) (*mTypes.MLS, error) {
-  config, err := SetupTestMLSEnvironment(context.Background())
+func CreateTestMLS(t *testing.T, testingDir string) (*mTypes.MLS, error) {
+  config, err := SetupTestMLSEnvironment(context.Background(), testingDir)
   if err != nil {
     return nil, err
   }
@@ -76,7 +76,7 @@ func CreateTestMLS(t *testing.T) (*mTypes.MLS, error) {
 }
 
 // SetupTestMLS sets up the environment to create an MLS (geth node, initialize contracts, create a database)
-func SetupTestMLSEnvironment(ctx context.Context) (*mTypes.MLSConfig, error) {
+func SetupTestMLSEnvironment(ctx context.Context, testingDir string) (*mTypes.MLSConfig, error) {
   mlsConfig := mTypes.MLSConfig{
     DBPath: "",
     MLSAddress: "",
@@ -91,14 +91,14 @@ func SetupTestMLSEnvironment(ctx context.Context) (*mTypes.MLSConfig, error) {
   }
 
   // make the TempDir (make sure the path exists)
-  err := os.MkdirAll(TempDir, os.ModePerm)
+  err := os.MkdirAll(testingDir, os.ModePerm)
   if err != nil {
     return nil, err
   }
 
-  dbPath := filepath.Join(TempDir, "mls.db")
+  dbPath := filepath.Join(testingDir, "mls.db")
 
-  client, err := GetTestClient()
+  client, err := GetTestClient(testingDir)
 
   MLSAddress, RebaserAddress, err := InitializeTestContracts(client)
   if err != nil {
@@ -109,7 +109,7 @@ func SetupTestMLSEnvironment(ctx context.Context) (*mTypes.MLSConfig, error) {
   mlsConfig.RebaserAddress = RebaserAddress.Hex()
   mlsConfig.RebaserPK = "0x" + hex.EncodeToString(RebaserKey.D.Bytes())
   mlsConfig.DBPath = dbPath
-  mlsConfig.PrimaryNode = filepath.Join(TempDir, "geth.ipc")
+  mlsConfig.PrimaryNode = filepath.Join(testingDir, "geth.ipc")
   
   return &mlsConfig, nil
 }

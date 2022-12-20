@@ -41,9 +41,9 @@ func GetTestAuth() (*bind.TransactOpts, error) {
   return auth, nil
 }
 
-func GetTestClient() (*ethclient.Client, error) {
+func GetTestClient(testingDir string) (*ethclient.Client, error) {
   n, err := node.New(&node.Config{
-    IPCPath: filepath.Join(TempDir, "geth.ipc"),
+    IPCPath: filepath.Join(testingDir, "geth.ipc"),
   })
   if err != nil {
     return nil, err
