@@ -16,8 +16,8 @@ import (
 )
 
 var (
-  RebaserKey, _ = crypto.HexToECDSA("0000000000000000000000000000000000000000000000000000000000000001")
-  RebaserAddress = crypto.PubkeyToAddress(RebaserKey.PublicKey)
+  TestKey, _ = crypto.HexToECDSA("0000000000000000000000000000000000000000000000000000000000000001")
+  TestAddress = crypto.PubkeyToAddress(TestKey.PublicKey)
   TempDir, _ = filepath.Abs("./.mls-tmp")
   ChainID = big.NewInt(12345)
 )
@@ -25,7 +25,7 @@ var (
 var genesis = &core.Genesis{
   Config: params.AllEthashProtocolChanges,
   Alloc: core.GenesisAlloc{
-    RebaserAddress: {Balance: big.NewInt(1000000000000000000)},
+    TestAddress: {Balance: big.NewInt(1000000000000000000)},
   },
   BaseFee: big.NewInt(params.InitialBaseFee),
   GasLimit: 100000000,
@@ -33,7 +33,7 @@ var genesis = &core.Genesis{
 }
 
 func GetTestAuth() (*bind.TransactOpts, error) {
-  auth, err := bind.NewKeyedTransactorWithChainID(RebaserKey, ChainID)
+  auth, err := bind.NewKeyedTransactorWithChainID(TestKey, ChainID)
   if err != nil {
     return nil, err
   }
@@ -52,7 +52,7 @@ func GetTestClient(testingDir string) (*ethclient.Client, error) {
   genesis.Config.ChainID = ChainID
   config := &ethconfig.Config{Genesis: genesis}
   config.Ethash.PowMode = ethash.ModeTest
-  config.Miner.Etherbase = RebaserAddress
+  config.Miner.Etherbase = TestAddress
 
   ethservice, err := eth.New(n, config)
   if err != nil {

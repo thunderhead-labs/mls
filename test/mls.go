@@ -30,7 +30,7 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
   // fmt.Println("rebaser address", rebaserAddress.Hex())
 
   // deploy mls contract
-  auth, err := bind.NewKeyedTransactorWithChainID(RebaserKey, ChainID)
+  auth, err := bind.NewKeyedTransactorWithChainID(TestKey, ChainID)
   if err != nil {
     return common.Address{}, common.Address{}, err
   }
@@ -90,6 +90,14 @@ func SetupTestMLSEnvironment(ctx context.Context, testingDir string) (*mTypes.ML
     ChainID: 12345,
   }
 
+  // delete the testing directory if it exists
+  if _, err := os.Stat(testingDir); !os.IsNotExist(err) {
+    err = os.RemoveAll(testingDir)
+    if err != nil {
+      return nil, err
+    }
+  }
+
   // make the TempDir (make sure the path exists)
   err := os.MkdirAll(testingDir, os.ModePerm)
   if err != nil {
@@ -107,7 +115,7 @@ func SetupTestMLSEnvironment(ctx context.Context, testingDir string) (*mTypes.ML
 
   mlsConfig.MLSAddress = MLSAddress.Hex()
   mlsConfig.RebaserAddress = RebaserAddress.Hex()
-  mlsConfig.RebaserPK = "0x" + hex.EncodeToString(RebaserKey.D.Bytes())
+  mlsConfig.RebaserPK = "0x" + hex.EncodeToString(TestKey.D.Bytes())
   mlsConfig.DBPath = dbPath
   mlsConfig.PrimaryNode = filepath.Join(testingDir, "geth.ipc")
   
