@@ -21,7 +21,7 @@ import (
 )
 
 type MLSConfig struct {
-  MLSAddress string `json:"stflip_address"` // address of the main MLS contract (YamV3 fork, ../contracts/MLS.sol)
+  MLSAddress string `json:"mls_address"` // address of the main MLS contract (YamV3 fork, ../contracts/MLS.sol)
   RebaserAddress string `json:"rebaser_address"` // address of the Rebaser contract (../contracts/Rebaser.sol
   RebaserPK string `json:"rebaser_pk"` // private key of the rebaser (for signing transactions)
   PrimaryNode string `json:"primary_node"` // primary node to query EVM chain information
@@ -30,7 +30,7 @@ type MLSConfig struct {
   EVMReorgProtection int64 `json:"evm_reorg_protection"` // number of blocks before head that will be used as the latest block
   OffchainReorgProtection int64 `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
   RebaseInterval int64 `json:"rebase_interval"` // number of blocks between rebase events
-  DBPath string `json:"m.DB_path"` // path to the database
+  DBPath string `json:"db_path"` // path to the database
   ChainID int64 `json:"chain_id"` // chain id of the EVM chain
 }
 
