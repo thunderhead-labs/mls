@@ -30,7 +30,7 @@ func NewLogger(config *LoggerConfig) (*Logger) {
     Log: log.New(os.Stderr),
   }
 
-  logger = logger.ChangeDepth(2)
+  logger.Log = logger.Log.ChangeDepth(2)
 
   if config.TelegramToken != "" {
     telegramClient, _ := tg.NewBotAPI(config.TelegramToken)
