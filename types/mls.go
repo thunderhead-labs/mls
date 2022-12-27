@@ -96,10 +96,10 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 
 // if there is no state, initialize it from the current state of the MLSContract
 func (m *MLS) InitializeState() {
-  m.DB.AutoMigrate(&State{})
-
   tx := m.DB.Begin()
   m.CurrentTx = tx
+
+  m.CurrentTx.AutoMigrate(&State{})
 
   var count int64
   m.CurrentTx.Model(&State{}).Count(&count)
@@ -234,11 +234,11 @@ func (m *MLS) Start() {
         m.Logger.Fatal(err)
       }
 
-      m.DB.First(&state)
+      m.CurrentTx.First(&state)
 
       state.Height = safeHeight
       state.Epoch += 1
-      m.DB.Save(&state)
+      m.CurrentTx.Save(&state)
 
       err = m.CurrentTx.Commit().Error
       if err != nil {
