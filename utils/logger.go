@@ -25,6 +25,11 @@ type Logger struct {
 }
 
 func NewLogger(config *LoggerConfig) (*Logger) {
+  logger := &Logger{
+    Config: config,
+    Log: log.New(os.Stderr),
+  }
+
   if config.TelegramToken != "" {
     telegramClient, _ := tg.NewBotAPI(config.TelegramToken)
 
@@ -32,19 +37,17 @@ func NewLogger(config *LoggerConfig) (*Logger) {
     chat, _ := telegramClient.GetChat(tg.ChatConfig{
       ChatID: config.ChatId,
     })
+
+    logger.TelegramBot = telegramClient
+    logger.TelegramChat = &chat
   }
 
   if config.SlackToken != "" {
     slackClient := slack.New(config.SlackToken)
+    logger.SlackClient = slackClient
   }
 
-  return &Logger {
-    Config: config,
-    TelegramBot: telegramClient,
-    TelegramChat: &chat,
-    SlackClient: slackClient,
-    Log: log.New(os.Stderr),
-  }
+  return logger
 }
 
 func (l *Logger) Send(v ...interface{}) {
