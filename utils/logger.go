@@ -1,7 +1,7 @@
 package utils
 
 import (
-  "github.com/mandala/go-log"
+  "github.com/dragondmoney/go-log"
   "os"
   "fmt"
 
@@ -29,6 +29,8 @@ func NewLogger(config *LoggerConfig) (*Logger) {
     Config: config,
     Log: log.New(os.Stderr),
   }
+
+  logger = logger.ChangeDepth(2)
 
   if config.TelegramToken != "" {
     telegramClient, _ := tg.NewBotAPI(config.TelegramToken)

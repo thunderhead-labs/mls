@@ -3,9 +3,9 @@ module github.com/thunderhead-labs/mls
 go 1.18
 
 require (
+	github.com/dragondmoney/go-log v0.0.0-20221227200630-1a98c066081d
 	github.com/ethereum/go-ethereum v1.10.16
 	github.com/go-telegram-bot-api/telegram-bot-api v4.6.4+incompatible
-	github.com/mandala/go-log v0.1.0
 	github.com/slack-go/slack v0.11.4
 	gorm.io/driver/sqlite v1.4.3
 	gorm.io/gorm v1.24.2
