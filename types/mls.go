@@ -96,18 +96,23 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 
 // if there is no state, initialize it from the current state of the MLSContract
 func (m *MLS) InitializeState() {
-  tx := m.DB.Begin()
-  m.CurrentTx = tx
+  m.CurrentTx = m.DB.Begin()
 
-  m.CurrentTx.AutoMigrate(&State{})
+  if err := m.CurrentTx.AutoMigrate(&State{}); err != nil {
+    m.Logger.Fatal(err)
+  }
 
   var count int64
-  m.CurrentTx.Model(&State{}).Count(&count)
+  if err := m.CurrentTx.Model(&State{}).Count(&count).Error ; err != nil {
+    m.Logger.Fatal(err)
+  }
 
   m.Logger.Info(fmt.Sprintf("Number of state objects: %d", count))
   if count == 1 {
     m.Logger.Info("State already initialized")
-    m.CurrentTx.Commit()
+    if err := m.CurrentTx.Commit().Error ; err != nil {
+      m.Logger.Fatal(err)
+    }
     return
   } else if count > 1 {
     m.Logger.Fatal("More than one state object found")
@@ -187,9 +192,13 @@ func (m *MLS) InitializeState() {
     Epoch: epoch.Int64(),
   }
 
-  m.CurrentTx.Create(&state)
+  if err := m.CurrentTx.Create(&state).Error ; err != nil {
+    m.Logger.Fatal(err)
+  }
 
-  m.CurrentTx.Commit()
+  if err := m.CurrentTx.Commit().Error ; err != nil {
+    m.Logger.Fatal(err)
+  }
 }
 
 // main loop
@@ -234,13 +243,16 @@ func (m *MLS) Start() {
         m.Logger.Fatal(err)
       }
 
-      m.CurrentTx.First(&state)
+      if err := m.CurrentTx.First(&state).Error ; err != nil {
+        m.Logger.Fatal(err)
+      }
       state.Height = safeHeight
       state.Epoch += 1
-      m.CurrentTx.Save(&state)
+      if err := m.CurrentTx.Save(&state).Error ; err != nil {
+        m.Logger.Fatal(err)
+      }
 
-      err = m.CurrentTx.Commit().Error
-      if err != nil {
+      if err := m.CurrentTx.Commit().Error ; err != nil {
         m.Logger.Fatal(err)
       }
     } else {
@@ -283,7 +295,9 @@ func (m *MLS) Rebase(height uint64) error {
   }
 
   var state State
-  m.CurrentTx.First(&state, "id = 1")
+  if err := m.CurrentTx.First(&state).Error ; err != nil {
+    m.Logger.Fatal(err)
+  }
 
   contractUnderlying, err := m.MLSContract.InitSupply(&bind.CallOpts{
     BlockNumber: big.NewInt(int64(height)),
