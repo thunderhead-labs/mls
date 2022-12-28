@@ -107,6 +107,7 @@ func (m *MLS) InitializeState() {
   m.Logger.Info(fmt.Sprintf("Number of state objects: %d", count))
   if count == 1 {
     m.Logger.Info("State already initialized")
+    m.CurrentTx.Commit()
     return
   } else if count > 1 {
     m.Logger.Fatal("More than one state object found")
@@ -226,8 +227,7 @@ func (m *MLS) Start() {
     // if the rebaser is behind it will only do the latest rebase
     safeHeight := int64(height) - m.Config.EVMReorgProtection
     if safeHeight % m.Config.RebaseInterval == 0 {
-      tx := m.DB.Begin()
-      m.CurrentTx = tx
+      m.CurrentTx = m.DB.Begin()
 
       err = m.Rebase(uint64(safeHeight))
       if err != nil {
@@ -235,7 +235,6 @@ func (m *MLS) Start() {
       }
 
       m.CurrentTx.First(&state)
-
       state.Height = safeHeight
       state.Epoch += 1
       m.CurrentTx.Save(&state)
