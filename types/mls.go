@@ -18,6 +18,8 @@ import (
 
   "gorm.io/gorm"
   "gorm.io/driver/sqlite"
+
+  "github.com/cheggaaa/pb/v3"
 )
 
 type MLSConfig struct {
@@ -208,15 +210,29 @@ func (m *MLS) Start() {
 
   m.Logger.Info(fmt.Sprintf("Starting MLS at epoch %d, prev_rebase_factor %s, underlying %s, height %d", state.Epoch, state.PrevRebaseFactor, state.Underlying, state.Height))
 
+  height, err := m.PrimaryNode.BlockNumber(m.Ctx)
+  if err != nil {
+    m.Logger.Fatal(err)
+  }
+
+  s := int64(height) - m.Config.EVMReorgProtection
+  // bar := progressbar.NewOptions(int((s + m.Config.RebaseInterval - s % m.Config.RebaseInterval) - s),
+    // progressbar.OptionSetDescription("Waiting for next rebase..."),
+  // )
+  bar := pb.StartNew(int((s + m.Config.RebaseInterval - s % m.Config.RebaseInterval) - s))
+  bar.SetWidth(100)
+
   // start the minter
   for {
+    p := height
     // get latest chain height
-    height, err := m.PrimaryNode.BlockNumber(m.Ctx)
+    height, err = m.PrimaryNode.BlockNumber(m.Ctx)
     if err != nil {
       m.Logger.Fatal(err)
     }
 
-  
+    bar.Add(int(height - p))
+
     // if the rebaser is behind it will do 5 rebases
     // targetHeight := state.Height + m.Config.RebaseInterval
     // m.Logger.Info(fmt.Sprintf("Current height: %d, Next rebase at %d", height, targetHeight + m.Config.EVMReorgProtection))
@@ -236,6 +252,8 @@ func (m *MLS) Start() {
     // if the rebaser is behind it will only do the latest rebase
     safeHeight := int64(height) - m.Config.EVMReorgProtection
     if safeHeight % m.Config.RebaseInterval == 0 {
+      bar.Finish()
+
       m.CurrentTx = m.DB.Begin()
 
       err = m.Rebase(uint64(safeHeight))
@@ -255,9 +273,11 @@ func (m *MLS) Start() {
       if err := m.CurrentTx.Commit().Error ; err != nil {
         m.Logger.Fatal(err)
       }
-    } else {
-      m.Logger.Info(fmt.Sprintf("Current (safe)height: %d, Next rebase at %d", safeHeight, safeHeight + m.Config.RebaseInterval - safeHeight % m.Config.RebaseInterval))
-    }
+
+      m.Logger.Info("Waiting for next rebase...")
+      bar = pb.StartNew(int(m.Config.RebaseInterval))
+      bar.SetWidth(100)
+    } 
 
     time.Sleep(2 * time.Second)
   }
