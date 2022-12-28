@@ -1,12 +1,4 @@
-# mls
-
-# MLS - Modular Liquid Staking
-
-Created: November 5, 2022 11:38 AM
-ETA Completion Date: November 20, 2022
-Last Edited Time: December 28, 2022 11:57 AM
-Status: In Progress
-Type: Technical Spec
+# mls - Modular Liquid Staking
 
 ## Purpose
 
