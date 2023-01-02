@@ -208,7 +208,7 @@ func (m *MLS) Start() {
   var state State
   m.DB.First(&state)
 
-  m.Logger.Info(fmt.Sprintf("Starting MLS at epoch %d, prev_rebase_factor %s, underlying %s, height %d", state.Epoch, state.PrevRebaseFactor, state.Underlying, state.Height))
+  m.Logger.Info(fmt.Sprintf("Starting MLS at epoch %d, prev_rebase_factor %v, underlying %v, height %d", state.Epoch, big.Int(state.PrevRebaseFactor), big.Int(state.Underlying), state.Height))
 
   height, err := m.PrimaryNode.BlockNumber(m.Ctx)
   if err != nil {
@@ -279,7 +279,7 @@ func (m *MLS) Start() {
       bar.SetWidth(100)
     } 
 
-    time.Sleep(2 * time.Second)
+    time.Sleep(1 * time.Second)
   }
 }
 
@@ -366,10 +366,9 @@ func (m *MLS) Rebase(height uint64) error {
   newRebaseFactor.Add(offChainBalance, pendingMints)
   newRebaseFactor.Sub(newRebaseFactor, pendingBurns)
   newRebaseFactor.Mul(newRebaseFactor, internalDecimals)
-  m.Logger.Info("newRebaseFactor", "newRebaseFactor", newRebaseFactor)
   newRebaseFactor.Div(newRebaseFactor, contractUnderlying)
 
-  m.Logger.Info(fmt.Sprintf("Rebasing with epoch %d, prev_rebase_factor %s, underlying %s, contractUnderlying %s, pendingMints %s, pendingBurns %s, newRebaseFactor %s, offchain balance %s, height %d", state.Epoch, state.PrevRebaseFactor, state.Underlying, contractUnderlying, pendingMints.String(), pendingBurns.String(), newRebaseFactor.String(), offChainBalance.String(), height))
+  m.Logger.Info(fmt.Sprintf("Rebasing with epoch %d, prev_rebase_factor %v, underlying %v, contractUnderlying %s, pendingMints %s, pendingBurns %s, newRebaseFactor %s, offchain balance %s, height %d", state.Epoch, big.Int(state.PrevRebaseFactor), big.Int(state.Underlying), contractUnderlying, pendingMints.String(), pendingBurns.String(), newRebaseFactor.String(), offChainBalance.String(), height))
 
   auth, err := bind.NewKeyedTransactorWithChainID(m.RebaserKey, big.NewInt(m.Config.ChainID))
   if err != nil {
@@ -387,7 +386,7 @@ func (m *MLS) Rebase(height uint64) error {
   }
 
   m.Logger.Info(fmt.Sprintf("Rebase tx sent: %s", tx.Hash().Hex()))
-  m.Logger.Send(fmt.Sprintf("Rebasing with epoch %d\nPrevious rebase factor: %s\nUnderlying: %s\nContract underlying: %s\nPending mints: %s\nPending burns: %s\nNew Rebase Factor %s\nOffchain Balance %s\nHeight %d\n Transaction Hash: %s", state.Epoch, state.PrevRebaseFactor, state.Underlying, contractUnderlying, pendingMints.String(), pendingBurns.String(), newRebaseFactor.String(), offChainBalance.String(), height, tx.Hash().Hex()))
+  m.Logger.Send(fmt.Sprintf("Rebasing with epoch %d\nPrevious rebase factor: %v\nUnderlying: %v\nContract underlying: %v\nPending mints: %s\nPending burns: %s\nNew Rebase Factor %s\nOffchain Balance %s\nHeight %d\n Transaction Hash: %s", state.Epoch, big.Int(state.PrevRebaseFactor), big.Int(state.Underlying), contractUnderlying.String(), pendingMints.String(), pendingBurns.String(), newRebaseFactor.String(), offChainBalance.String(), height, tx.Hash().Hex()))
 
   // wait for transaction to be mined
   _, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
@@ -397,6 +396,12 @@ func (m *MLS) Rebase(height uint64) error {
   }
 
   m.Logger.Info(fmt.Sprintf("Rebased to %d, tx %s, height %d", newRebaseFactor, tx.Hash().String(), height))
+
+  state.PrevRebaseFactor = utils.BigInt(*newRebaseFactor)
+
+  if err := m.CurrentTx.Save(&state).Error ; err != nil {
+    m.Logger.Fatal(err)
+  }
 
   return nil
 }
