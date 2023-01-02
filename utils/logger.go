@@ -54,15 +54,20 @@ func NewLogger(config *LoggerConfig) (*Logger) {
 
 func (l *Logger) Send(v ...interface{}) {
   msg := fmt.Sprint(v...)
-  message := tg.NewMessage(l.TelegramChat.ID, msg)
-  _, err := l.TelegramBot.Send(message)
-  if err != nil {
-    l.Log.Error(err)
+
+  if l.TelegramBot != nil {
+    message := tg.NewMessage(l.TelegramChat.ID, msg)
+    _, err := l.TelegramBot.Send(message)
+    if err != nil {
+      l.Log.Error(err)
+    }
   }
 
-  _, _, err = l.SlackClient.PostMessage(l.Config.SlackChannel, slack.MsgOptionText(msg, false))
-  if err != nil {
-    l.Log.Error(err)
+  if l.SlackClient != nil {
+    _, _, err := l.SlackClient.PostMessage(l.Config.SlackChannel, slack.MsgOptionText(msg, false))
+    if err != nil {
+      l.Log.Error(err)
+    }
   }
 }
 
