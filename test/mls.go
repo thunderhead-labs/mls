@@ -34,7 +34,17 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
 		return common.Address{}, common.Address{}, err
 	}
 
-	mlsAddress, tx, _, err := mlsContract.DeployMLS(auth, client)
+	mlsAddress, tx, contract, err := mlsContract.DeployMLS(auth, client)
+	if err != nil {
+		return common.Address{}, common.Address{}, err
+	}
+
+	_, err = bind.WaitMined(context.Background(), client, tx)
+	if err != nil {
+		return common.Address{}, common.Address{}, err
+	}
+
+	tx, err = contract.Initialize(auth, "mls", "mls", 18)
 	if err != nil {
 		return common.Address{}, common.Address{}, err
 	}

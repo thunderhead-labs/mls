@@ -393,7 +393,8 @@ func (m *MLS) Rebase(height uint64) error {
 		return err
 	}
 
-	decimalsInt := big.NewInt(int64(decimals))
+	decimalsInt := new(big.Int)
+	decimalsInt.Exp(big.NewInt(10), big.NewInt(int64(decimals)), nil)
 	prevRebaseFactor := big.Int(state.PrevRebaseFactor)
 	underlying := big.Int(state.Underlying)
 	pendingMints = pendingMints.Div(pendingMints, decimalsInt)
@@ -401,14 +402,14 @@ func (m *MLS) Rebase(height uint64) error {
 	offChainBalance = offChainBalance.Div(offChainBalance, decimalsInt)
 
 	m.Logger.Send(fmt.Sprintf(`Rebasing with epoch %d
-Previous rebase factor: %v
-Underlying: %v
+Previous rebase factor: %s
+Underlying: %s
 Pending mints: %s
 Pending burns: %s
 Offchain Balance %s
 New Rebase Factor %s
 Height %d
-Tx Hash %s`, state.Epoch, prevRebaseFactor, underlying, pendingMints.String(), pendingBurns.String(), offChainBalance.String(), newRebaseFactor.String(), height, tx.Hash().Hex()))
+Tx Hash %s`, state.Epoch, prevRebaseFactor.String(), underlying.String(), pendingMints.String(), pendingBurns.String(), offChainBalance.String(), newRebaseFactor.String(), height, tx.Hash().Hex()))
 
 	// wait for transaction to be mined
 	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
