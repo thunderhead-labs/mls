@@ -1,32 +1,32 @@
 package test
 
 import (
-  "math/big"
+	"math/big"
 
-  mTypes "github.com/thunderhead-labs/mls/types"
+	mTypes "github.com/thunderhead-labs/mls/types"
 )
 
 type BurnerConfig struct {
-  BurnedPerBlock *big.Int
+	BurnedPerBlock *big.Int
 }
 
 type TestBurner struct {
-  MLS *mTypes.MLS
-  BurnerConfig *BurnerConfig
+	MLS          *mTypes.MLS
+	BurnerConfig *BurnerConfig
 }
 
 func NewBurner(mls *mTypes.MLS, config *BurnerConfig) *TestBurner {
-  return &TestBurner{
-    MLS: mls,
-    BurnerConfig: config,
-  }
+	return &TestBurner{
+		MLS:          mls,
+		BurnerConfig: config,
+	}
 }
 
 func (b *TestBurner) GetBurns(height uint64) error {
-  return nil
+	return nil
 }
 
 func (b *TestBurner) ConfirmBurns(height uint64) (*big.Int, error) {
-  h := new(big.Int).SetUint64(height)
-  return new(big.Int).Mul(h, b.BurnerConfig.BurnedPerBlock), nil
+	h := new(big.Int).SetUint64(height)
+	return new(big.Int).Mul(h, b.BurnerConfig.BurnedPerBlock), nil
 }

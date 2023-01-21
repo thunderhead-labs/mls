@@ -1,29 +1,29 @@
 package test
 
 import (
-  "math/big"
+	"math/big"
 
-  mTypes "github.com/thunderhead-labs/mls/types"
+	mTypes "github.com/thunderhead-labs/mls/types"
 )
 
 type OracleConfig struct {
-  CreatedPerBlock *big.Int
+	CreatedPerBlock *big.Int
 }
 
 type TestOracle struct {
-  MLS *mTypes.MLS
-  OracleConfig *OracleConfig
+	MLS          *mTypes.MLS
+	OracleConfig *OracleConfig
 }
 
-func NewOracle(mls *mTypes.MLS, config *OracleConfig) (*TestOracle) {
-  return &TestOracle{
-    MLS: mls,
-    OracleConfig: config,
-  }
+func NewOracle(mls *mTypes.MLS, config *OracleConfig) *TestOracle {
+	return &TestOracle{
+		MLS:          mls,
+		OracleConfig: config,
+	}
 }
 
 func (o *TestOracle) GetBalances(height uint64) (*big.Int, error) {
-  h := new(big.Int).SetUint64(height)
+	h := new(big.Int).SetUint64(height)
 
-  return new(big.Int).Mul(h, o.OracleConfig.CreatedPerBlock), nil
+	return new(big.Int).Mul(h, o.OracleConfig.CreatedPerBlock), nil
 }

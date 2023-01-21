@@ -1,33 +1,33 @@
 package test
 
 import (
-  "testing" 
+	"testing"
 )
 
 type TestLogger struct {
-  t *testing.T
+	t *testing.T
 }
 
 func NewTestLogger(t *testing.T) *TestLogger {
-  return &TestLogger{t: t}
+	return &TestLogger{t: t}
 }
 
 func (l *TestLogger) Info(args ...interface{}) {
-  l.t.Log(args...)
+	l.t.Log(args...)
 }
 
 func (l *TestLogger) Debug(args ...interface{}) {
-  l.t.Log(args...)
+	l.t.Log(args...)
 }
 
 func (l *TestLogger) Error(args ...interface{}) {
-  l.t.Error(args...)
+	l.t.Error(args...)
 }
 
 func (l *TestLogger) Fatal(args ...interface{}) {
-  l.t.Fatal(args...)
+	l.t.Fatal(args...)
 }
 
 func (l *TestLogger) Send(args ...interface{}) {
-  l.t.Log(args...)
+	l.t.Log(args...)
 }
