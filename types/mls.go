@@ -3,6 +3,7 @@ package types
 import (
   "fmt"
   "math/big"
+  "math"
   "context"
   "crypto/ecdsa"
   "time"
@@ -386,7 +387,32 @@ func (m *MLS) Rebase(height uint64) error {
   }
 
   m.Logger.Info(fmt.Sprintf("Rebase tx sent: %s", tx.Hash().Hex()))
-  m.Logger.Send(fmt.Sprintf("Rebasing with epoch %d\nPrevious rebase factor: %v\nUnderlying: %v\nContract underlying: %v\nPending mints: %s\nPending burns: %s\nNew Rebase Factor %s\nOffchain Balance %s\nHeight %d\n Transaction Hash: %s", state.Epoch, big.Int(state.PrevRebaseFactor), big.Int(state.Underlying), contractUnderlying.String(), pendingMints.String(), pendingBurns.String(), newRebaseFactor.String(), offChainBalance.String(), height, tx.Hash().Hex()))
+
+  decimals, err := m.MLSContract.Decimals(&bind.CallOpts{
+    BlockNumber: big.NewInt(int64(height)),
+    Context: m.Ctx,
+  })
+  if err != nil {
+    m.Logger.Info("Error getting contract decimals")
+    return err
+  }
+
+  decimalsInt := big.NewInt(int64(decimals))
+  prevRebaseFactor := big.Int(state.PrevRebaseFactor)
+  underlying := big.Int(state.Underlying)
+  pendingMints = pendingMints.Div(pendingMints, decimalsInt)
+  pendingBurns = pendingBurns.Div(pendingBurns, decimalsInt)
+  offChainBalance = offChainBalance.Div(offChainBalance, decimalsInt)
+
+  m.Logger.Send(fmt.Sprintf(`Rebasing with epoch %d
+Previous rebase factor: %v
+Underlying: %v
+Pending mints: %s
+Pending burns: %s
+Offchain Balance %s
+New Rebase Factor %s
+Height %d
+Tx Hash %s`, state.Epoch, prevRebaseFactor, underlying, pendingMints.String(), pendingBurns.String(), offChainBalance.String(), newRebaseFactor.String(), height, tx.Hash().Hex()))
 
   // wait for transaction to be mined
   _, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
