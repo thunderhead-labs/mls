@@ -53,6 +53,7 @@ func NewLogger(config *LoggerConfig) *Logger {
 }
 
 func (l *Logger) Send(v ...interface{}) {
+	l.Log.Info(v...)
 	msg := fmt.Sprint(v...)
 
 	if l.TelegramBot != nil {
