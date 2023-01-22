@@ -36,6 +36,7 @@ type MLSConfig struct {
 	ChainID                 int64   `json:"chain_id"`                  // chain id of the EVM chain
 }
 
+// The primary type
 type MLS struct {
 	Config      *MLSConfig
 	DB          *gorm.DB
@@ -59,7 +60,7 @@ type State struct {
 	Epoch            int64        `gorm:"not null"`
 }
 
-// create new MLS instance
+// Create a new MLS instance
 func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS {
 	logger.Info("Opening MLS database at " + config.DBPath)
 	db, err := gorm.Open(sqlite.Open(config.DBPath), nil)
@@ -283,6 +284,7 @@ func (m *MLS) Start() {
 	}
 }
 
+// Default rebase function
 func (m *MLS) Rebase(height uint64) error {
 	err := m.Minter.GetMints(height)
 	if err != nil {

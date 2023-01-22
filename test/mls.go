@@ -17,6 +17,7 @@ import (
 	// "github.com/ethereum/go-ethereum/crypto"
 )
 
+// InitializeTestContracts initializes the MLS and Rebaser contracts
 func InitializeTestContracts(client *ethclient.Client) (common.Address, common.Address, error) {
 	// TODO: figure out why this is not working (gas exceed allowance)
 
@@ -69,6 +70,7 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
 	return mlsAddress, common.Address{}, nil
 }
 
+// Creates a private network, testing directory, a database, and a new MLS instance
 func CreateTestMLS(t *testing.T, testingDir string) (*mTypes.MLS, error) {
 	config, err := SetupTestMLSEnvironment(context.Background(), testingDir)
 	if err != nil {

@@ -32,6 +32,7 @@ var genesis = &core.Genesis{
 	Difficulty: big.NewInt(1),
 }
 
+// Returns the auth that all the contracts and genesis were created with.
 func GetTestAuth() (*bind.TransactOpts, error) {
 	auth, err := bind.NewKeyedTransactorWithChainID(TestKey, ChainID)
 	if err != nil {
@@ -41,6 +42,7 @@ func GetTestAuth() (*bind.TransactOpts, error) {
 	return auth, nil
 }
 
+// Returns an eth client that is connected to the test network.
 func GetTestClient(testingDir string) (*ethclient.Client, error) {
 	n, err := node.New(&node.Config{
 		IPCPath: filepath.Join(testingDir, "geth.ipc"),

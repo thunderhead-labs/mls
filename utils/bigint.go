@@ -6,6 +6,7 @@ import (
 	"math/big"
 )
 
+// BigInt is a wrapper around big.Int that implements the sql.Scanner and driver.Valuer interfaces, gorm does not support BigInts by default
 type BigInt big.Int
 
 func (b BigInt) Value() (driver.Value, error) {

@@ -25,6 +25,7 @@ type Logger struct {
 	Log          *log.Logger
 }
 
+// CreateLogger creates a logger with the given config
 func NewLogger(config *LoggerConfig) *Logger {
 	logger := &Logger{
 		Config: config,
@@ -52,6 +53,7 @@ func NewLogger(config *LoggerConfig) *Logger {
 	return logger
 }
 
+// Log the given message, and send it to the telegram and slack channels
 func (l *Logger) Send(v ...interface{}) {
 	l.Log.Info(v...)
 	msg := fmt.Sprint(v...)
