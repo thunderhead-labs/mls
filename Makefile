@@ -1,17 +1,3 @@
-generate_models:
-	echo "Generating models..."
-	sqlite3 test.db < $(schema)
-	
-	printf '%s\n' '[sqlite3]' 'dbname="test.db"' > test.sqlboiler.toml
-	
-	sqlboiler --wipe --config test.sqlboiler.toml sqlite3
-	bash -c 'printf "package models \nconst Schema = \`%s\`" "$$(cat $$schema)" > models/schema.go'
-
-	echo "Removing redundant files..."
-
-	rm test.sqlboiler.toml
-	rm test.db
-
 compile_soldity:
 	echo "Compiling solidity..."
 	solcjs --include-path ./contracts/ --abi --bin --overwrite -o ./contracts/build ./contracts/*.sol
