@@ -17,6 +17,7 @@ import "github.com/thunderhead-labs/mls/test"
 - [type BurnerConfig](<#type-burnerconfig>)
 - [type MinterConfig](<#type-minterconfig>)
 - [type OracleConfig](<#type-oracleconfig>)
+- [type RebaserConfig](<#type-rebaserconfig>)
 - [type TestBurner](<#type-testburner>)
   - [func NewBurner(mls *mTypes.MLS, config *BurnerConfig) *TestBurner](<#func-newburner>)
   - [func (b *TestBurner) ConfirmBurns(height uint64) (*big.Int, error)](<#func-testburner-confirmburns>)
@@ -35,6 +36,9 @@ import "github.com/thunderhead-labs/mls/test"
 - [type TestOracle](<#type-testoracle>)
   - [func NewOracle(mls *mTypes.MLS, config *OracleConfig) *TestOracle](<#func-neworacle>)
   - [func (o *TestOracle) GetBalances(height uint64) (*big.Int, error)](<#func-testoracle-getbalances>)
+- [type TestRebaser](<#type-testrebaser>)
+  - [func NewRebaser(mls *mTypes.MLS, config *RebaserConfig) *TestRebaser](<#func-newrebaser>)
+  - [func (r *TestRebaser) Rebase(height uint64) error](<#func-testrebaser-rebase>)
 
 
 ## Variables
@@ -48,7 +52,7 @@ var (
 )
 ```
 
-## func CreateTestMLS
+## func [CreateTestMLS](<https://github.com/thunderhead-labs/mls/blob/master/test/mls.go#L74>)
 
 ```go
 func CreateTestMLS(t *testing.T, testingDir string) (*mTypes.MLS, error)
@@ -56,7 +60,7 @@ func CreateTestMLS(t *testing.T, testingDir string) (*mTypes.MLS, error)
 
 Creates a private network, testing directory, a database, and a new MLS instance
 
-## func GetTestAuth
+## func [GetTestAuth](<https://github.com/thunderhead-labs/mls/blob/master/test/geth.go#L36>)
 
 ```go
 func GetTestAuth() (*bind.TransactOpts, error)
@@ -64,7 +68,7 @@ func GetTestAuth() (*bind.TransactOpts, error)
 
 Returns the auth that all the contracts and genesis were created with.
 
-## func GetTestClient
+## func [GetTestClient](<https://github.com/thunderhead-labs/mls/blob/master/test/geth.go#L46>)
 
 ```go
 func GetTestClient(testingDir string) (*ethclient.Client, error)
@@ -72,7 +76,7 @@ func GetTestClient(testingDir string) (*ethclient.Client, error)
 
 Returns an eth client that is connected to the test network.
 
-## func InitializeTestContracts
+## func [InitializeTestContracts](<https://github.com/thunderhead-labs/mls/blob/master/test/mls.go#L21>)
 
 ```go
 func InitializeTestContracts(client *ethclient.Client) (common.Address, common.Address, error)
@@ -80,7 +84,7 @@ func InitializeTestContracts(client *ethclient.Client) (common.Address, common.A
 
 InitializeTestContracts initializes the MLS and Rebaser contracts
 
-## func SetupTestMLSEnvironment
+## func [SetupTestMLSEnvironment](<https://github.com/thunderhead-labs/mls/blob/master/test/mls.go#L94>)
 
 ```go
 func SetupTestMLSEnvironment(ctx context.Context, testingDir string) (*mTypes.MLSConfig, error)
@@ -88,7 +92,7 @@ func SetupTestMLSEnvironment(ctx context.Context, testingDir string) (*mTypes.ML
 
 SetupTestMLS sets up the environment to create an MLS \(geth node, initialize contracts, create a database\)
 
-## type BurnerConfig
+## type [BurnerConfig](<https://github.com/thunderhead-labs/mls/blob/master/test/burner.go#L9-L11>)
 
 ```go
 type BurnerConfig struct {
@@ -96,7 +100,7 @@ type BurnerConfig struct {
 }
 ```
 
-## type MinterConfig
+## type [MinterConfig](<https://github.com/thunderhead-labs/mls/blob/master/test/minter.go#L9-L11>)
 
 ```go
 type MinterConfig struct {
@@ -104,7 +108,7 @@ type MinterConfig struct {
 }
 ```
 
-## type OracleConfig
+## type [OracleConfig](<https://github.com/thunderhead-labs/mls/blob/master/test/oracle.go#L9-L11>)
 
 ```go
 type OracleConfig struct {
@@ -112,7 +116,13 @@ type OracleConfig struct {
 }
 ```
 
-## type TestBurner
+## type [RebaserConfig](<https://github.com/thunderhead-labs/mls/blob/master/test/rebaser.go#L14>)
+
+```go
+type RebaserConfig struct{}
+```
+
+## type [TestBurner](<https://github.com/thunderhead-labs/mls/blob/master/test/burner.go#L13-L16>)
 
 ```go
 type TestBurner struct {
@@ -121,25 +131,25 @@ type TestBurner struct {
 }
 ```
 
-### func NewBurner
+### func [NewBurner](<https://github.com/thunderhead-labs/mls/blob/master/test/burner.go#L18>)
 
 ```go
 func NewBurner(mls *mTypes.MLS, config *BurnerConfig) *TestBurner
 ```
 
-### func \(\*TestBurner\) ConfirmBurns
+### func \(\*TestBurner\) [ConfirmBurns](<https://github.com/thunderhead-labs/mls/blob/master/test/burner.go#L29>)
 
 ```go
 func (b *TestBurner) ConfirmBurns(height uint64) (*big.Int, error)
 ```
 
-### func \(\*TestBurner\) GetBurns
+### func \(\*TestBurner\) [GetBurns](<https://github.com/thunderhead-labs/mls/blob/master/test/burner.go#L25>)
 
 ```go
 func (b *TestBurner) GetBurns(height uint64) error
 ```
 
-## type TestLogger
+## type [TestLogger](<https://github.com/thunderhead-labs/mls/blob/master/test/logger.go#L7-L9>)
 
 ```go
 type TestLogger struct {
@@ -147,43 +157,43 @@ type TestLogger struct {
 }
 ```
 
-### func NewTestLogger
+### func [NewTestLogger](<https://github.com/thunderhead-labs/mls/blob/master/test/logger.go#L11>)
 
 ```go
 func NewTestLogger(t *testing.T) *TestLogger
 ```
 
-### func \(\*TestLogger\) Debug
+### func \(\*TestLogger\) [Debug](<https://github.com/thunderhead-labs/mls/blob/master/test/logger.go#L19>)
 
 ```go
 func (l *TestLogger) Debug(args ...interface{})
 ```
 
-### func \(\*TestLogger\) Error
+### func \(\*TestLogger\) [Error](<https://github.com/thunderhead-labs/mls/blob/master/test/logger.go#L23>)
 
 ```go
 func (l *TestLogger) Error(args ...interface{})
 ```
 
-### func \(\*TestLogger\) Fatal
+### func \(\*TestLogger\) [Fatal](<https://github.com/thunderhead-labs/mls/blob/master/test/logger.go#L27>)
 
 ```go
 func (l *TestLogger) Fatal(args ...interface{})
 ```
 
-### func \(\*TestLogger\) Info
+### func \(\*TestLogger\) [Info](<https://github.com/thunderhead-labs/mls/blob/master/test/logger.go#L15>)
 
 ```go
 func (l *TestLogger) Info(args ...interface{})
 ```
 
-### func \(\*TestLogger\) Send
+### func \(\*TestLogger\) [Send](<https://github.com/thunderhead-labs/mls/blob/master/test/logger.go#L31>)
 
 ```go
 func (l *TestLogger) Send(args ...interface{})
 ```
 
-## type TestMinter
+## type [TestMinter](<https://github.com/thunderhead-labs/mls/blob/master/test/minter.go#L13-L16>)
 
 ```go
 type TestMinter struct {
@@ -192,25 +202,25 @@ type TestMinter struct {
 }
 ```
 
-### func NewMinter
+### func [NewMinter](<https://github.com/thunderhead-labs/mls/blob/master/test/minter.go#L18>)
 
 ```go
 func NewMinter(mls *mTypes.MLS, config *MinterConfig) *TestMinter
 ```
 
-### func \(\*TestMinter\) ConfirmMints
+### func \(\*TestMinter\) [ConfirmMints](<https://github.com/thunderhead-labs/mls/blob/master/test/minter.go#L29>)
 
 ```go
 func (m *TestMinter) ConfirmMints(height uint64) (*big.Int, error)
 ```
 
-### func \(\*TestMinter\) GetMints
+### func \(\*TestMinter\) [GetMints](<https://github.com/thunderhead-labs/mls/blob/master/test/minter.go#L25>)
 
 ```go
 func (m *TestMinter) GetMints(height uint64) error
 ```
 
-## type TestOracle
+## type [TestOracle](<https://github.com/thunderhead-labs/mls/blob/master/test/oracle.go#L13-L16>)
 
 ```go
 type TestOracle struct {
@@ -219,14 +229,35 @@ type TestOracle struct {
 }
 ```
 
-### func NewOracle
+### func [NewOracle](<https://github.com/thunderhead-labs/mls/blob/master/test/oracle.go#L18>)
 
 ```go
 func NewOracle(mls *mTypes.MLS, config *OracleConfig) *TestOracle
 ```
 
-### func \(\*TestOracle\) GetBalances
+### func \(\*TestOracle\) [GetBalances](<https://github.com/thunderhead-labs/mls/blob/master/test/oracle.go#L25>)
 
 ```go
 func (o *TestOracle) GetBalances(height uint64) (*big.Int, error)
+```
+
+## type [TestRebaser](<https://github.com/thunderhead-labs/mls/blob/master/test/rebaser.go#L16-L19>)
+
+```go
+type TestRebaser struct {
+    MLS           *mTypes.MLS
+    RebaserConfig *RebaserConfig
+}
+```
+
+### func [NewRebaser](<https://github.com/thunderhead-labs/mls/blob/master/test/rebaser.go#L21>)
+
+```go
+func NewRebaser(mls *mTypes.MLS, config *RebaserConfig) *TestRebaser
+```
+
+### func \(\*TestRebaser\) [Rebase](<https://github.com/thunderhead-labs/mls/blob/master/test/rebaser.go#L28>)
+
+```go
+func (r *TestRebaser) Rebase(height uint64) error
 ```
