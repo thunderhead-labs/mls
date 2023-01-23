@@ -88,7 +88,7 @@ func TestMain(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		err = m.Rebase(currentBlock)
+		err = m.Rebaser.Rebase(currentBlock)
 		if err != nil {
 			t.Fatal(err)
 		}
