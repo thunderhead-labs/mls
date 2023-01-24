@@ -78,10 +78,14 @@ func CreateTestMLS(t *testing.T, testingDir string) (*mTypes.MLS, error) {
 	}
 
 	logger := NewTestLogger(t)
-	mls := mTypes.NewMLS(context.Background(), config, logger, nil, nil, nil)
+	rebaser := NewRebaser(nil, &RebaserConfig{})
+
+	mls := mTypes.NewMLS(context.Background(), config, logger, nil, nil, nil, rebaser)
 	if err != nil {
 		return nil, err
 	}
+
+	rebaser.MLS = mls
 
 	return mls, nil
 }

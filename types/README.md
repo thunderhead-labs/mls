@@ -20,19 +20,19 @@ mls
 ## Index
 
 - [type Burner](<#type-burner>)
-- [type Logger](<#type-logger>)
+- [type Logger](#type-logger>)
 - [type MLS](<#type-mls>)
-  - [func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS](<#func-newmls>)
+  - [func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle, rebaser Rebaser) *MLS](<#func-newmls>)
   - [func (m *MLS) InitializeState()](<#func-mls-initializestate>)
-  - [func (m *MLS) Rebase(height uint64) error](<#func-mls-rebase>)
   - [func (m *MLS) Start()](<#func-mls-start>)
 - [type MLSConfig](<#type-mlsconfig>)
 - [type Minter](<#type-minter>)
 - [type Oracle](<#type-oracle>)
+- [type Rebaser](<#type-rebaser>)
 - [type State](<#type-state>)
 
 
-## type Burner
+## type [Burner](<https://github.com/thunderhead-labs/mls/blob/master/types/burner.go#L5-L8>)
 
 ```go
 type Burner interface {
@@ -41,7 +41,7 @@ type Burner interface {
 }
 ```
 
-## type Logger
+## type [Logger](<https://github.com/thunderhead-labs/mls/blob/master/types/logger.go#L3-L9>)
 
 ```go
 type Logger interface {
@@ -53,7 +53,7 @@ type Logger interface {
 }
 ```
 
-## type MLS
+## type [MLS](<https://github.com/thunderhead-labs/mls/blob/master/types/mls.go#L40-L53>)
 
 The primary type
 
@@ -68,20 +68,21 @@ type MLS struct {
     Minter      Minter
     Burner      Burner
     Oracle      Oracle
+    Rebaser     Rebaser
     RebaserKey  *ecdsa.PrivateKey
     CurrentTx   *gorm.DB
 }
 ```
 
-### func NewMLS
+### func [NewMLS](<https://github.com/thunderhead-labs/mls/blob/master/types/mls.go#L65>)
 
 ```go
-func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS
+func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle, rebaser Rebaser) *MLS
 ```
 
 Create a new MLS instance
 
-### func \(\*MLS\) InitializeState
+### func \(\*MLS\) [InitializeState](<https://github.com/thunderhead-labs/mls/blob/master/types/mls.go#L101>)
 
 ```go
 func (m *MLS) InitializeState()
@@ -89,15 +90,7 @@ func (m *MLS) InitializeState()
 
 if there is no state, initialize it from the current state of the MLSContract
 
-### func \(\*MLS\) Rebase
-
-```go
-func (m *MLS) Rebase(height uint64) error
-```
-
-Default rebase function
-
-### func \(\*MLS\) Start
+### func \(\*MLS\) [Start](<https://github.com/thunderhead-labs/mls/blob/master/types/mls.go#L207>)
 
 ```go
 func (m *MLS) Start()
@@ -105,7 +98,7 @@ func (m *MLS) Start()
 
 main loop
 
-## type MLSConfig
+## type [MLSConfig](<https://github.com/thunderhead-labs/mls/blob/master/types/mls.go#L25-L37>)
 
 ```go
 type MLSConfig struct {
@@ -123,7 +116,7 @@ type MLSConfig struct {
 }
 ```
 
-## type Minter
+## type [Minter](<https://github.com/thunderhead-labs/mls/blob/master/types/minter.go#L5-L8>)
 
 ```go
 type Minter interface {
@@ -132,7 +125,7 @@ type Minter interface {
 }
 ```
 
-## type Oracle
+## type [Oracle](<https://github.com/thunderhead-labs/mls/blob/master/types/oracle.go#L7-L9>)
 
 ```go
 type Oracle interface {
@@ -140,7 +133,15 @@ type Oracle interface {
 }
 ```
 
-## type State
+## type [Rebaser](<https://github.com/thunderhead-labs/mls/blob/master/types/rebaser.go#L3-L5>)
+
+```go
+type Rebaser interface {
+    Rebase(height uint64) error
+}
+```
+
+## type [State](<https://github.com/thunderhead-labs/mls/blob/master/types/mls.go#L55-L62>)
 
 ```go
 type State struct {
@@ -151,4 +152,4 @@ type State struct {
     Underlying       utils.BigInt `gorm:"not null;type:string"`
     Epoch            int64        `gorm:"not null"`
 }
-```
+```<

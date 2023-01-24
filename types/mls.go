@@ -47,6 +47,7 @@ type MLS struct {
 	Minter      Minter
 	Burner      Burner
 	Oracle      Oracle
+	Rebaser     Rebaser
 	RebaserKey  *ecdsa.PrivateKey
 	CurrentTx   *gorm.DB
 }
@@ -61,7 +62,7 @@ type State struct {
 }
 
 // Create a new MLS instance
-func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle) *MLS {
+func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter, burner Burner, oracle Oracle, rebaser Rebaser) *MLS {
 	logger.Info("Opening MLS database at " + config.DBPath)
 	db, err := gorm.Open(sqlite.Open(config.DBPath), nil)
 	if err != nil {
@@ -91,6 +92,7 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 		Minter:      minter,
 		Burner:      burner,
 		Oracle:      oracle,
+		Rebaser:     rebaser,
 		RebaserKey:  rebaserKey,
 	}
 }
@@ -257,7 +259,7 @@ func (m *MLS) Start() {
 
 			m.CurrentTx = m.DB.Begin()
 
-			err = m.Rebase(uint64(safeHeight))
+			err = m.Rebaser.Rebase(uint64(safeHeight))
 			if err != nil {
 				m.Logger.Fatal(err)
 			}
@@ -282,152 +284,4 @@ func (m *MLS) Start() {
 
 		time.Sleep(1 * time.Second)
 	}
-}
-
-// Default rebase function
-func (m *MLS) Rebase(height uint64) error {
-	err := m.Minter.GetMints(height)
-	if err != nil {
-		m.Logger.Info("Failed to get mints")
-		return err
-	}
-
-	pendingMints, err := m.Minter.ConfirmMints(height)
-	if err != nil {
-		m.Logger.Info("Failed to confirm mints")
-		return err
-	}
-
-	err = m.Burner.GetBurns(height)
-	if err != nil {
-		m.Logger.Info("Failed to get burns")
-		return err
-	}
-
-	pendingBurns, err := m.Burner.ConfirmBurns(height)
-	if err != nil {
-		m.Logger.Info("Failed to confirm burns")
-		return err
-	}
-
-	offChainBalance, err := m.Oracle.GetBalances(height)
-	if err != nil {
-		m.Logger.Info("Error getting balances from oracle")
-		return err
-	}
-
-	var state State
-	if err := m.CurrentTx.First(&state).Error; err != nil {
-		m.Logger.Fatal(err)
-	}
-
-	contractUnderlying, err := m.MLSContract.InitSupply(&bind.CallOpts{
-		BlockNumber: big.NewInt(int64(height)),
-		From:        common.HexToAddress("0x0000000000000000000000000000000000000000"),
-		Context:     m.Ctx,
-	})
-	if err != nil {
-		m.Logger.Info("Error getting contract underlying")
-		return err
-	}
-
-	if contractUnderlying.Int64() == 0 {
-		m.Logger.Info("Contract underlying is 0, skipping rebase")
-		return nil
-	}
-
-	internalDecimals, err := m.MLSContract.InternalDecimals(&bind.CallOpts{
-		BlockNumber: big.NewInt(int64(height)),
-		From:        common.HexToAddress("0x0000000000000000000000000000000000000000"),
-		Context:     m.Ctx,
-	})
-	if err != nil {
-		return err
-	}
-
-	base, err := m.MLSContract.BASE(&bind.CallOpts{
-		BlockNumber: big.NewInt(int64(height)),
-		Context:     m.Ctx,
-	})
-	if err != nil {
-		m.Logger.Info("Error getting contract base")
-		return err
-	}
-
-	f := new(big.Int)
-	f.Div(internalDecimals, base)
-
-	b := big.Int(state.Underlying)
-	// verify contract underlying matches state underlying state.Underlying == contractUnderlying.String()
-	if b.String() != contractUnderlying.String() {
-		m.Logger.Fatal(fmt.Sprintf("Contract underlying %s does not match state underlying %s, skipping rebase", contractUnderlying.String(), b.String()))
-	}
-
-	// calculate (offChainBalance + pendingMints - pendingBurns) * internalDecimals / contractUnderlying
-	newRebaseFactor := big.NewInt(0)
-	newRebaseFactor.Add(offChainBalance, pendingMints)
-	newRebaseFactor.Sub(newRebaseFactor, pendingBurns)
-	newRebaseFactor.Mul(newRebaseFactor, internalDecimals)
-	newRebaseFactor.Div(newRebaseFactor, contractUnderlying)
-
-	auth, err := bind.NewKeyedTransactorWithChainID(m.RebaserKey, big.NewInt(m.Config.ChainID))
-	if err != nil {
-		m.Logger.Info("Error creating rebaser transactor")
-		return err
-	}
-	auth.Context = m.Ctx
-
-	// TODO: use seperate rebaser contract
-
-	tx, err := m.MLSContract.SetRebase(auth, big.NewInt(state.Epoch), newRebaseFactor)
-	if err != nil {
-		m.Logger.Info("Error setting rebase")
-		return err
-	}
-
-	m.Logger.Info(fmt.Sprintf("Rebase tx sent: %s", tx.Hash().Hex()))
-
-	decimals, err := m.MLSContract.Decimals(&bind.CallOpts{
-		BlockNumber: big.NewInt(int64(height)),
-		Context:     m.Ctx,
-	})
-	if err != nil {
-		m.Logger.Info("Error getting contract decimals")
-		return err
-	}
-
-	decimalsInt := new(big.Int)
-	decimalsInt.Exp(big.NewInt(10), big.NewInt(int64(decimals)), nil)
-	prevRebaseFactor := big.Int(state.PrevRebaseFactor)
-	underlying := big.Int(state.Underlying)
-	pendingMints = pendingMints.Div(pendingMints, decimalsInt)
-	pendingBurns = pendingBurns.Div(pendingBurns, decimalsInt)
-	offChainBalance = offChainBalance.Div(offChainBalance, decimalsInt)
-
-	m.Logger.Send(fmt.Sprintf(`Rebasing with epoch %d
-Previous rebase factor: %s
-Underlying: %s
-Pending mints: %s
-Pending burns: %s
-Offchain Balance %s
-New Rebase Factor %s
-Height %d
-Tx Hash %s`, state.Epoch, prevRebaseFactor.String(), underlying.String(), pendingMints.String(), pendingBurns.String(), offChainBalance.String(), newRebaseFactor.String(), height, tx.Hash().Hex()))
-
-	// wait for transaction to be mined
-	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
-	if err != nil {
-		m.Logger.Info("Error waiting for rebase tx to be mined")
-		return err
-	}
-
-	m.Logger.Info(fmt.Sprintf("Rebased to %d, tx %s, height %d", newRebaseFactor, tx.Hash().String(), height))
-
-	state.PrevRebaseFactor = utils.BigInt(*newRebaseFactor)
-
-	if err := m.CurrentTx.Save(&state).Error; err != nil {
-		m.Logger.Fatal(err)
-	}
-
-	return nil
 }
