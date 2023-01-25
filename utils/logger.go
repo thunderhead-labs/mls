@@ -87,6 +87,6 @@ func (l *Logger) Error(v ...interface{}) {
 }
 
 func (l *Logger) Fatal(v ...interface{}) {
-	l.Log.Fatal(v...)
 	l.Send("Fatal error: ", fmt.Sprint(v...))
+	l.Log.Fatal(v...)
 }
