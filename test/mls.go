@@ -97,8 +97,7 @@ func SetupTestMLSEnvironment(ctx context.Context, testingDir string) (*mTypes.ML
 		MLSAddress:         "",
 		RebaserAddress:     "",
 		RebaserPK:          "",
-		PrimaryNode:        "",
-		SecondaryNode:      "",
+		RPCNodes:        []string{},
 		RewardShare:        0,
 		EVMReorgProtection: 0,
 		RebaseInterval:     1, // rebase every block
@@ -132,7 +131,7 @@ func SetupTestMLSEnvironment(ctx context.Context, testingDir string) (*mTypes.ML
 	mlsConfig.RebaserAddress = RebaserAddress.Hex()
 	mlsConfig.RebaserPK = "0x" + hex.EncodeToString(TestKey.D.Bytes())
 	mlsConfig.DBPath = dbPath
-	mlsConfig.PrimaryNode = filepath.Join(testingDir, "geth.ipc")
+	mlsConfig.RPCNodes = []string{filepath.Join(testingDir, "geth.ipc")}
 
 	return &mlsConfig, nil
 }

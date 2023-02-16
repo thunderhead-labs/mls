@@ -149,7 +149,7 @@ Height %d
 Tx Hash %s`, state.Epoch, prevRebaseFactor.String(), underlying.String(), pendingMints.String(), pendingBurns.String(), offChainBalance.String(), newRebaseFactor.String(), height, tx.Hash().Hex()))
 
 	// wait for transaction to be mined
-	_, err = bind.WaitMined(r.MLS.Ctx, r.MLS.PrimaryNode, tx)
+	_, err = bind.WaitMined(r.MLS.Ctx, r.MLS.NodeAggregator, tx)
 	if err != nil {
 		r.MLS.Logger.Info("Error waiting for rebase tx to be mined")
 		return err

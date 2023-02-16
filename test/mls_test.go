@@ -51,7 +51,6 @@ func TestMain(t *testing.T) {
 	})
 
 	t.Run("TestRebase", func(t *testing.T) {
-		// auth := bind.NewKeyedTransactor(m.RebaserKey)
 		auth, err := bind.NewKeyedTransactorWithChainID(m.RebaserKey, big.NewInt(m.Config.ChainID))
 		if err != nil {
 			t.Fatal(err)
@@ -78,12 +77,12 @@ func TestMain(t *testing.T) {
 		state.Underlying = utils.BigInt(*a.Mul(a, big.NewInt(1000000))) // yams are 100000 times more than fragments
 		m.CurrentTx.Save(&state)
 
-		_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+		_, err = bind.WaitMined(m.Ctx, m.NodeAggregator, tx)
 		if err != nil {
 			t.Fatal(err)
 		}
 
-		currentBlock, err := m.PrimaryNode.BlockNumber(ctx)
+		currentBlock, err := m.NodeAggregator.BlockNumber(ctx)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -99,6 +98,9 @@ func TestMain(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+  
+    rebaseFac, _ := m.MLSContract.YamsScalingFactor(nil)
+    t.Logf("rebaseFac: %v", rebaseFac)
 
 		// correctBalance := (minterConfig.MintedPerBlock - burnerConfig.BurnedPerBlock + oracleConfig.CreatedPerBlock) * int64(currentBlock)
 		correctBalance := new(big.Int).Mul(new(big.Int).Add(new(big.Int).Sub(minterConfig.MintedPerBlock, burnerConfig.BurnedPerBlock), oracleConfig.CreatedPerBlock), new(big.Int).SetUint64(currentBlock))

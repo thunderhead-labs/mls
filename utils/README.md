@@ -103,3 +103,13 @@ type LoggerConfig struct {
     SlackChannel  string `json:"slack_channel"`
 }
 ```
+
+# Type Client
+
+This is a client aggregator for ethereum rpcs. It implements all ethclient methods except `SubscribeNewHead` and `SubscribeFilterLogs` because those use channels, and are forced to be from one node.
+
+```go
+func NewClientAggregator(clients []*ethclient.Client) *Client
+```
+
+NewClientAggregator creates a new ClientAggregator

@@ -26,8 +26,7 @@ type MLSConfig struct {
 	MLSAddress              string  `json:"mls_address"`               // address of the main MLS contract (YamV3 fork, ../contracts/MLS.sol)
 	RebaserAddress          string  `json:"rebaser_address"`           // address of the Rebaser contract (../contracts/Rebaser.sol
 	RebaserPK               string  `json:"rebaser_pk"`                // private key of the rebaser (for signing transactions)
-	PrimaryNode             string  `json:"primary_node"`              // primary node to query EVM chain information
-	SecondaryNode           string  `json:"secondary_node"`            // secondary node to query EVM chain information (currently unused)
+  RPCNodes                []string `json:"rpc_nodes"`                 // list of RPC nodes to query EVM chain information
 	RewardShare             float64 `json:"reward_share"`              // percentage of rewards to split
 	EVMReorgProtection      int64   `json:"evm_reorg_protection"`      // number of blocks before head that will be used as the latest block
 	OffchainReorgProtection int64   `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
@@ -40,7 +39,7 @@ type MLSConfig struct {
 type MLS struct {
 	Config      *MLSConfig
 	DB          *gorm.DB
-	PrimaryNode *ethclient.Client
+  NodeAggregator *utils.Client
 	MLSContract *mlsContract.MLS
 	Ctx         context.Context
 	Logger      Logger
@@ -69,13 +68,20 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 		logger.Fatal(err)
 	}
 
-	primaryNode, err := ethclient.DialContext(ctx, config.PrimaryNode)
-	if err != nil {
-		logger.Fatal(err)
-	}
+  clients := make([]*ethclient.Client, len(config.RPCNodes))
+  for i, url := range config.RPCNodes {
+    client, err := ethclient.Dial(url)
+    if err != nil {
+      logger.Fatal(err)
+    }
+
+    clients[i] = client
+  }
+
+  nodeAggregator := utils.NewClientAggregator(clients)
 
 	contractAddress := common.HexToAddress(config.MLSAddress)
-	instance, err := mlsContract.NewMLS(contractAddress, primaryNode)
+	instance, err := mlsContract.NewMLS(contractAddress, nodeAggregator)
 	if err != nil {
 		logger.Fatal(err)
 	}
@@ -85,7 +91,7 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 	return &MLS{
 		Config:      config,
 		DB:          db,
-		PrimaryNode: primaryNode,
+		NodeAggregator: nodeAggregator,
 		MLSContract: instance,
 		Ctx:         ctx,
 		Logger:      logger,
@@ -121,7 +127,7 @@ func (m *MLS) InitializeState() {
 		m.Logger.Fatal("More than one state object found")
 	}
 
-	h, err := m.PrimaryNode.BlockNumber(m.Ctx)
+	h, err := m.NodeAggregator.BlockNumber(m.Ctx)
 	if err != nil {
 		m.Logger.Fatal(err)
 	}
@@ -162,7 +168,7 @@ func (m *MLS) InitializeState() {
 		},
 	}
 
-	logs, err := m.PrimaryNode.FilterLogs(m.Ctx, query)
+	logs, err := m.NodeAggregator.FilterLogs(m.Ctx, query)
 	if err != nil {
 		m.Logger.Fatal(err)
 	}
@@ -213,7 +219,7 @@ func (m *MLS) Start() {
 
 	m.Logger.Info(fmt.Sprintf("Starting MLS at epoch %d, prevRebaseFactor %s, underlying %s, height %d", state.Epoch, prevRebaseFactor.String(), underlying.String(), state.Height))
 
-	height, err := m.PrimaryNode.BlockNumber(m.Ctx)
+	height, err := m.NodeAggregator.BlockNumber(m.Ctx)
 	if err != nil {
 		m.Logger.Fatal(err)
 	}
@@ -229,7 +235,7 @@ func (m *MLS) Start() {
 	for {
 		p := height
 		// get latest chain height
-		height, err = m.PrimaryNode.BlockNumber(m.Ctx)
+		height, err = m.NodeAggregator.BlockNumber(m.Ctx)
 		if err != nil {
 			m.Logger.Fatal(err)
 		}
