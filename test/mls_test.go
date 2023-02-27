@@ -98,9 +98,9 @@ func TestMain(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-  
-    rebaseFac, _ := m.MLSContract.YamsScalingFactor(nil)
-    t.Logf("rebaseFac: %v", rebaseFac)
+
+		rebaseFac, _ := m.MLSContract.YamsScalingFactor(nil)
+		t.Logf("rebaseFac: %v", rebaseFac)
 
 		// correctBalance := (minterConfig.MintedPerBlock - burnerConfig.BurnedPerBlock + oracleConfig.CreatedPerBlock) * int64(currentBlock)
 		correctBalance := new(big.Int).Mul(new(big.Int).Add(new(big.Int).Sub(minterConfig.MintedPerBlock, burnerConfig.BurnedPerBlock), oracleConfig.CreatedPerBlock), new(big.Int).SetUint64(currentBlock))

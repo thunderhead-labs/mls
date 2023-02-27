@@ -23,36 +23,36 @@ import (
 )
 
 const (
-  maxLogRange = 100000
+	maxLogRange = 100000
 )
 
 type MLSConfig struct {
-	MLSAddress              string  `json:"mls_address"`               // address of the main MLS contract (YamV3 fork, ../contracts/MLS.sol)
-	RebaserAddress          string  `json:"rebaser_address"`           // address of the Rebaser contract (../contracts/Rebaser.sol
-	RebaserPK               string  `json:"rebaser_pk"`                // private key of the rebaser (for signing transactions)
-  RPCNodes                []string `json:"rpc_nodes"`                 // list of RPC nodes to query EVM chain information
-	RewardShare             float64 `json:"reward_share"`              // percentage of rewards to split
-	EVMReorgProtection      int64   `json:"evm_reorg_protection"`      // number of blocks before head that will be used as the latest block
-	OffchainReorgProtection int64   `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
-	RebaseInterval          int64   `json:"rebase_interval"`           // number of blocks between rebase events
-	DBPath                  string  `json:"db_path"`                   // path to the database
-	ChainID                 int64   `json:"chain_id"`                  // chain id of the EVM chain
+	MLSAddress              string   `json:"mls_address"`               // address of the main MLS contract (YamV3 fork, ../contracts/MLS.sol)
+	RebaserAddress          string   `json:"rebaser_address"`           // address of the Rebaser contract (../contracts/Rebaser.sol
+	RebaserPK               string   `json:"rebaser_pk"`                // private key of the rebaser (for signing transactions)
+	RPCNodes                []string `json:"rpc_nodes"`                 // list of RPC nodes to query EVM chain information
+	RewardShare             float64  `json:"reward_share"`              // percentage of rewards to split
+	EVMReorgProtection      int64    `json:"evm_reorg_protection"`      // number of blocks before head that will be used as the latest block
+	OffchainReorgProtection int64    `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
+	RebaseInterval          int64    `json:"rebase_interval"`           // number of blocks between rebase events
+	DBPath                  string   `json:"db_path"`                   // path to the database
+	ChainID                 int64    `json:"chain_id"`                  // chain id of the EVM chain
 }
 
 // The primary type
 type MLS struct {
-	Config      *MLSConfig
-	DB          *gorm.DB
-  NodeAggregator *utils.Client
-	MLSContract *mlsContract.MLS
-	Ctx         context.Context
-	Logger      Logger
-	Minter      Minter
-	Burner      Burner
-	Oracle      Oracle
-	Rebaser     Rebaser
-	RebaserKey  *ecdsa.PrivateKey
-	CurrentTx   *gorm.DB
+	Config         *MLSConfig
+	DB             *gorm.DB
+	NodeAggregator *utils.Client
+	MLSContract    *mlsContract.MLS
+	Ctx            context.Context
+	Logger         Logger
+	Minter         Minter
+	Burner         Burner
+	Oracle         Oracle
+	Rebaser        Rebaser
+	RebaserKey     *ecdsa.PrivateKey
+	CurrentTx      *gorm.DB
 }
 
 type State struct {
@@ -72,17 +72,17 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 		logger.Fatal(err)
 	}
 
-  clients := make([]*ethclient.Client, len(config.RPCNodes))
-  for i, url := range config.RPCNodes {
-    client, err := ethclient.Dial(url)
-    if err != nil {
-      logger.Fatal(err)
-    }
+	clients := make([]*ethclient.Client, len(config.RPCNodes))
+	for i, url := range config.RPCNodes {
+		client, err := ethclient.Dial(url)
+		if err != nil {
+			logger.Fatal(err)
+		}
 
-    clients[i] = client
-  }
+		clients[i] = client
+	}
 
-  nodeAggregator := utils.NewClientAggregator(clients)
+	nodeAggregator := utils.NewClientAggregator(clients)
 
 	contractAddress := common.HexToAddress(config.MLSAddress)
 	instance, err := mlsContract.NewMLS(contractAddress, nodeAggregator)
@@ -93,17 +93,17 @@ func NewMLS(ctx context.Context, config *MLSConfig, logger Logger, minter Minter
 	rebaserKey := crypto.ToECDSAUnsafe(common.FromHex(config.RebaserPK))
 
 	return &MLS{
-		Config:      config,
-		DB:          db,
+		Config:         config,
+		DB:             db,
 		NodeAggregator: nodeAggregator,
-		MLSContract: instance,
-		Ctx:         ctx,
-		Logger:      logger,
-		Minter:      minter,
-		Burner:      burner,
-		Oracle:      oracle,
-		Rebaser:     rebaser,
-		RebaserKey:  rebaserKey,
+		MLSContract:    instance,
+		Ctx:            ctx,
+		Logger:         logger,
+		Minter:         minter,
+		Burner:         burner,
+		Oracle:         oracle,
+		Rebaser:        rebaser,
+		RebaserKey:     rebaserKey,
 	}
 }
 
@@ -163,53 +163,52 @@ func (m *MLS) InitializeState() {
 	// get the last setRebase event
 	contractAddress := common.HexToAddress(m.Config.MLSAddress)
 
-  top := int64(height)
-  bottom := int64(0)
-  if (int64(height) - maxLogRange) > bottom {
-    bottom = int64(height) - maxLogRange
-  }
+	top := int64(height)
+	bottom := int64(0)
+	if (int64(height) - maxLogRange) > bottom {
+		bottom = int64(height) - maxLogRange
+	}
 
+	for {
+		m.Logger.Info(fmt.Sprintf("Searching for rebase events between %d and %d", bottom, top))
+		query := ethereum.FilterQuery{
+			FromBlock: big.NewInt(bottom + 1),
+			ToBlock:   big.NewInt(top),
+			Addresses: []common.Address{contractAddress},
+			Topics: [][]common.Hash{
+				{eventHash},
+			},
+		}
 
-  for {
-    m.Logger.Info(fmt.Sprintf("Searching for rebase events between %d and %d", bottom, top))
-    query := ethereum.FilterQuery{
-      FromBlock: big.NewInt(bottom + 1),
-      ToBlock:   big.NewInt(top),
-      Addresses: []common.Address{contractAddress},
-      Topics: [][]common.Hash{
-        {eventHash},
-      },
-    }
+		logs, err := m.NodeAggregator.FilterLogs(m.Ctx, query)
+		if err != nil {
+			m.Logger.Fatal(err)
+		}
 
-    logs, err := m.NodeAggregator.FilterLogs(m.Ctx, query)
-    if err != nil {
-      m.Logger.Fatal(err)
-    }
+		if len(logs) == 0 {
+			if bottom == 0 {
+				m.Logger.Info("No rebase events found, initializing empty contract")
+				break
+			} else if bottom-maxLogRange < 0 {
+				bottom = 0
+				top -= maxLogRange
+			} else {
+				bottom -= maxLogRange
+				top -= maxLogRange
+			}
 
-    if len(logs) == 0 {
-      if bottom == 0 {
-        m.Logger.Info("No rebase events found, initializing empty contract")
-        break
-      } else if bottom - maxLogRange < 0 {
-        bottom = 0
-        top -= maxLogRange
-      } else {
-        bottom -= maxLogRange 
-        top -= maxLogRange
-      }
+			continue
+		} else {
+			// get most recent rebase event
+			log := logs[len(logs)-1]
+			event, err := m.MLSContract.ParseRebase(log)
+			if err != nil {
+				m.Logger.Fatal(err)
+			}
 
-      continue
-    } else {
-      // get most recent rebase event    
-      log := logs[len(logs)-1]
-      event, err := m.MLSContract.ParseRebase(log)
-      if err != nil {
-        m.Logger.Fatal(err)
-      }
-
-      epoch = event.Epoch
-    }
-  }
+			epoch = event.Epoch
+		}
+	}
 
 	m.Logger.Info(fmt.Sprintf("Initializing state with epoch %s, prevRebaseFactor %s, underlying %s, height %d", epoch, prevRebaseFactor.String(), underlying.String(), height))
 

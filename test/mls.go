@@ -97,7 +97,7 @@ func SetupTestMLSEnvironment(ctx context.Context, testingDir string) (*mTypes.ML
 		MLSAddress:         "",
 		RebaserAddress:     "",
 		RebaserPK:          "",
-		RPCNodes:        []string{},
+		RPCNodes:           []string{},
 		RewardShare:        0,
 		EVMReorgProtection: 0,
 		RebaseInterval:     1, // rebase every block

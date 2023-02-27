@@ -1,9 +1,9 @@
 package test
 
 import (
+	"fmt"
+	"runtime"
 	"testing"
-  "runtime"
-  "fmt"
 )
 
 type TestLogger struct {
@@ -27,9 +27,9 @@ func (l *TestLogger) Error(args ...interface{}) {
 }
 
 func (l *TestLogger) Fatal(args ...interface{}) {
-  // print the file and line number
-  _, file, line, _ := runtime.Caller(1)
-  fmt.Printf("Fatal error at %s:%d", file, line)
+	// print the file and line number
+	_, file, line, _ := runtime.Caller(1)
+	fmt.Printf("Fatal error at %s:%d", file, line)
 
 	l.t.Fatal(args...)
 }

@@ -113,4 +113,3 @@ type ClientInterface interface {
 	// contract address after the transaction has been mined.
 	SendTransaction(ctx context.Context, tx *types.Transaction) error
 }
-
