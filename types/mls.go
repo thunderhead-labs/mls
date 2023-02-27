@@ -186,6 +186,8 @@ func (m *MLS) InitializeState() {
 		}
 
 		if len(logs) == 0 {
+			m.Logger.Info("No logs found for this range")
+			
 			if bottom == 0 {
 				m.Logger.Info("No rebase events found, initializing empty contract")
 				break
@@ -207,6 +209,8 @@ func (m *MLS) InitializeState() {
 			}
 
 			epoch = event.Epoch
+			
+			break
 		}
 	}
 
