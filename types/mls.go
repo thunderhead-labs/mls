@@ -22,6 +22,10 @@ import (
 	"github.com/cheggaaa/pb/v3"
 )
 
+const (
+  maxLogRange = 100000
+)
+
 type MLSConfig struct {
 	MLSAddress              string  `json:"mls_address"`               // address of the main MLS contract (YamV3 fork, ../contracts/MLS.sol)
 	RebaserAddress          string  `json:"rebaser_address"`           // address of the Rebaser contract (../contracts/Rebaser.sol
@@ -159,37 +163,53 @@ func (m *MLS) InitializeState() {
 	// get the last setRebase event
 	contractAddress := common.HexToAddress(m.Config.MLSAddress)
 
-	query := ethereum.FilterQuery{
-		FromBlock: big.NewInt(0),
-		ToBlock:   big.NewInt(int64(height)),
-		Addresses: []common.Address{contractAddress},
-		Topics: [][]common.Hash{
-			{eventHash},
-		},
-	}
+  top := int64(height)
+  bottom := int64(0)
+  if (int64(height) - maxLogRange) > bottom {
+    bottom = int64(height) - maxLogRange
+  }
 
-	logs, err := m.NodeAggregator.FilterLogs(m.Ctx, query)
-	if err != nil {
-		m.Logger.Fatal(err)
-	}
-	// reverse the logs so we get the most recent one
-	for i, j := 0, len(logs)-1; i < j; i, j = i+1, j-1 {
-		logs[i], logs[j] = logs[j], logs[i]
-	}
 
-	if len(logs) == 0 {
-		m.Logger.Info("No rebase events found, initializing empty contract")
-	} else {
-		for _, vLog := range logs {
-			event, err := m.MLSContract.ParseRebase(vLog)
-			if err != nil {
-				m.Logger.Fatal(err)
-			}
+  for {
+    m.Logger.Info(fmt.Sprintf("Searching for rebase events between %d and %d", bottom, top))
+    query := ethereum.FilterQuery{
+      FromBlock: big.NewInt(bottom + 1),
+      ToBlock:   big.NewInt(top),
+      Addresses: []common.Address{contractAddress},
+      Topics: [][]common.Hash{
+        {eventHash},
+      },
+    }
 
-			epoch = event.Epoch
-			break
-		}
-	}
+    logs, err := m.NodeAggregator.FilterLogs(m.Ctx, query)
+    if err != nil {
+      m.Logger.Fatal(err)
+    }
+
+    if len(logs) == 0 {
+      if bottom == 0 {
+        m.Logger.Info("No rebase events found, initializing empty contract")
+        break
+      } else if bottom - maxLogRange < 0 {
+        bottom = 0
+        top -= maxLogRange
+      } else {
+        bottom -= maxLogRange 
+        top -= maxLogRange
+      }
+
+      continue
+    } else {
+      // get most recent rebase event    
+      log := logs[len(logs)-1]
+      event, err := m.MLSContract.ParseRebase(log)
+      if err != nil {
+        m.Logger.Fatal(err)
+      }
+
+      epoch = event.Epoch
+    }
+  }
 
 	m.Logger.Info(fmt.Sprintf("Initializing state with epoch %s, prevRebaseFactor %s, underlying %s, height %d", epoch, prevRebaseFactor.String(), underlying.String(), height))
 
