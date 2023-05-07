@@ -5,6 +5,8 @@ import (
 	"crypto/ecdsa"
 	"fmt"
 	"math/big"
+	"os"
+	"strconv"
 	"time"
 
 	mlsContract "github.com/thunderhead-labs/mls/contracts/mls"
@@ -20,6 +22,8 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/cheggaaa/pb/v3"
+
+	mUtils "github.com/thunderhead-labs/common-go/utils"
 )
 
 const (
@@ -187,7 +191,7 @@ func (m *MLS) InitializeState() {
 
 		if len(logs) == 0 {
 			m.Logger.Info("No logs found for this range")
-			
+
 			if bottom == 0 {
 				m.Logger.Info("No rebase events found, initializing empty contract")
 				break
@@ -209,7 +213,7 @@ func (m *MLS) InitializeState() {
 			}
 
 			epoch = event.Epoch
-			
+
 			break
 		}
 	}
@@ -234,6 +238,23 @@ func (m *MLS) InitializeState() {
 
 // main loop
 func (m *MLS) Start() {
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "9000"
+	}
+
+	portInt, err := strconv.Atoi(port)
+
+	if err != nil {
+		fmt.Printf("Error converting string to int: %s\n", err)
+	} else {
+		fmt.Printf("Converted integer: %d\n", port)
+	}
+
+	mUtils.RegisterMetricsCF()
+	go mUtils.StartPromHTTPServer(portInt)
+	go mUtils.MonitorHealthMetrics("mls")
+
 	var state State
 	m.DB.First(&state)
 
@@ -254,8 +275,7 @@ func (m *MLS) Start() {
 	bar := pb.StartNew(int((s + m.Config.RebaseInterval - s%m.Config.RebaseInterval) - s))
 	bar.SetWidth(100)
 
-	// start the minter
-	for {
+	dependencyFunc := mUtils.MeasureDependencyLatency("mls", func() error {
 		p := height
 		// get latest chain height
 		height, err = m.NodeAggregator.BlockNumber(m.Ctx)
@@ -312,5 +332,15 @@ func (m *MLS) Start() {
 		}
 
 		time.Sleep(1 * time.Second)
+
+		return nil
+	})
+
+	// start the minter
+	for {
+		err = dependencyFunc()
+		if err != nil {
+			println("Error in mls Start method:", err)
+		}
 	}
 }
