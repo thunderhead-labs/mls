@@ -23,7 +23,7 @@ import (
 
 	"github.com/cheggaaa/pb/v3"
 
-	mUtils "github.com/thunderhead-labs/common-go/utils"
+	cUtils "github.com/thunderhead-labs/common-go/utils"
 )
 
 const (
@@ -251,9 +251,9 @@ func (m *MLS) Start() {
 		fmt.Printf("Converted integer: %d\n", port)
 	}
 
-	mUtils.RegisterMetricsCF()
-	go mUtils.StartPromHTTPServer(portInt)
-	go mUtils.MonitorHealthMetrics("mls")
+	cUtils.RegisterMetricsCF()
+	go cUtils.StartPromHTTPServer(portInt)
+	go cUtils.MonitorHealthMetrics("mls")
 
 	var state State
 	m.DB.First(&state)
@@ -275,7 +275,7 @@ func (m *MLS) Start() {
 	bar := pb.StartNew(int((s + m.Config.RebaseInterval - s%m.Config.RebaseInterval) - s))
 	bar.SetWidth(100)
 
-	dependencyFunc := mUtils.MeasureDependencyLatency("mls", func() error {
+	dependencyFunc := cUtils.MeasureDependencyLatency("mls", func() error {
 		p := height
 		// get latest chain height
 		height, err = m.NodeAggregator.BlockNumber(m.Ctx)
