@@ -2,7 +2,6 @@ package utils
 
 import (
 	"fmt"
-	"os"
 
 	log "github.com/sirupsen/logrus"
 
@@ -29,7 +28,7 @@ type Logger struct {
 func NewLogger(config *LoggerConfig) *Logger {
 	logger := &Logger{
 		Config: config,
-		Log:    log.New(os.Stderr),
+		Log:    log.New(),
 	}
 
 	if config.TelegramToken != "" {
