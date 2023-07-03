@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/dragondmoney/go-log"
+	log "github.com/sirupsen/logrus"
 
 	tg "github.com/go-telegram-bot-api/telegram-bot-api"
 	"github.com/slack-go/slack"
@@ -31,8 +31,6 @@ func NewLogger(config *LoggerConfig) *Logger {
 		Config: config,
 		Log:    log.New(os.Stderr),
 	}
-
-	logger.Log = logger.Log.ChangeDepth(2)
 
 	if config.TelegramToken != "" {
 		telegramClient, _ := tg.NewBotAPI(config.TelegramToken)
