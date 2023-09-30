@@ -13,6 +13,7 @@ type OracleConfig struct {
 type TestOracle struct {
 	MLS          *mTypes.MLS
 	OracleConfig *OracleConfig
+	Addresses    [][32]byte
 }
 
 func NewOracle(mls *mTypes.MLS, config *OracleConfig) *TestOracle {
@@ -31,17 +32,11 @@ func (o *TestOracle) GetBalances(height uint64) (*big.Int, error) {
 func (o *TestOracle) GetAllBalances(height uint64) ([]*big.Int, [][32]byte, error) {
 	h := new(big.Int).SetUint64(height)
 
-	amounts := []*big.Int{
-		new(big.Int).Mul(h, o.OracleConfig.CreatedPerBlock),
-		new(big.Int).Mul(h, o.OracleConfig.CreatedPerBlock),
-		new(big.Int).Mul(h, o.OracleConfig.CreatedPerBlock),
+	amounts := make([]*big.Int, len(o.Addresses))
+
+	for i := range amounts {
+		amounts[i] = new(big.Int).Mul(h, o.OracleConfig.CreatedPerBlock)
 	}
 
-	addresses := [][32]byte{
-		{},
-		{},
-		{},
-	}
-
-	return amounts, addresses, nil
+	return amounts, o.Addresses, nil
 }
