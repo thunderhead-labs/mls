@@ -2,6 +2,7 @@ package utils
 
 import (
 	"fmt"
+	"runtime"
 
 	log "github.com/sirupsen/logrus"
 
@@ -84,6 +85,17 @@ func (l *Logger) Error(v ...interface{}) {
 }
 
 func (l *Logger) Fatal(v ...interface{}) {
-	l.Send("Fatal error: ", fmt.Sprint(v...))
+	// Get the caller info (file and line number)
+	_, file, line, ok := runtime.Caller(1)
+	if !ok {
+		file = "???"
+		line = 0
+	}
+
+	// Include the caller info in the log message
+	msg := fmt.Sprintf("Fatal error at %s:%d: %s", file, line, fmt.Sprint(v...))
+
+	// Send the modified message
+	l.Send(msg)
 	l.Log.Fatal(v...)
 }
