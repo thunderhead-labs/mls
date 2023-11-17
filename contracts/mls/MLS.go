@@ -31,8 +31,8 @@ var (
 
 // MLSMetaData contains all meta data concerning the MLS contract.
 var MLSMetaData = &bind.MetaData{
-	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"refundee\",\"type\":\"address\"}],\"name\":\"Burn\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Mint\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldBurner\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newBurner\",\"type\":\"address\"}],\"name\":\"NewBurner\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldGov\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newGov\",\"type\":\"address\"}],\"name\":\"NewGov\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldMinter\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newMinter\",\"type\":\"address\"}],\"name\":\"NewMinter\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldPendingGov\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newPendingGov\",\"type\":\"address\"}],\"name\":\"NewPendingGov\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldRebaser\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newRebaser\",\"type\":\"address\"}],\"name\":\"NewRebaser\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"epoch\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"prevYamsScalingFactor\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newYamsScalingFactor\",\"type\":\"uint256\"}],\"name\":\"Rebase\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"BASE\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"DOMAIN_SEPARATOR\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"DOMAIN_TYPEHASH\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"PERMIT_TYPEHASH\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"_acceptGov\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"burner_\",\"type\":\"address\"}],\"name\":\"_setBurner\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"minter_\",\"type\":\"address\"}],\"name\":\"_setMinter\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"pendingGov_\",\"type\":\"address\"}],\"name\":\"_setPendingGov\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"rebaser_\",\"type\":\"address\"}],\"name\":\"_setRebaser\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner_\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"who\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"who\",\"type\":\"address\"}],\"name\":\"balanceOfUnderlying\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"refundee\",\"type\":\"address\"}],\"name\":\"burn\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"burner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"subtractedValue\",\"type\":\"uint256\"}],\"name\":\"decreaseAllowance\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"fragmentToYam\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"status\",\"type\":\"bool\"}],\"name\":\"freeze\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"frozen\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"gov\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"govTransferFrom\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"addedValue\",\"type\":\"uint256\"}],\"name\":\"increaseAllowance\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"initSupply\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"name_\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"symbol_\",\"type\":\"string\"},{\"internalType\":\"uint8\",\"name\":\"decimals_\",\"type\":\"uint8\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"name_\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"symbol_\",\"type\":\"string\"},{\"internalType\":\"uint8\",\"name\":\"decimals_\",\"type\":\"uint8\"},{\"internalType\":\"address\",\"name\":\"initial_owner\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"initTotalSupply_\",\"type\":\"uint256\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"internalDecimals\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxScalingFactor\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"mint\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"minter\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"name\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"nonces\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingGov\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"deadline\",\"type\":\"uint256\"},{\"internalType\":\"uint8\",\"name\":\"v\",\"type\":\"uint8\"},{\"internalType\":\"bytes32\",\"name\":\"r\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"s\",\"type\":\"bytes32\"}],\"name\":\"permit\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"epoch\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"indexDelta\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"positive\",\"type\":\"bool\"}],\"name\":\"rebase\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rebaser\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"token\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"rescueTokens\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"epoch\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"setRebase\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"symbol\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"yam\",\"type\":\"uint256\"}],\"name\":\"yamToFragment\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"yamsScalingFactor\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"}]",
-	Bin: "0x6080604052670de0b6b3a7640000600a5534801561001c57600080fd5b5033600660006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555033600460016101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550614955806100ae6000396000f3fe608060405234801561001057600080fd5b50600436106102745760003560e01c80634bda2e2011610151578063aacffefb116100c3578063dd62ed3e11610087578063dd62ed3e146107c9578063dee27b23146107f9578063ec342ad014610829578063f18d9b6314610847578063fa8f345514610877578063fcd3533c1461089357610274565b8063aacffefb146106ff578063b5bf15e51461072f578063b6fa85761461075f578063cea9d26f1461077d578063d505accf146107ad57610274565b80637af548c1116101155780637af548c1146106035780637ecebe001461063357806395d89b411461066357806397d63f9314610681578063a457c2d71461069f578063a9059cbb146106cf57610274565b80634bda2e201461057357806364dd48f51461057d5780636c9452211461059b57806370a08231146105b757806373f03dff146105e757610274565b80632373f091116101ea578063313ce567116101ae578063313ce5671461048b57806334c176b0146104a95780633644e515146104c557806339509351146104e35780633af9e6691461051357806340c10f191461054357610274565b80632373f091146103e557806323b872dd14610401578063252408101461043157806327810b6e1461044f57806330adf81f1461046d57610274565b806311d3e6c41161023c57806311d3e6c41461033357806311fd8a831461035157806312d43a511461036f5780631624f6c61461038d57806318160ddd146103a957806320606b70146103c757610274565b8063054f7d9c1461027957806306fdde031461029757806307546172146102b5578063095ea7b3146102d357806309c8640314610303575b600080fd5b6102816108c3565b60405161028e9190613f14565b60405180910390f35b61029f6108d6565b6040516102ac9190614035565b60405180910390f35b6102bd610964565b6040516102ca9190613e70565b60405180910390f35b6102ed60048036038101906102e89190613812565b61098a565b6040516102fa9190613f14565b60405180910390f35b61031d600480360381019061031891906139ea565b610a7c565b60405161032a91906141d7565b60405180910390f35b61033b610a8e565b60405161034891906141d7565b60405180910390f35b610359610a9d565b6040516103669190613e70565b60405180910390f35b610377610ac3565b6040516103849190613e70565b60405180910390f35b6103a760048036038101906103a291906138ac565b610ae9565b005b6103b1610bdd565b6040516103be91906141d7565b60405180910390f35b6103cf610be3565b6040516103dc9190613f2f565b60405180910390f35b6103ff60048036038101906103fa91906136b0565b610c07565b005b61041b6004803603810190610416919061371d565b610ce4565b6040516104289190613f14565b60405180910390f35b610439611068565b6040516104469190613e70565b60405180910390f35b61045761108e565b6040516104649190613e70565b60405180910390f35b6104756110b4565b6040516104829190613f2f565b60405180910390f35b6104936110db565b6040516104a09190614229565b60405180910390f35b6104c360048036038101906104be91906136b0565b6110ee565b005b6104cd6111ed565b6040516104da9190613f2f565b60405180910390f35b6104fd60048036038101906104f89190613812565b6111f3565b60405161050a9190613f14565b60405180910390f35b61052d600480360381019061052891906136b0565b611444565b60405161053a91906141d7565b60405180910390f35b61055d60048036038101906105589190613812565b61148d565b60405161056a9190613f14565b60405180910390f35b61057b61158b565b005b610585611745565b60405161059291906141d7565b60405180910390f35b6105b560048036038101906105b09190613937565b611753565b005b6105d160048036038101906105cc91906136b0565b611894565b6040516105de91906141d7565b60405180910390f35b61060160048036038101906105fc91906136b0565b6118e5565b005b61061d60048036038101906106189190613a97565b6119e4565b60405161062a91906141d7565b60405180910390f35b61064d600480360381019061064891906136b0565b611bc7565b60405161065a91906141d7565b60405180910390f35b61066b611bdf565b6040516106789190614035565b60405180910390f35b610689611c6d565b60405161069691906141d7565b60405180910390f35b6106b960048036038101906106b49190613812565b611c73565b6040516106c69190613f14565b60405180910390f35b6106e960048036038101906106e49190613812565b611f59565b6040516106f69190613f14565b60405180910390f35b61071960048036038101906107149190613a57565b6121cd565b60405161072691906141d7565b60405180910390f35b61074960048036038101906107449190613852565b61230e565b6040516107569190613f14565b60405180910390f35b61076761238d565b60405161077491906141d7565b60405180910390f35b6107976004803603810190610792919061371d565b612393565b6040516107a49190613f14565b60405180910390f35b6107c760048036038101906107c29190613770565b612405565b005b6107e360048036038101906107de91906136dd565b61278e565b6040516107f091906141d7565b60405180910390f35b610813600480360381019061080e919061371d565b612815565b6040516108209190613f14565b60405180910390f35b610831612a8e565b60405161083e91906141d7565b60405180910390f35b610861600480360381019061085c91906139ea565b612a9a565b60405161086e91906141d7565b60405180910390f35b610891600480360381019061088c91906136b0565b612aac565b005b6108ad60048036038101906108a89190613a17565b612bab565b6040516108ba9190613f14565b60405180910390f35b600e60009054906101000a900460ff1681565b600280546108e3906144b4565b80601f016020809104026020016040519081016040528092919081815260200182805461090f906144b4565b801561095c5780601f106109315761010080835404028352916020019161095c565b820191906000526020600020905b81548152906001019060200180831161093f57829003601f168201915b505050505081565b600860009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600081600c60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008573ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055508273ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff167f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b92584604051610a6a91906141d7565b60405180910390a36001905092915050565b6000610a8782612c16565b9050919050565b6000610a98612c50565b905090565b600660009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614610b4357600080fd5b670de0b6b3a7640000600a5414610b8f576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401610b86906140b7565b60405180910390fd5b8260029080519060200190610ba592919061351f565b508160039080519060200190610bbc92919061351f565b5080600460006101000a81548160ff021916908360ff160217905550505050565b60095481565b7f8cad95687ba82c2ce50e74f7b754645e5117c3a5bec8151c0726d5857980a86681565b600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614610c6157600080fd5b600081905081600860006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055507f0b5e7be615a67a819aff3f47c967d1535cead1b98db60fafdcbf22dcaa8fa5a98183604051610cd8929190613e8b565b60405180910390a15050565b600082600073ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff161415610d2157600080fd5b3073ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff161415610d5a57600080fd5b60001515600e60009054906101000a900460ff16151514610db0576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401610da790614177565b60405180910390fd5b610e3f83600c60008873ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612c8590919063ffffffff16565b600c60008773ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055506000610eca84612c16565b9050610f1e81600b60008973ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612c8590919063ffffffff16565b600b60008873ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002081905550610fb381600b60008873ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612ccf90919063ffffffff16565b600b60008773ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055508473ffffffffffffffffffffffffffffffffffffffff168673ffffffffffffffffffffffffffffffffffffffff167fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef8660405161105391906141d7565b60405180910390a36001925050509392505050565b600560009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600760009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b7f6e71edae12b1b97f4d1f60370fef10105fa2faae0126114a169c64845d6126c960001b81565b600460009054906101000a900460ff1681565b600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461114857600080fd5b6000600760009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16905081600760006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055507fac2c06b3d791902c7614efa70f7dd28e256a2c15bb89b24bfaab6d52423483a881836040516111e1929190613e8b565b60405180910390a15050565b600f5481565b6000801515600e60009054906101000a900460ff1615151461124a576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161124190614177565b60405180910390fd5b6112d982600c60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008673ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612ccf90919063ffffffff16565b600c60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008573ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055508273ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff167f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925600c60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008773ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000205460405161143291906141d7565b60405180910390a36001905092915050565b6000600b60008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020549050919050565b6000600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614806115385750600860009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff16145b611577576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161156e90614137565b60405180910390fd5b6115818383612d2d565b6001905092915050565b600560009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461161b576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161161290614117565b60405180910390fd5b6000600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff169050600560009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16600460016101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055506000600560006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055507f1f14cfc03e486d23acee577b07bc0b3b23f4888c91fcdba5e0fef5a2549d552381600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1660405161173a929190613e8b565b60405180910390a150565b69d3c21bcecceda100000081565b600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff16146117ad57600080fd5b6117b8858585610ae9565b670de0b6b3a7640000600a819055506117d081612c16565b600d8190555080600981905550600d54600b60008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055507f8cad95687ba82c2ce50e74f7b754645e5117c3a5bec8151c0726d5857980a86660026040516118539190613e22565b60405180910390206003306040516020016118719493929190613fab565b60405160208183030381529060405280519060200120600f819055505050505050565b60006118de600b60008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612ef5565b9050919050565b600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461193f57600080fd5b6000600560009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16905081600560006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055507f6163d5b9efd962645dd649e6e48a61bcb0f9df00997a2398b80d135a9ab0c61e81836040516119d8929190613e8b565b60405180910390a15050565b6000600660009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614611a4057600080fd5b6000831415611a92577fc6642d24d84e7f3d36ca39f5cce10e75639d9b158d5193aa350e2f900653e4c084600a54600a54604051611a80939291906141f2565b60405180910390a16009549050611bc0565b6000600a54905082611af257611ae7670de0b6b3a7640000611ad9611ac887670de0b6b3a7640000612c8590919063ffffffff16565b600a54612f2f90919063ffffffff16565b612faa90919063ffffffff16565b600a81905550611b6b565b6000611b3d670de0b6b3a7640000611b2f611b1e88670de0b6b3a7640000612ccf90919063ffffffff16565b600a54612f2f90919063ffffffff16565b612faa90919063ffffffff16565b9050611b47612c50565b811015611b5a5780600a81905550611b69565b611b62612c50565b600a819055505b505b611b76600d54612ef5565b6009819055507fc6642d24d84e7f3d36ca39f5cce10e75639d9b158d5193aa350e2f900653e4c08582600a54604051611bb1939291906141f2565b60405180910390a16009549150505b9392505050565b60006020528060005260406000206000915090505481565b60038054611bec906144b4565b80601f0160208091040260200160405190810160405280929190818152602001828054611c18906144b4565b8015611c655780601f10611c3a57610100808354040283529160200191611c65565b820191906000526020600020905b815481529060010190602001808311611c4857829003601f168201915b505050505081565b600d5481565b6000801515600e60009054906101000a900460ff16151514611cca576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401611cc190614177565b60405180910390fd5b6000600c60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008573ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020549050808310611dd9576000600c60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008673ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002081905550611e6d565b611dec8382612c8590919063ffffffff16565b600c60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008673ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055505b8373ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff167f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925600c60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008873ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054604051611f4691906141d7565b60405180910390a3600191505092915050565b600082600073ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff161415611f9657600080fd5b3073ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff161415611fcf57600080fd5b60001515600e60009054906101000a900460ff16151514612025576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161201c90614177565b60405180910390fd5b600061203084612c16565b905061208481600b60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612c8590919063ffffffff16565b600b60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000208190555061211981600b60008873ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612ccf90919063ffffffff16565b600b60008773ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055508473ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff167fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef866040516121b991906141d7565b60405180910390a360019250505092915050565b6000600660009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461222957600080fd5b600a5482141561227c577fc6642d24d84e7f3d36ca39f5cce10e75639d9b158d5193aa350e2f900653e4c083600a54600a5460405161226a939291906141f2565b60405180910390a16009549050612308565b6000600a5490506000839050612290612c50565b8110156122a35783600a819055506122b2565b6122ab612c50565b600a819055505b6122bd600d54612ef5565b6009819055507fc6642d24d84e7f3d36ca39f5cce10e75639d9b158d5193aa350e2f900653e4c08583600a546040516122f8939291906141f2565b60405180910390a1600954925050505b92915050565b6000600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461236a57600080fd5b81600e60006101000a81548160ff02191690831515021790555060019050919050565b600a5481565b6000600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff16146123ef57600080fd5b6123fa848484612ff4565b600190509392505050565b60001515600e60009054906101000a900460ff1615151461245b576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161245290614177565b60405180910390fd5b8342111561249e576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401612495906140d7565b60405180910390fd5b6000600f547f6e71edae12b1b97f4d1f60370fef10105fa2faae0126114a169c64845d6126c960001b8989896000808e73ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600081548092919061251990614517565b919050558a60405160200161253396959493929190613f4a565b6040516020818303038152906040528051906020012060405160200161255a929190613e39565b604051602081830303815290604052805190602001209050600073ffffffffffffffffffffffffffffffffffffffff168873ffffffffffffffffffffffffffffffffffffffff1614156125e2576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016125d990614057565b60405180910390fd5b600181858585604051600081526020016040526040516126059493929190613ff0565b6020604051602081039080840390855afa158015612627573d6000803e3d6000fd5b5050506020604051035173ffffffffffffffffffffffffffffffffffffffff168873ffffffffffffffffffffffffffffffffffffffff161461269e576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161269590614097565b60405180910390fd5b85600c60008a73ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008973ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055508673ffffffffffffffffffffffffffffffffffffffff168873ffffffffffffffffffffffffffffffffffffffff167f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b9258860405161277c91906141d7565b60405180910390a35050505050505050565b6000600c60008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054905092915050565b600082600073ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff16141561285257600080fd5b3073ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff16141561288b57600080fd5b600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff16146128e557600080fd5b60006128f084612c16565b905061294481600b60008973ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612c8590919063ffffffff16565b600b60008873ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055506129d981600b60008873ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612ccf90919063ffffffff16565b600b60008773ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055508473ffffffffffffffffffffffffffffffffffffffff168673ffffffffffffffffffffffffffffffffffffffff167fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef86604051612a7991906141d7565b60405180910390a36001925050509392505050565b670de0b6b3a764000081565b6000612aa582612ef5565b9050919050565b600460019054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614612b0657600080fd5b6000600660009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16905081600660006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055507f51f448520e2183de499e224808a409ee01a1f380edb2e8497572320c150305458183604051612b9f929190613e8b565b60405180910390a15050565b6000801515600e60009054906101000a900460ff16151514612c02576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401612bf990614177565b60405180910390fd5b612c0c838361307a565b6001905092915050565b6000612c49600a54612c3b69d3c21bcecceda100000085612f2f90919063ffffffff16565b612faa90919063ffffffff16565b9050919050565b6000600d547fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff612c809190614342565b905090565b6000612cc783836040518060400160405280601e81526020017f536166654d6174683a207375627472616374696f6e206f766572666c6f770000815250613244565b905092915050565b6000808284612cde91906142ec565b905083811015612d23576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401612d1a90614077565b60405180910390fd5b8091505092915050565b612d4281600954612ccf90919063ffffffff16565b6009819055506000612d5382612c16565b9050612d6a81600d54612ccf90919063ffffffff16565b600d81905550612d78612c50565b600a541115612dbc576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401612db3906141b7565b60405180910390fd5b612e0e81600b60008673ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612ccf90919063ffffffff16565b600b60008573ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055507f0f6798a560793a54c3bcfe86a93cde1e73087d944c0ea20544137d41213968858383604051612e82929190613eb4565b60405180910390a18273ffffffffffffffffffffffffffffffffffffffff16600073ffffffffffffffffffffffffffffffffffffffff167fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef84604051612ee891906141d7565b60405180910390a3505050565b6000612f2869d3c21bcecceda1000000612f1a600a5485612f2f90919063ffffffff16565b612faa90919063ffffffff16565b9050919050565b600080831415612f425760009050612fa4565b60008284612f509190614373565b9050828482612f5f9190614342565b14612f9f576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401612f96906140f7565b60405180910390fd5b809150505b92915050565b6000612fec83836040518060400160405280601a81526020017f536166654d6174683a206469766973696f6e206279207a65726f0000000000008152506132a8565b905092915050565b6130758363a9059cbb60e01b8484604051602401613013929190613eb4565b604051602081830303815290604052907bffffffffffffffffffffffffffffffffffffffffffffffffffffffff19166020820180517bffffffffffffffffffffffffffffffffffffffffffffffffffffffff838183161783525050505061330b565b505050565b61308f82600954612c8590919063ffffffff16565b60098190555060006130a083612c16565b90506130b781600d54612c8590919063ffffffff16565b600d819055506130c5612c50565b600a541115613109576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401613100906141b7565b60405180910390fd5b61315b81600b60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054612c8590919063ffffffff16565b600b60003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055507fdbdf9b8e4b75e75b162d151ec8fc7f0561cabab5fcccfa2600be62223e4300c43384846040516131d193929190613edd565b60405180910390a1600073ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff167fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef8560405161323791906141d7565b60405180910390a3505050565b600083831115829061328c576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016132839190614035565b60405180910390fd5b506000838561329b91906143cd565b9050809150509392505050565b600080831182906132ef576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016132e69190614035565b60405180910390fd5b50600083856132fe9190614342565b9050809150509392505050565b600061336d826040518060400160405280602081526020017f5361666545524332303a206c6f772d6c6576656c2063616c6c206661696c65648152508573ffffffffffffffffffffffffffffffffffffffff166133d29092919063ffffffff16565b90506000815111156133cd578080602001905181019061338d919061387f565b6133cc576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016133c390614197565b60405180910390fd5b5b505050565b60606133e184846000856133ea565b90509392505050565b60606133f58561350c565b613434576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161342b90614157565b60405180910390fd5b6000808673ffffffffffffffffffffffffffffffffffffffff16858760405161345d9190613e0b565b60006040518083038185875af1925050503d806000811461349a576040519150601f19603f3d011682016040523d82523d6000602084013e61349f565b606091505b509150915081156134b4578092505050613504565b6000815111156134c75780518082602001fd5b836040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016134fb9190614035565b60405180910390fd5b949350505050565b600080823b905060008111915050919050565b82805461352b906144b4565b90600052602060002090601f01602090048101928261354d5760008555613594565b82601f1061356657805160ff1916838001178555613594565b82800160010185558215613594579182015b82811115613593578251825591602001919060010190613578565b5b5090506135a191906135a5565b5090565b5b808211156135be5760008160009055506001016135a6565b5090565b60006135d56135d084614269565b614244565b9050828152602081018484840111156135f1576135f061462b565b5b6135fc848285614472565b509392505050565b600081359050613613816148ac565b92915050565b600081359050613628816148c3565b92915050565b60008151905061363d816148c3565b92915050565b600081359050613652816148da565b92915050565b600082601f83011261366d5761366c614626565b5b813561367d8482602086016135c2565b91505092915050565b600081359050613695816148f1565b92915050565b6000813590506136aa81614908565b92915050565b6000602082840312156136c6576136c5614635565b5b60006136d484828501613604565b91505092915050565b600080604083850312156136f4576136f3614635565b5b600061370285828601613604565b925050602061371385828601613604565b9150509250929050565b60008060006060848603121561373657613735614635565b5b600061374486828701613604565b935050602061375586828701613604565b925050604061376686828701613686565b9150509250925092565b600080600080600080600060e0888a03121561378f5761378e614635565b5b600061379d8a828b01613604565b97505060206137ae8a828b01613604565b96505060406137bf8a828b01613686565b95505060606137d08a828b01613686565b94505060806137e18a828b0161369b565b93505060a06137f28a828b01613643565b92505060c06138038a828b01613643565b91505092959891949750929550565b6000806040838503121561382957613828614635565b5b600061383785828601613604565b925050602061384885828601613686565b9150509250929050565b60006020828403121561386857613867614635565b5b600061387684828501613619565b91505092915050565b60006020828403121561389557613894614635565b5b60006138a38482850161362e565b91505092915050565b6000806000606084860312156138c5576138c4614635565b5b600084013567ffffffffffffffff8111156138e3576138e2614630565b5b6138ef86828701613658565b935050602084013567ffffffffffffffff8111156139105761390f614630565b5b61391c86828701613658565b925050604061392d8682870161369b565b9150509250925092565b600080600080600060a0868803121561395357613952614635565b5b600086013567ffffffffffffffff81111561397157613970614630565b5b61397d88828901613658565b955050602086013567ffffffffffffffff81111561399e5761399d614630565b5b6139aa88828901613658565b94505060406139bb8882890161369b565b93505060606139cc88828901613604565b92505060806139dd88828901613686565b9150509295509295909350565b600060208284031215613a00576139ff614635565b5b6000613a0e84828501613686565b91505092915050565b60008060408385031215613a2e57613a2d614635565b5b6000613a3c85828601613686565b9250506020613a4d85828601613604565b9150509250929050565b60008060408385031215613a6e57613a6d614635565b5b6000613a7c85828601613686565b9250506020613a8d85828601613686565b9150509250929050565b600080600060608486031215613ab057613aaf614635565b5b6000613abe86828701613686565b9350506020613acf86828701613686565b9250506040613ae086828701613619565b9150509250925092565b613af381614401565b82525050565b613b0281614413565b82525050565b613b118161441f565b82525050565b613b28613b238261441f565b614560565b82525050565b6000613b39826142af565b613b4381856142c5565b9350613b53818560208601614481565b80840191505092915050565b60008154613b6c816144b4565b613b7681866142c5565b94506001821660008114613b915760018114613ba257613bd5565b60ff19831686528186019350613bd5565b613bab8561429a565b60005b83811015613bcd57815481890152600182019150602081019050613bae565b838801955050505b50505092915050565b613be781614460565b82525050565b6000613bf8826142ba565b613c0281856142d0565b9350613c12818560208601614481565b613c1b8161463a565b840191505092915050565b6000613c336015836142d0565b9150613c3e8261464b565b602082019050919050565b6000613c566002836142e1565b9150613c6182614674565b600282019050919050565b6000613c79601b836142d0565b9150613c848261469d565b602082019050919050565b6000613c9c6012836142d0565b9150613ca7826146c6565b602082019050919050565b6000613cbf6013836142d0565b9150613cca826146ef565b602082019050919050565b6000613ce26012836142d0565b9150613ced82614718565b602082019050919050565b6000613d056021836142d0565b9150613d1082614741565b604082019050919050565b6000613d286008836142d0565b9150613d3382614790565b602082019050919050565b6000613d4b600a836142d0565b9150613d56826147b9565b602082019050919050565b6000613d6e601d836142d0565b9150613d79826147e2565b602082019050919050565b6000613d916006836142d0565b9150613d9c8261480b565b602082019050919050565b6000613db4602a836142d0565b9150613dbf82614834565b604082019050919050565b6000613dd7601a836142d0565b9150613de282614883565b602082019050919050565b613df681614449565b82525050565b613e0581614453565b82525050565b6000613e178284613b2e565b915081905092915050565b6000613e2e8284613b5f565b915081905092915050565b6000613e4482613c49565b9150613e508285613b17565b602082019150613e608284613b17565b6020820191508190509392505050565b6000602082019050613e856000830184613aea565b92915050565b6000604082019050613ea06000830185613aea565b613ead6020830184613aea565b9392505050565b6000604082019050613ec96000830185613aea565b613ed66020830184613ded565b9392505050565b6000606082019050613ef26000830186613aea565b613eff6020830185613ded565b613f0c6040830184613aea565b949350505050565b6000602082019050613f296000830184613af9565b92915050565b6000602082019050613f446000830184613b08565b92915050565b600060c082019050613f5f6000830189613b08565b613f6c6020830188613aea565b613f796040830187613aea565b613f866060830186613ded565b613f936080830185613ded565b613fa060a0830184613ded565b979650505050505050565b6000608082019050613fc06000830187613b08565b613fcd6020830186613b08565b613fda6040830185613bde565b613fe76060830184613aea565b95945050505050565b60006080820190506140056000830187613b08565b6140126020830186613dfc565b61401f6040830185613b08565b61402c6060830184613b08565b95945050505050565b6000602082019050818103600083015261404f8184613bed565b905092915050565b6000602082019050818103600083015261407081613c26565b9050919050565b6000602082019050818103600083015261409081613c6c565b9050919050565b600060208201905081810360008301526140b081613c8f565b9050919050565b600060208201905081810360008301526140d081613cb2565b9050919050565b600060208201905081810360008301526140f081613cd5565b9050919050565b6000602082019050818103600083015261411081613cf8565b9050919050565b6000602082019050818103600083015261413081613d1b565b9050919050565b6000602082019050818103600083015261415081613d3e565b9050919050565b6000602082019050818103600083015261417081613d61565b9050919050565b6000602082019050818103600083015261419081613d84565b9050919050565b600060208201905081810360008301526141b081613da7565b9050919050565b600060208201905081810360008301526141d081613dca565b9050919050565b60006020820190506141ec6000830184613ded565b92915050565b60006060820190506142076000830186613ded565b6142146020830185613ded565b6142216040830184613ded565b949350505050565b600060208201905061423e6000830184613dfc565b92915050565b600061424e61425f565b905061425a82826144e6565b919050565b6000604051905090565b600067ffffffffffffffff821115614284576142836145f7565b5b61428d8261463a565b9050602081019050919050565b60008190508160005260206000209050919050565b600081519050919050565b600081519050919050565b600081905092915050565b600082825260208201905092915050565b600081905092915050565b60006142f782614449565b915061430283614449565b9250827fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff038211156143375761433661456a565b5b828201905092915050565b600061434d82614449565b915061435883614449565b92508261436857614367614599565b5b828204905092915050565b600061437e82614449565b915061438983614449565b9250817fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff04831182151516156143c2576143c161456a565b5b828202905092915050565b60006143d882614449565b91506143e383614449565b9250828210156143f6576143f561456a565b5b828203905092915050565b600061440c82614429565b9050919050565b60008115159050919050565b6000819050919050565b600073ffffffffffffffffffffffffffffffffffffffff82169050919050565b6000819050919050565b600060ff82169050919050565b600061446b82614453565b9050919050565b82818337600083830152505050565b60005b8381101561449f578082015181840152602081019050614484565b838111156144ae576000848401525b50505050565b600060028204905060018216806144cc57607f821691505b602082108114156144e0576144df6145c8565b5b50919050565b6144ef8261463a565b810181811067ffffffffffffffff8211171561450e5761450d6145f7565b5b80604052505050565b600061452282614449565b91507fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8214156145555761455461456a565b5b600182019050919050565b6000819050919050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601160045260246000fd5b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601260045260246000fd5b7f4e487b7100000000000000000000000000000000000000000000000000000000600052602260045260246000fd5b7f4e487b7100000000000000000000000000000000000000000000000000000000600052604160045260246000fd5b600080fd5b600080fd5b600080fd5b600080fd5b6000601f19601f8301169050919050565b7f59414d2f696e76616c69642d616464726573732d300000000000000000000000600082015250565b7f1901000000000000000000000000000000000000000000000000000000000000600082015250565b7f536166654d6174683a206164646974696f6e206f766572666c6f770000000000600082015250565b7f59414d2f696e76616c69642d7065726d69740000000000000000000000000000600082015250565b7f616c726561647920696e697469616c697a656400000000000000000000000000600082015250565b7f59414d2f7065726d69742d657870697265640000000000000000000000000000600082015250565b7f536166654d6174683a206d756c7469706c69636174696f6e206f766572666c6f60008201527f7700000000000000000000000000000000000000000000000000000000000000602082015250565b7f2170656e64696e67000000000000000000000000000000000000000000000000600082015250565b7f6e6f74206d696e74657200000000000000000000000000000000000000000000600082015250565b7f416464726573733a2063616c6c20746f206e6f6e2d636f6e7472616374000000600082015250565b7f66726f7a656e0000000000000000000000000000000000000000000000000000600082015250565b7f5361666545524332303a204552433230206f7065726174696f6e20646964206e60008201527f6f74207375636365656400000000000000000000000000000000000000000000602082015250565b7f6d6178207363616c696e6720666163746f7220746f6f206c6f77000000000000600082015250565b6148b581614401565b81146148c057600080fd5b50565b6148cc81614413565b81146148d757600080fd5b50565b6148e38161441f565b81146148ee57600080fd5b50565b6148fa81614449565b811461490557600080fd5b50565b61491181614453565b811461491c57600080fd5b5056fea264697066735822122069a519298fdd4ff869c0788f64373c39740e9f15d6aa8f716094f93806f75c7664736f6c63430008070033",
+	ABI: "[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"BurnIsPaused\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"MintIsPaused\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"RebaseIsPaused\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TransferIsPaused\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"DefaultAdminDelayChangeCanceled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint48\",\"name\":\"newDelay\",\"type\":\"uint48\"},{\"indexed\":false,\"internalType\":\"uint48\",\"name\":\"effectSchedule\",\"type\":\"uint48\"}],\"name\":\"DefaultAdminDelayChangeScheduled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"DefaultAdminTransferCanceled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint48\",\"name\":\"acceptSchedule\",\"type\":\"uint48\"}],\"name\":\"DefaultAdminTransferScheduled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint8\",\"name\":\"version\",\"type\":\"uint8\"}],\"name\":\"Initialized\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Mint\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"epoch\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"currentSupply\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newSupply\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"rebaseInterval\",\"type\":\"uint256\"}],\"name\":\"Rebase\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"previousAdminRole\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"newAdminRole\",\"type\":\"bytes32\"}],\"name\":\"RoleAdminChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"RoleGranted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"RoleRevoked\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"BURNER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"CLOCK_MODE\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"DEFAULT_ADMIN_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"FEE_RECIPIENT_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"GOVERNER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MANAGER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MINTER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"PAUSER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"REBASER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"acceptDefaultAdminTransfer\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner_\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"timepoint\",\"type\":\"uint256\"}],\"name\":\"balanceOf\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"who\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"balancePerShare\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"balanceToShareDecimals\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"balance\",\"type\":\"uint256\"}],\"name\":\"balanceToShares\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"}],\"name\":\"beginDefaultAdminTransfer\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"refundee\",\"type\":\"address\"}],\"name\":\"burn\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"burnPaused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cancelDefaultAdminTransfer\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint48\",\"name\":\"newDelay\",\"type\":\"uint48\"}],\"name\":\"changeDefaultAdminDelay\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"clock\",\"outputs\":[{\"internalType\":\"uint48\",\"name\":\"\",\"type\":\"uint48\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"defaultAdmin\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"defaultAdminDelay\",\"outputs\":[{\"internalType\":\"uint48\",\"name\":\"\",\"type\":\"uint48\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"defaultAdminDelayIncreaseWait\",\"outputs\":[{\"internalType\":\"uint48\",\"name\":\"\",\"type\":\"uint48\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"delegate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"delegates\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"timepoint\",\"type\":\"uint256\"}],\"name\":\"getPastTotalSupply\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"timepoint\",\"type\":\"uint256\"}],\"name\":\"getPastVotes\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"}],\"name\":\"getRoleAdmin\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"getVotes\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"timepoint\",\"type\":\"uint256\"}],\"name\":\"getVotes\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"grantRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"hasRole\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"name_\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"symbol_\",\"type\":\"string\"},{\"internalType\":\"uint8\",\"name\":\"decimals_\",\"type\":\"uint8\"},{\"internalType\":\"address\",\"name\":\"gov_\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"initialSupply_\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"burner\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"minter\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"rebaser\",\"type\":\"address\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"mint\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"mintPaused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"name\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"status\",\"type\":\"bool\"}],\"name\":\"pauseBurn\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"status\",\"type\":\"bool\"}],\"name\":\"pauseMint\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"status\",\"type\":\"bool\"}],\"name\":\"pauseRebase\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"status\",\"type\":\"bool\"}],\"name\":\"pauseTransfer\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingDefaultAdmin\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"},{\"internalType\":\"uint48\",\"name\":\"schedule\",\"type\":\"uint48\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingDefaultAdminDelay\",\"outputs\":[{\"internalType\":\"uint48\",\"name\":\"newDelay\",\"type\":\"uint48\"},{\"internalType\":\"uint48\",\"name\":\"schedule\",\"type\":\"uint48\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"preSyncSupply\",\"outputs\":[{\"internalType\":\"uint96\",\"name\":\"\",\"type\":\"uint96\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rebasePaused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"renounceRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"token\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"rescueTokens\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"revokeRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rewardsToSync\",\"outputs\":[{\"internalType\":\"uint96\",\"name\":\"\",\"type\":\"uint96\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rollbackDefaultAdminDelay\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"shareDecimals\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"who\",\"type\":\"address\"}],\"name\":\"sharesOf\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"shares\",\"type\":\"uint256\"}],\"name\":\"sharesToBalance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes4\",\"name\":\"interfaceId\",\"type\":\"bytes4\"}],\"name\":\"supportsInterface\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"symbol\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"syncEnd\",\"outputs\":[{\"internalType\":\"uint32\",\"name\":\"\",\"type\":\"uint32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"syncStart\",\"outputs\":[{\"internalType\":\"uint32\",\"name\":\"\",\"type\":\"uint32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"epoch\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"newSupply\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"syncInterval\",\"type\":\"uint256\"}],\"name\":\"syncSupply\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalShares\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"timepoint\",\"type\":\"uint256\"}],\"name\":\"totalSupplyAt\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalSupplyRaw\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"transferPaused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}]",
+	Bin: "0x608060405234801562000010575f80fd5b506200001b62000021565b620000df565b5f54610100900460ff16156200008d5760405162461bcd60e51b815260206004820152602760248201527f496e697469616c697a61626c653a20636f6e747261637420697320696e697469604482015266616c697a696e6760c81b606482015260840160405180910390fd5b5f5460ff90811614620000dd575f805460ff191660ff9081179091556040519081527f7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb38474024989060200160405180910390a15b565b61333280620000ed5f395ff3fe608060405234801561000f575f80fd5b50600436106103f5575f3560e01c806384ef8ffc11610216578063cf6eefb71161012a578063e63ab1e9116100b4578063f30e6e7711610084578063f30e6e771461096d578063f3ab777b14610980578063f5eb42dc14610993578063fb2cb34e146109a6578063fcd3533c146109b8575f80fd5b8063e63ab1e91461090b578063e82748ca1461091f578063eb9019d4146103f9578063ec87621c14610946575f80fd5b8063d684534e116100fa578063d684534e14610872578063d8ddf18f14610886578063da04d2e014610899578063dd62ed3e146108c0578063e34fed82146108f8575f80fd5b8063cf6eefb714610815578063d539139314610843578063d547741f14610857578063d602b9fd1461086a575f80fd5b8063981b24d0116101ab578063a781a3fd1161017b578063a781a3fd146107d7578063a9059cbb146107df578063cc8463c8146107f2578063cea9d26f146107fa578063cefc14291461080d575f80fd5b8063981b24d0146107835780639ab24eb014610796578063a1eda53c146107a9578063a217fddf146107d0575f80fd5b806391d14854116101e657806391d148541461075a57806391ddadf41461076d57806394086eca1461077357806395d89b411461077b575f80fd5b806384ef8ffc1461071b5780638da5cb5b1461072c5780638e539e8c146107345780638f490d7014610747575f80fd5b806335191a9d1161030d57806353ca9f24116102a2578063649a5ec711610272578063649a5ec7146106b457806370a08231146106c75780637478c9e0146106da5780637e4831d3146106f457806383eb70e514610707575f80fd5b806353ca9f2414610653578063587cde1e146106675780635c19a95c14610690578063634e93da146106a1575f80fd5b80633af8e5eb116102dd5780633af8e5eb146105f257806340c10f19146106035780634bf5d7e91461061657806353735f3714610640575f80fd5b806335191a9d146105ba57806336568abe146105c45780633a46b1a8146105d75780633a98ef39146105ea575f80fd5b806318160ddd1161038e578063248a9ca31161035e578063248a9ca31461050d578063282c51f31461052f5780632f2ff15d14610556578063313ce567146105695780633141b2d714610588575f80fd5b806318160ddd146104cc5780631be8db96146104d45780631ecc17c4146104e757806323b872dd146104fa575f80fd5b806307655464116103c95780630765546414610473578063095ea7b3146104985780630aa6220b146104ab5780630b80d4f3146104b5575f80fd5b8062fdd58e146103f957806301ffc9a71461041f578063022d63fb1461044257806306fdde031461045e575b5f80fd5b61040c610407366004612bcd565b6109cb565b6040519081526020015b60405180910390f35b61043261042d366004612bf5565b6109df565b6040519015158152602001610416565b620697805b60405165ffffffffffff9091168152602001610416565b610466610a03565b6040516104169190612c3e565b60cd546104839063ffffffff1681565b60405163ffffffff9091168152602001610416565b6104326104a6366004612bcd565b610a8f565b6104b3610afa565b005b60cd5461048390600160201b900463ffffffff1681565b61040c610b0c565b6104326104e2366004612c7d565b610b1a565b6104326104f5366004612c7d565b610b54565b610432610508366004612c98565b610b8b565b61040c61051b366004612cd1565b5f9081526065602052604090206001015490565b61040c7f3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a84881565b6104b3610564366004612ce8565b610c20565b60cb546105769060ff1681565b60405160ff9091168152602001610416565b60cd546105a290600160401b90046001600160601b031681565b6040516001600160601b039091168152602001610416565b61040c620f424081565b6104b36105d2366004612ce8565b610c9f565b61040c6105e5366004612bcd565b610d88565b61040c610e10565b61040c69d3c21bcecceda100000081565b610432610611366004612bcd565b610e19565b60408051808201909152600e81526d06d6f64653d74696d657374616d760941b6020820152610466565b61040c61064e366004612cd1565b610e75565b60cb5461043290600160201b900460ff1681565b610678610675366004612d12565b90565b6040516001600160a01b039091168152602001610416565b6104b361069e366004612d12565b50565b6104b36106af366004612d12565b610e7f565b6104b36106c2366004612d2b565b610e92565b61040c6106d5366004612d12565b610ea5565b60cd546105a290600160a01b90046001600160601b031681565b60cb546104329062010000900460ff1681565b61040c5f805160206132dd83398151915281565b6098546001600160a01b0316610678565b610678610eaf565b61040c610742366004612cd1565b610ec2565b610432610755366004612d50565b610f34565b610432610768366004612ce8565b61113b565b42610447565b61040c611165565b61046661116e565b61040c610791366004612cd1565b61117b565b61040c6107a4366004612d12565b611185565b6107b16111a5565b6040805165ffffffffffff938416815292909116602083015201610416565b61040c5f81565b61040c6111f7565b6104326107ed366004612bcd565b61120b565b61044761124e565b610432610808366004612c98565b6112ac565b6104b3611333565b61081d6113b0565b604080516001600160a01b03909316835265ffffffffffff909116602083015201610416565b61040c5f805160206132bd83398151915281565b6104b3610865366004612ce8565b6113d1565b6104b361144e565b60cb54610432906301000000900460ff1681565b61040c610894366004612cd1565b611460565b61040c7f704c992d358ec8f6051d88e5bd9f92457afedcbc3e2d110fcd019b5eda48e52e81565b61040c6108ce366004612d79565b6001600160a01b039182165f90815260cc6020908152604080832093909416825291909152205490565b6104b3610906366004612e3e565b61146a565b61040c5f8051602061329d83398151915281565b61040c7fb6edeab710812f8917b946c63c63b900f456e6a1abea66a90b1f8277f035664b81565b61040c7f241ecf16d79d0f8dbfb92cbc07fe17840425976cf0667f022fe9877caa831b0881565b61043261097b366004612c7d565b6116ee565b61043261098e366004612c7d565b611727565b61040c6109a1366004612d12565b611763565b60cb5461043290610100900460ff1681565b6104326109c6366004612ce8565b61176d565b5f6109d68383610d88565b90505b92915050565b5f6001600160e01b031982166318a4c3c360e11b14806109d957506109d9826117d2565b60c98054610a1090612eff565b80601f0160208091040260200160405190810160405280929190818152602001828054610a3c90612eff565b8015610a875780601f10610a5e57610100808354040283529160200191610a87565b820191905f5260205f20905b815481529060010190602001808311610a6a57829003601f168201915b505050505081565b335f81815260cc602090815260408083206001600160a01b038716808552925280832085905551919290917f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b92590610ae99086815260200190565b60405180910390a350600192915050565b5f610b0481611806565b61069e611810565b5f610b1561181c565b905090565b5f5f8051602061329d833981519152610b3281611806565b60cb805463ff0000001916630100000085151502179055600191505b50919050565b5f5f8051602061329d833981519152610b6c81611806565b60cb80548415156101000261ff00199091161790556001915050919050565b60cb545f90610100900460ff161515600103610bba57604051630a31f55760e31b815260040160405180910390fd5b6001600160a01b0384165f90815260cc60209081526040808320338452909152902054610be8908390612f45565b6001600160a01b0385165f90815260cc60209081526040808320338452909152902055610c16848484611833565b5060019392505050565b81610c915760405162461bcd60e51b815260206004820152603660248201527f416363657373436f6e74726f6c3a2063616e2774206469726563746c79206772604482015275616e742064656661756c742061646d696e20726f6c6560501b60648201526084015b60405180910390fd5b610c9b828261195d565b5050565b81158015610cba57506098546001600160a01b038281169116145b15610d7e575f80610cc96113b0565b90925090506001600160a01b038216158015610cec575065ffffffffffff811615155b8015610cff57504265ffffffffffff8216105b610d695760405162461bcd60e51b815260206004820152603560248201527f416363657373436f6e74726f6c3a206f6e6c792063616e2072656e6f756e636560448201527420696e2074776f2064656c6179656420737465707360581b6064820152608401610c88565b50506097805465ffffffffffff60a01b191690555b610c9b8282611986565b5f4265ffffffffffff168210610dd75760405162461bcd60e51b81526020600482015260146024820152730566f7465733a20667574757265206c6f6f6b75760641b6044820152606401610c88565b610e00610de383611a00565b6001600160a01b0385165f90815260fb6020526040902090611a68565b6001600160e01b03169392505050565b5f610b15611b16565b5f5f805160206132bd833981519152610e3181611806565b60cb5462010000900460ff161515600103610e5f57604051632c7e18c160e11b815260040160405180910390fd5b610e698484611b2f565b600191505b5092915050565b5f6109d982611b81565b5f610e8981611806565b610c9b82611bcc565b5f610e9c81611806565b610c9b82611c3e565b5f6109d982611ca6565b5f610b156098546001600160a01b031690565b5f4265ffffffffffff168210610f115760405162461bcd60e51b81526020600482015260146024820152730566f7465733a20667574757265206c6f6f6b75760641b6044820152606401610c88565b610f25610f1d83611a00565b60fc90611a68565b6001600160e01b031692915050565b5f5f805160206132dd833981519152610f4c81611806565b60cb54600160201b900460ff161515600103610f7b57604051631a4a812960e21b815260040160405180910390fd5b5f610f8461181c565b90508085101561101a57610f9785611cb8565b60cd805467ffffffffffffffff16600160401b6001600160601b0393909316929092026001600160a01b0316919091179055610fd242611a00565b60cd60046101000a81548163ffffffff021916908363ffffffff160217905550610ffb42611a00565b60cd805463ffffffff191663ffffffff929092169190911790556110e7565b61102381611cb8565b60cd80546001600160601b0392909216600160401b0273ffffffffffffffffffffffff00000000000000001990921691909117905561106a6110658287612f45565b611cb8565b60cd80546001600160601b0392909216600160a01b026001600160a01b039092169190911790556110a361109e8542612f58565b611a00565b60cd60046101000a81548163ffffffff021916908363ffffffff1602179055506110cc42611a00565b60cd805463ffffffff191663ffffffff929092169190911790555b6040805187815260208101839052908101869052606081018590527f73fc076a6dc311c86aa8be0baa48f246eeb171cb2728ea07541508e63767d9de9060800160405180910390a150600195945050505050565b5f9182526065602090815260408084206001600160a01b0393909316845291905290205460ff1690565b5f610b15611d1f565b60ca8054610a1090612eff565b5f6109d982610ec2565b6001600160a01b0381165f90815260fb60205260408120610f2590611d5f565b6098545f90600160d01b900465ffffffffffff1680151580156111d057504265ffffffffffff821610155b6111db575f806111ef565b609854600160a01b900465ffffffffffff16815b915091509091565b5f610b1569d3c21bcecceda1000000611b81565b60cb545f90610100900460ff16151560010361123a57604051630a31f55760e31b815260040160405180910390fd5b611245338484611833565b50600192915050565b6098545f90600160d01b900465ffffffffffff16801515801561127857504265ffffffffffff8216105b61129357609754600160d01b900465ffffffffffff166112a6565b609854600160a01b900465ffffffffffff165b91505090565b5f806112b781611806565b60405163a9059cbb60e01b81526001600160a01b0385811660048301526024820185905286169063a9059cbb906044016020604051808303815f875af1158015611303573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906113279190612f6b565b50600195945050505050565b5f61133c6113b0565b509050336001600160a01b038216146113a85760405162461bcd60e51b815260206004820152602860248201527f416363657373436f6e74726f6c3a2070656e64696e672061646d696e206d75736044820152671d081858d8d95c1d60c21b6064820152608401610c88565b61069e611d96565b6097546001600160a01b03811691600160a01b90910465ffffffffffff1690565b816114445760405162461bcd60e51b815260206004820152603760248201527f416363657373436f6e74726f6c3a2063616e2774206469726563746c7920726560448201527f766f6b652064656661756c742061646d696e20726f6c650000000000000000006064820152608401610c88565b610c9b8282611e5e565b5f61145881611806565b61069e611e82565b5f6109d982611e8c565b5f54610100900460ff161580801561148857505f54600160ff909116105b806114a15750303b1580156114a157505f5460ff166001145b6115045760405162461bcd60e51b815260206004820152602e60248201527f496e697469616c697a61626c653a20636f6e747261637420697320616c72656160448201526d191e481a5b9a5d1a585b1a5e995960921b6064820152608401610c88565b5f805460ff191660011790558015611525575f805461ff0019166101001790555b60c96115318a82612fd3565b5060ca61153e8982612fd3565b5060cb805460ff191660ff891617905561155785611cb8565b60cd805467ffffffffffffffff16600160401b6001600160601b0393909316929092026001600160a01b031691909117905561159242611a00565b60cd60046101000a81548163ffffffff021916908363ffffffff1602179055506115bb42611a00565b60cd805463ffffffff191663ffffffff929092169190911790556115e05f8787611833565b6115ea5f87611ec3565b6116015f805160206132dd83398151915287611ef3565b6116185f805160206132bd83398151915287611ef3565b61162f5f8051602061329d83398151915287611ef3565b6116597f3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a84885611ef3565b6116705f805160206132bd83398151915284611ef3565b6116875f805160206132bd83398151915283611ef3565b61169e5f805160206132dd83398151915283611ef3565b80156116e3575f805461ff0019169055604051600181527f7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb38474024989060200160405180910390a15b505050505050505050565b5f5f8051602061329d83398151915261170681611806565b60cb8054841515620100000262ff0000199091161790556001915050919050565b5f5f8051602061329d83398151915261173f81611806565b60cb8054841515600160201b0264ff00000000199091161790556001915050919050565b5f6109d982611185565b60cb545f906301000000900460ff16151560010361179e576040516302f85e9b60e21b815260040160405180910390fd5b7f3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a8486117c881611806565b610e698484611f9c565b5f6001600160e01b03198216637965db0b60e01b14806109d957506301ffc9a760e01b6001600160e01b03198316146109d9565b61069e8133611fa7565b61181a5f80612000565b565b5f620f4240611829611d1f565b610b1591906130a3565b5f61183d82611e8c565b90506001600160a01b0384166118a15761185682611cb8565b60cd8054600890611878908490600160401b90046001600160601b03166130c2565b92506101000a8154816001600160601b0302191690836001600160601b031602179055506118ff565b6001600160a01b0383166118ff576118b882611cb8565b60cd80546008906118da908490600160401b90046001600160601b03166130e2565b92506101000a8154816001600160601b0302191690836001600160601b031602179055505b61190a8484836120bf565b826001600160a01b0316846001600160a01b03167fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef8460405161194f91815260200190565b60405180910390a350505050565b5f8281526065602052604090206001015461197781611806565b6119818383611ef3565b505050565b6001600160a01b03811633146119f65760405162461bcd60e51b815260206004820152602f60248201527f416363657373436f6e74726f6c3a2063616e206f6e6c792072656e6f756e636560448201526e103937b632b9903337b91039b2b63360891b6064820152608401610c88565b610c9b8282612113565b5f63ffffffff821115611a645760405162461bcd60e51b815260206004820152602660248201527f53616665436173743a2076616c756520646f65736e27742066697420696e203360448201526532206269747360d01b6064820152608401610c88565b5090565b81545f9081816005811115611ac2575f611a818461214e565b611a8b9085612f45565b5f8881526020902090915081015463ffffffff9081169087161015611ab257809150611ac0565b611abd816001612f58565b92505b505b5f611acf87878585612232565b90508015611b0957611af387611ae6600184612f45565b5f91825260209091200190565b54600160201b90046001600160e01b0316611b0b565b5f5b979650505050505050565b5f611b2160fc611d5f565b6001600160e01b0316905090565b611b3a5f8383611833565b604080516001600160a01b0384168152602081018390527f0f6798a560793a54c3bcfe86a93cde1e73087d944c0ea20544137d412139688591015b60405180910390a15050565b5f80611b8b611b16565b90508015611bb857611bb3611b9e611d1f565b611bab620f424084613102565b85919061228d565b611bc5565b611bc5620f4240846130a3565b9392505050565b5f611bd561124e565b611bde426122a8565b611be89190613119565b9050611bf4828261230e565b60405165ffffffffffff821681526001600160a01b038316907f3377dc44241e779dd06afab5b788a35ca5f3b778836e2990bdb26a2a4b2e5ed69060200160405180910390a25050565b5f611c488261238b565b611c51426122a8565b611c5b9190613119565b9050611c678282612000565b6040805165ffffffffffff8085168252831660208201527ff1038c18cf84a56e432fdbfaf746924b7ea511dfe03a6506a0ceba4888788d9b9101611b75565b5f6109d9611cb383611185565b611b81565b5f6001600160601b03821115611a645760405162461bcd60e51b815260206004820152602660248201527f53616665436173743a2076616c756520646f65736e27742066697420696e203960448201526536206269747360d01b6064820152608401610c88565b5f805f80611d2b6123cd565b91945092509050611d4082620f42408361228d565b611d4d620f424085613102565b611d579190612f58565b935050505090565b80545f908015611d8e57611d7883611ae6600184612f45565b54600160201b90046001600160e01b0316611bc5565b5f9392505050565b5f80611da06113b0565b91509150611db58165ffffffffffff16151590565b8015611dc857504265ffffffffffff8216105b611e255760405162461bcd60e51b815260206004820152602860248201527f416363657373436f6e74726f6c3a207472616e736665722064656c6179206e6f6044820152671d081c185cdcd95960c21b6064820152608401610c88565b611e405f611e3b6098546001600160a01b031690565b612113565b611e4a5f83611ef3565b5050609780546001600160d01b0319169055565b5f82815260656020526040902060010154611e7881611806565b6119818383612113565b61181a5f8061230e565b5f80611e96611b16565b90508015611eb657611bb3611eae620f424083613102565b611bab611d1f565b611bc5620f424084613102565b5f54610100900460ff16611ee95760405162461bcd60e51b8152600401610c8890613138565b610c9b82826124b2565b81611f92575f611f0b6098546001600160a01b031690565b6001600160a01b031614611f765760405162461bcd60e51b815260206004820152602c60248201527f416363657373436f6e74726f6c3a2064656661756c742061646d696e20616c7260448201526b1958591e4819dc985b9d195960a21b6064820152608401610c88565b609880546001600160a01b0319166001600160a01b0383161790555b610c9b8282612557565b610c9b815f84611833565b611fb1828261113b565b610c9b57611fbe816125dc565b611fc98360206125ee565b604051602001611fda929190613183565b60408051601f198184030181529082905262461bcd60e51b8252610c8891600401612c3e565b609854600160d01b900465ffffffffffff168015612082574265ffffffffffff8216101561205957609854609780546001600160d01b0316600160a01b90920465ffffffffffff16600160d01b02919091179055612082565b6040517f2b1fa2edafe6f7b9e97c1a9e0c3660e645beb2dcaa2d45bdbf9beaf5472e1ec5905f90a15b50609880546001600160a01b0316600160a01b65ffffffffffff948516026001600160d01b031617600160d01b9290931691909102919091179055565b6001600160a01b0383166120e6576120e360fc6127846120de8461278f565b6127f7565b50505b6001600160a01b0382166121085761210560fc6128386120de8461278f565b50505b611981838383612843565b8115801561212e57506098546001600160a01b038281169116145b1561214457609880546001600160a01b03191690555b610c9b82826128e7565b5f815f0361215d57505f919050565b5f60016121698461294d565b901c6001901b905060018184816121825761218261308f565b048201901c9050600181848161219a5761219a61308f565b048201901c905060018184816121b2576121b261308f565b048201901c905060018184816121ca576121ca61308f565b048201901c905060018184816121e2576121e261308f565b048201901c905060018184816121fa576121fa61308f565b048201901c905060018184816122125761221261308f565b048201901c9050611bc58182858161222c5761222c61308f565b046129e0565b5f5b81831015612285575f61224784846129f5565b5f8781526020902090915063ffffffff86169082015463ffffffff1611156122715780925061227f565b61227c816001612f58565b93505b50612234565b509392505050565b5f825f1904841183021582026122a1575f80fd5b5091020490565b5f65ffffffffffff821115611a645760405162461bcd60e51b815260206004820152602660248201527f53616665436173743a2076616c756520646f65736e27742066697420696e203460448201526538206269747360d01b6064820152608401610c88565b5f6123176113b0565b6097805465ffffffffffff8616600160a01b026001600160d01b03199091166001600160a01b03881617179055915061235990508165ffffffffffff16151590565b15611981576040517f8886ebfc4259abdbc16601dd8fb5678e54878f47b3c34836cfc51154a9605109905f90a1505050565b5f8061239561124e565b90508065ffffffffffff168365ffffffffffff16116123b857611bb383826131f7565b611bc565ffffffffffff8416620697806129e0565b5f805f806123da42611a00565b60cd5490915063ffffffff600160201b8204811691818116916001600160601b03600160401b8304811692600160a01b9004169085168411612431576001600160601b039182169891169650600195509350505050565b8263ffffffff168563ffffffff160361245d57506001600160601b0316965f9650600195509350505050565b5f6124688487613216565b6124819063ffffffff166001600160601b038416613102565b90505f61248e8587613216565b6001600160601b039094169a9199505063ffffffff92909216965090945050505050565b5f54610100900460ff166124d85760405162461bcd60e51b8152600401610c8890613138565b6001600160a01b03811661252e5760405162461bcd60e51b815260206004820152601e60248201527f416363657373436f6e74726f6c3a20302064656661756c742061646d696e00006044820152606401610c88565b609780546001600160d01b0316600160d01b65ffffffffffff851602179055610c9b5f82611ef3565b612561828261113b565b610c9b575f8281526065602090815260408083206001600160a01b03851684529091529020805460ff191660011790556125983390565b6001600160a01b0316816001600160a01b0316837f2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d60405160405180910390a45050565b60606109d96001600160a01b03831660145b60605f6125fc836002613102565b612607906002612f58565b67ffffffffffffffff81111561261f5761261f612da1565b6040519080825280601f01601f191660200182016040528015612649576020820181803683370190505b509050600360fc1b815f8151811061266357612663613233565b60200101906001600160f81b03191690815f1a905350600f60fb1b8160018151811061269157612691613233565b60200101906001600160f81b03191690815f1a9053505f6126b3846002613102565b6126be906001612f58565b90505b6001811115612735576f181899199a1a9b1b9c1cb0b131b232b360811b85600f16601081106126f2576126f2613233565b1a60f81b82828151811061270857612708613233565b60200101906001600160f81b03191690815f1a90535060049490941c9361272e81613247565b90506126c1565b5083156109d65760405162461bcd60e51b815260206004820181905260248201527f537472696e67733a20686578206c656e67746820696e73756666696369656e746044820152606401610c88565b5f6109d6828461325c565b5f6001600160e01b03821115611a645760405162461bcd60e51b815260206004820152602760248201527f53616665436173743a2076616c756520646f65736e27742066697420696e20326044820152663234206269747360c81b6064820152608401610c88565b5f8061282b61280d4265ffffffffffff16611a00565b61282361281988611d5f565b868863ffffffff16565b879190612a0f565b915091505b935093915050565b5f6109d6828461327c565b816001600160a01b0316836001600160a01b03161415801561286457505f81115b15611981576001600160a01b038316156128a6576001600160a01b0383165f90815260fb6020526040812081906128a1906128386120de8661278f565b505050505b6001600160a01b03821615611981576001600160a01b0382165f90815260fb6020526040812081906128de906127846120de8661278f565b50505050505050565b6128f1828261113b565b15610c9b575f8281526065602090815260408083206001600160a01b0385168085529252808320805460ff1916905551339285917ff6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b9190a45050565b5f80608083901c1561296157608092831c92015b604083901c1561297357604092831c92015b602083901c1561298557602092831c92015b601083901c1561299757601092831c92015b600883901c156129a957600892831c92015b600483901c156129bb57600492831c92015b600283901c156129cd57600292831c92015b600183901c156109d95760010192915050565b5f8183106129ee57816109d6565b5090919050565b5f612a0360028484186130a3565b6109d690848416612f58565b5f8061282b85858582545f9081908015612b5a575f612a3387611ae6600185612f45565b60408051808201909152905463ffffffff808216808452600160201b9092046001600160e01b031660208401529192509087161015612ab45760405162461bcd60e51b815260206004820152601b60248201527f436865636b706f696e743a2064656372656173696e67206b65797300000000006044820152606401610c88565b805163ffffffff808816911603612afc5784612ad588611ae6600186612f45565b80546001600160e01b0392909216600160201b0263ffffffff909216919091179055612b4a565b6040805180820190915263ffffffff80881682526001600160e01b0380881660208085019182528b54600181018d555f8d81529190912094519151909216600160201b029216919091179101555b6020015192508391506128309050565b50506040805180820190915263ffffffff80851682526001600160e01b0380851660208085019182528854600181018a555f8a815291822095519251909316600160201b029190931617920191909155905081612830565b80356001600160a01b0381168114612bc8575f80fd5b919050565b5f8060408385031215612bde575f80fd5b612be783612bb2565b946020939093013593505050565b5f60208284031215612c05575f80fd5b81356001600160e01b0319811681146109d6575f80fd5b5f5b83811015612c36578181015183820152602001612c1e565b50505f910152565b602081525f8251806020840152612c5c816040850160208701612c1c565b601f01601f19169190910160400192915050565b801515811461069e575f80fd5b5f60208284031215612c8d575f80fd5b81356109d681612c70565b5f805f60608486031215612caa575f80fd5b612cb384612bb2565b9250612cc160208501612bb2565b9150604084013590509250925092565b5f60208284031215612ce1575f80fd5b5035919050565b5f8060408385031215612cf9575f80fd5b82359150612d0960208401612bb2565b90509250929050565b5f60208284031215612d22575f80fd5b6109d682612bb2565b5f60208284031215612d3b575f80fd5b813565ffffffffffff811681146109d6575f80fd5b5f805f60608486031215612d62575f80fd5b505081359360208301359350604090920135919050565b5f8060408385031215612d8a575f80fd5b612d9383612bb2565b9150612d0960208401612bb2565b634e487b7160e01b5f52604160045260245ffd5b5f82601f830112612dc4575f80fd5b813567ffffffffffffffff80821115612ddf57612ddf612da1565b604051601f8301601f19908116603f01168101908282118183101715612e0757612e07612da1565b81604052838152866020858801011115612e1f575f80fd5b836020870160208301375f602085830101528094505050505092915050565b5f805f805f805f80610100898b031215612e56575f80fd5b883567ffffffffffffffff80821115612e6d575f80fd5b612e798c838d01612db5565b995060208b0135915080821115612e8e575f80fd5b50612e9b8b828c01612db5565b975050604089013560ff81168114612eb1575f80fd5b9550612ebf60608a01612bb2565b945060808901359350612ed460a08a01612bb2565b9250612ee260c08a01612bb2565b9150612ef060e08a01612bb2565b90509295985092959890939650565b600181811c90821680612f1357607f821691505b602082108103610b4e57634e487b7160e01b5f52602260045260245ffd5b634e487b7160e01b5f52601160045260245ffd5b818103818111156109d9576109d9612f31565b808201808211156109d9576109d9612f31565b5f60208284031215612f7b575f80fd5b81516109d681612c70565b601f821115611981575f81815260208120601f850160051c81016020861015612fac5750805b601f850160051c820191505b81811015612fcb57828155600101612fb8565b505050505050565b815167ffffffffffffffff811115612fed57612fed612da1565b61300181612ffb8454612eff565b84612f86565b602080601f831160018114613034575f841561301d5750858301515b5f19600386901b1c1916600185901b178555612fcb565b5f85815260208120601f198616915b8281101561306257888601518255948401946001909101908401613043565b508582101561307f57878501515f19600388901b60f8161c191681555b5050505050600190811b01905550565b634e487b7160e01b5f52601260045260245ffd5b5f826130bd57634e487b7160e01b5f52601260045260245ffd5b500490565b6001600160601b03818116838216019080821115610e6e57610e6e612f31565b6001600160601b03828116828216039080821115610e6e57610e6e612f31565b80820281158282048414176109d9576109d9612f31565b65ffffffffffff818116838216019080821115610e6e57610e6e612f31565b6020808252602b908201527f496e697469616c697a61626c653a20636f6e7472616374206973206e6f74206960408201526a6e697469616c697a696e6760a81b606082015260800190565b7f416363657373436f6e74726f6c3a206163636f756e742000000000000000000081525f83516131ba816017850160208801612c1c565b7001034b99036b4b9b9b4b733903937b6329607d1b60179184019182015283516131eb816028840160208801612c1c565b01602801949350505050565b65ffffffffffff828116828216039080821115610e6e57610e6e612f31565b63ffffffff828116828216039080821115610e6e57610e6e612f31565b634e487b7160e01b5f52603260045260245ffd5b5f8161325557613255612f31565b505f190190565b6001600160e01b03818116838216019080821115610e6e57610e6e612f31565b6001600160e01b03828116828216039080821115610e6e57610e6e612f3156fe65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a65fde63b561377d1441afa201ff619faac2ff8fed70a7fbdbe7a5cb07768c0b75a26469706673582212208cc24531436a2d5f15a12a257b85aecee815da62db2ccb4808cc1ffb2b45a13564736f6c63430008140033",
 }
 
 // MLSABI is the input ABI used to generate the binding from.
@@ -202,43 +202,12 @@ func (_MLS *MLSTransactorRaw) Transact(opts *bind.TransactOpts, method string, p
 	return _MLS.Contract.contract.Transact(opts, method, params...)
 }
 
-// BASE is a free data retrieval call binding the contract method 0xec342ad0.
+// BURNERROLE is a free data retrieval call binding the contract method 0x282c51f3.
 //
-// Solidity: function BASE() view returns(uint256)
-func (_MLS *MLSCaller) BASE(opts *bind.CallOpts) (*big.Int, error) {
+// Solidity: function BURNER_ROLE() view returns(bytes32)
+func (_MLS *MLSCaller) BURNERROLE(opts *bind.CallOpts) ([32]byte, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "BASE")
-
-	if err != nil {
-		return *new(*big.Int), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
-
-	return out0, err
-
-}
-
-// BASE is a free data retrieval call binding the contract method 0xec342ad0.
-//
-// Solidity: function BASE() view returns(uint256)
-func (_MLS *MLSSession) BASE() (*big.Int, error) {
-	return _MLS.Contract.BASE(&_MLS.CallOpts)
-}
-
-// BASE is a free data retrieval call binding the contract method 0xec342ad0.
-//
-// Solidity: function BASE() view returns(uint256)
-func (_MLS *MLSCallerSession) BASE() (*big.Int, error) {
-	return _MLS.Contract.BASE(&_MLS.CallOpts)
-}
-
-// DOMAINSEPARATOR is a free data retrieval call binding the contract method 0x3644e515.
-//
-// Solidity: function DOMAIN_SEPARATOR() view returns(bytes32)
-func (_MLS *MLSCaller) DOMAINSEPARATOR(opts *bind.CallOpts) ([32]byte, error) {
-	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "DOMAIN_SEPARATOR")
+	err := _MLS.contract.Call(opts, &out, "BURNER_ROLE")
 
 	if err != nil {
 		return *new([32]byte), err
@@ -250,26 +219,57 @@ func (_MLS *MLSCaller) DOMAINSEPARATOR(opts *bind.CallOpts) ([32]byte, error) {
 
 }
 
-// DOMAINSEPARATOR is a free data retrieval call binding the contract method 0x3644e515.
+// BURNERROLE is a free data retrieval call binding the contract method 0x282c51f3.
 //
-// Solidity: function DOMAIN_SEPARATOR() view returns(bytes32)
-func (_MLS *MLSSession) DOMAINSEPARATOR() ([32]byte, error) {
-	return _MLS.Contract.DOMAINSEPARATOR(&_MLS.CallOpts)
+// Solidity: function BURNER_ROLE() view returns(bytes32)
+func (_MLS *MLSSession) BURNERROLE() ([32]byte, error) {
+	return _MLS.Contract.BURNERROLE(&_MLS.CallOpts)
 }
 
-// DOMAINSEPARATOR is a free data retrieval call binding the contract method 0x3644e515.
+// BURNERROLE is a free data retrieval call binding the contract method 0x282c51f3.
 //
-// Solidity: function DOMAIN_SEPARATOR() view returns(bytes32)
-func (_MLS *MLSCallerSession) DOMAINSEPARATOR() ([32]byte, error) {
-	return _MLS.Contract.DOMAINSEPARATOR(&_MLS.CallOpts)
+// Solidity: function BURNER_ROLE() view returns(bytes32)
+func (_MLS *MLSCallerSession) BURNERROLE() ([32]byte, error) {
+	return _MLS.Contract.BURNERROLE(&_MLS.CallOpts)
 }
 
-// DOMAINTYPEHASH is a free data retrieval call binding the contract method 0x20606b70.
+// CLOCKMODE is a free data retrieval call binding the contract method 0x4bf5d7e9.
 //
-// Solidity: function DOMAIN_TYPEHASH() view returns(bytes32)
-func (_MLS *MLSCaller) DOMAINTYPEHASH(opts *bind.CallOpts) ([32]byte, error) {
+// Solidity: function CLOCK_MODE() pure returns(string)
+func (_MLS *MLSCaller) CLOCKMODE(opts *bind.CallOpts) (string, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "DOMAIN_TYPEHASH")
+	err := _MLS.contract.Call(opts, &out, "CLOCK_MODE")
+
+	if err != nil {
+		return *new(string), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(string)).(*string)
+
+	return out0, err
+
+}
+
+// CLOCKMODE is a free data retrieval call binding the contract method 0x4bf5d7e9.
+//
+// Solidity: function CLOCK_MODE() pure returns(string)
+func (_MLS *MLSSession) CLOCKMODE() (string, error) {
+	return _MLS.Contract.CLOCKMODE(&_MLS.CallOpts)
+}
+
+// CLOCKMODE is a free data retrieval call binding the contract method 0x4bf5d7e9.
+//
+// Solidity: function CLOCK_MODE() pure returns(string)
+func (_MLS *MLSCallerSession) CLOCKMODE() (string, error) {
+	return _MLS.Contract.CLOCKMODE(&_MLS.CallOpts)
+}
+
+// DEFAULTADMINROLE is a free data retrieval call binding the contract method 0xa217fddf.
+//
+// Solidity: function DEFAULT_ADMIN_ROLE() view returns(bytes32)
+func (_MLS *MLSCaller) DEFAULTADMINROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "DEFAULT_ADMIN_ROLE")
 
 	if err != nil {
 		return *new([32]byte), err
@@ -281,26 +281,26 @@ func (_MLS *MLSCaller) DOMAINTYPEHASH(opts *bind.CallOpts) ([32]byte, error) {
 
 }
 
-// DOMAINTYPEHASH is a free data retrieval call binding the contract method 0x20606b70.
+// DEFAULTADMINROLE is a free data retrieval call binding the contract method 0xa217fddf.
 //
-// Solidity: function DOMAIN_TYPEHASH() view returns(bytes32)
-func (_MLS *MLSSession) DOMAINTYPEHASH() ([32]byte, error) {
-	return _MLS.Contract.DOMAINTYPEHASH(&_MLS.CallOpts)
+// Solidity: function DEFAULT_ADMIN_ROLE() view returns(bytes32)
+func (_MLS *MLSSession) DEFAULTADMINROLE() ([32]byte, error) {
+	return _MLS.Contract.DEFAULTADMINROLE(&_MLS.CallOpts)
 }
 
-// DOMAINTYPEHASH is a free data retrieval call binding the contract method 0x20606b70.
+// DEFAULTADMINROLE is a free data retrieval call binding the contract method 0xa217fddf.
 //
-// Solidity: function DOMAIN_TYPEHASH() view returns(bytes32)
-func (_MLS *MLSCallerSession) DOMAINTYPEHASH() ([32]byte, error) {
-	return _MLS.Contract.DOMAINTYPEHASH(&_MLS.CallOpts)
+// Solidity: function DEFAULT_ADMIN_ROLE() view returns(bytes32)
+func (_MLS *MLSCallerSession) DEFAULTADMINROLE() ([32]byte, error) {
+	return _MLS.Contract.DEFAULTADMINROLE(&_MLS.CallOpts)
 }
 
-// PERMITTYPEHASH is a free data retrieval call binding the contract method 0x30adf81f.
+// FEERECIPIENTROLE is a free data retrieval call binding the contract method 0xe82748ca.
 //
-// Solidity: function PERMIT_TYPEHASH() view returns(bytes32)
-func (_MLS *MLSCaller) PERMITTYPEHASH(opts *bind.CallOpts) ([32]byte, error) {
+// Solidity: function FEE_RECIPIENT_ROLE() view returns(bytes32)
+func (_MLS *MLSCaller) FEERECIPIENTROLE(opts *bind.CallOpts) ([32]byte, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "PERMIT_TYPEHASH")
+	err := _MLS.contract.Call(opts, &out, "FEE_RECIPIENT_ROLE")
 
 	if err != nil {
 		return *new([32]byte), err
@@ -312,18 +312,173 @@ func (_MLS *MLSCaller) PERMITTYPEHASH(opts *bind.CallOpts) ([32]byte, error) {
 
 }
 
-// PERMITTYPEHASH is a free data retrieval call binding the contract method 0x30adf81f.
+// FEERECIPIENTROLE is a free data retrieval call binding the contract method 0xe82748ca.
 //
-// Solidity: function PERMIT_TYPEHASH() view returns(bytes32)
-func (_MLS *MLSSession) PERMITTYPEHASH() ([32]byte, error) {
-	return _MLS.Contract.PERMITTYPEHASH(&_MLS.CallOpts)
+// Solidity: function FEE_RECIPIENT_ROLE() view returns(bytes32)
+func (_MLS *MLSSession) FEERECIPIENTROLE() ([32]byte, error) {
+	return _MLS.Contract.FEERECIPIENTROLE(&_MLS.CallOpts)
 }
 
-// PERMITTYPEHASH is a free data retrieval call binding the contract method 0x30adf81f.
+// FEERECIPIENTROLE is a free data retrieval call binding the contract method 0xe82748ca.
 //
-// Solidity: function PERMIT_TYPEHASH() view returns(bytes32)
-func (_MLS *MLSCallerSession) PERMITTYPEHASH() ([32]byte, error) {
-	return _MLS.Contract.PERMITTYPEHASH(&_MLS.CallOpts)
+// Solidity: function FEE_RECIPIENT_ROLE() view returns(bytes32)
+func (_MLS *MLSCallerSession) FEERECIPIENTROLE() ([32]byte, error) {
+	return _MLS.Contract.FEERECIPIENTROLE(&_MLS.CallOpts)
+}
+
+// GOVERNERROLE is a free data retrieval call binding the contract method 0xda04d2e0.
+//
+// Solidity: function GOVERNER_ROLE() view returns(bytes32)
+func (_MLS *MLSCaller) GOVERNERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "GOVERNER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// GOVERNERROLE is a free data retrieval call binding the contract method 0xda04d2e0.
+//
+// Solidity: function GOVERNER_ROLE() view returns(bytes32)
+func (_MLS *MLSSession) GOVERNERROLE() ([32]byte, error) {
+	return _MLS.Contract.GOVERNERROLE(&_MLS.CallOpts)
+}
+
+// GOVERNERROLE is a free data retrieval call binding the contract method 0xda04d2e0.
+//
+// Solidity: function GOVERNER_ROLE() view returns(bytes32)
+func (_MLS *MLSCallerSession) GOVERNERROLE() ([32]byte, error) {
+	return _MLS.Contract.GOVERNERROLE(&_MLS.CallOpts)
+}
+
+// MANAGERROLE is a free data retrieval call binding the contract method 0xec87621c.
+//
+// Solidity: function MANAGER_ROLE() view returns(bytes32)
+func (_MLS *MLSCaller) MANAGERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "MANAGER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// MANAGERROLE is a free data retrieval call binding the contract method 0xec87621c.
+//
+// Solidity: function MANAGER_ROLE() view returns(bytes32)
+func (_MLS *MLSSession) MANAGERROLE() ([32]byte, error) {
+	return _MLS.Contract.MANAGERROLE(&_MLS.CallOpts)
+}
+
+// MANAGERROLE is a free data retrieval call binding the contract method 0xec87621c.
+//
+// Solidity: function MANAGER_ROLE() view returns(bytes32)
+func (_MLS *MLSCallerSession) MANAGERROLE() ([32]byte, error) {
+	return _MLS.Contract.MANAGERROLE(&_MLS.CallOpts)
+}
+
+// MINTERROLE is a free data retrieval call binding the contract method 0xd5391393.
+//
+// Solidity: function MINTER_ROLE() view returns(bytes32)
+func (_MLS *MLSCaller) MINTERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "MINTER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// MINTERROLE is a free data retrieval call binding the contract method 0xd5391393.
+//
+// Solidity: function MINTER_ROLE() view returns(bytes32)
+func (_MLS *MLSSession) MINTERROLE() ([32]byte, error) {
+	return _MLS.Contract.MINTERROLE(&_MLS.CallOpts)
+}
+
+// MINTERROLE is a free data retrieval call binding the contract method 0xd5391393.
+//
+// Solidity: function MINTER_ROLE() view returns(bytes32)
+func (_MLS *MLSCallerSession) MINTERROLE() ([32]byte, error) {
+	return _MLS.Contract.MINTERROLE(&_MLS.CallOpts)
+}
+
+// PAUSERROLE is a free data retrieval call binding the contract method 0xe63ab1e9.
+//
+// Solidity: function PAUSER_ROLE() view returns(bytes32)
+func (_MLS *MLSCaller) PAUSERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "PAUSER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// PAUSERROLE is a free data retrieval call binding the contract method 0xe63ab1e9.
+//
+// Solidity: function PAUSER_ROLE() view returns(bytes32)
+func (_MLS *MLSSession) PAUSERROLE() ([32]byte, error) {
+	return _MLS.Contract.PAUSERROLE(&_MLS.CallOpts)
+}
+
+// PAUSERROLE is a free data retrieval call binding the contract method 0xe63ab1e9.
+//
+// Solidity: function PAUSER_ROLE() view returns(bytes32)
+func (_MLS *MLSCallerSession) PAUSERROLE() ([32]byte, error) {
+	return _MLS.Contract.PAUSERROLE(&_MLS.CallOpts)
+}
+
+// REBASERROLE is a free data retrieval call binding the contract method 0x83eb70e5.
+//
+// Solidity: function REBASER_ROLE() view returns(bytes32)
+func (_MLS *MLSCaller) REBASERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "REBASER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// REBASERROLE is a free data retrieval call binding the contract method 0x83eb70e5.
+//
+// Solidity: function REBASER_ROLE() view returns(bytes32)
+func (_MLS *MLSSession) REBASERROLE() ([32]byte, error) {
+	return _MLS.Contract.REBASERROLE(&_MLS.CallOpts)
+}
+
+// REBASERROLE is a free data retrieval call binding the contract method 0x83eb70e5.
+//
+// Solidity: function REBASER_ROLE() view returns(bytes32)
+func (_MLS *MLSCallerSession) REBASERROLE() ([32]byte, error) {
+	return _MLS.Contract.REBASERROLE(&_MLS.CallOpts)
 }
 
 // Allowance is a free data retrieval call binding the contract method 0xdd62ed3e.
@@ -357,12 +512,12 @@ func (_MLS *MLSCallerSession) Allowance(owner_ common.Address, spender common.Ad
 	return _MLS.Contract.Allowance(&_MLS.CallOpts, owner_, spender)
 }
 
-// BalanceOf is a free data retrieval call binding the contract method 0x70a08231.
+// BalanceOf is a free data retrieval call binding the contract method 0x00fdd58e.
 //
-// Solidity: function balanceOf(address who) view returns(uint256)
-func (_MLS *MLSCaller) BalanceOf(opts *bind.CallOpts, who common.Address) (*big.Int, error) {
+// Solidity: function balanceOf(address account, uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCaller) BalanceOf(opts *bind.CallOpts, account common.Address, timepoint *big.Int) (*big.Int, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "balanceOf", who)
+	err := _MLS.contract.Call(opts, &out, "balanceOf", account, timepoint)
 
 	if err != nil {
 		return *new(*big.Int), err
@@ -374,26 +529,26 @@ func (_MLS *MLSCaller) BalanceOf(opts *bind.CallOpts, who common.Address) (*big.
 
 }
 
-// BalanceOf is a free data retrieval call binding the contract method 0x70a08231.
+// BalanceOf is a free data retrieval call binding the contract method 0x00fdd58e.
 //
-// Solidity: function balanceOf(address who) view returns(uint256)
-func (_MLS *MLSSession) BalanceOf(who common.Address) (*big.Int, error) {
-	return _MLS.Contract.BalanceOf(&_MLS.CallOpts, who)
+// Solidity: function balanceOf(address account, uint256 timepoint) view returns(uint256)
+func (_MLS *MLSSession) BalanceOf(account common.Address, timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.BalanceOf(&_MLS.CallOpts, account, timepoint)
 }
 
-// BalanceOf is a free data retrieval call binding the contract method 0x70a08231.
+// BalanceOf is a free data retrieval call binding the contract method 0x00fdd58e.
 //
-// Solidity: function balanceOf(address who) view returns(uint256)
-func (_MLS *MLSCallerSession) BalanceOf(who common.Address) (*big.Int, error) {
-	return _MLS.Contract.BalanceOf(&_MLS.CallOpts, who)
+// Solidity: function balanceOf(address account, uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCallerSession) BalanceOf(account common.Address, timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.BalanceOf(&_MLS.CallOpts, account, timepoint)
 }
 
-// BalanceOfUnderlying is a free data retrieval call binding the contract method 0x3af9e669.
+// BalanceOf0 is a free data retrieval call binding the contract method 0x70a08231.
 //
-// Solidity: function balanceOfUnderlying(address who) view returns(uint256)
-func (_MLS *MLSCaller) BalanceOfUnderlying(opts *bind.CallOpts, who common.Address) (*big.Int, error) {
+// Solidity: function balanceOf(address who) view returns(uint256)
+func (_MLS *MLSCaller) BalanceOf0(opts *bind.CallOpts, who common.Address) (*big.Int, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "balanceOfUnderlying", who)
+	err := _MLS.contract.Call(opts, &out, "balanceOf0", who)
 
 	if err != nil {
 		return *new(*big.Int), err
@@ -405,49 +560,173 @@ func (_MLS *MLSCaller) BalanceOfUnderlying(opts *bind.CallOpts, who common.Addre
 
 }
 
-// BalanceOfUnderlying is a free data retrieval call binding the contract method 0x3af9e669.
+// BalanceOf0 is a free data retrieval call binding the contract method 0x70a08231.
 //
-// Solidity: function balanceOfUnderlying(address who) view returns(uint256)
-func (_MLS *MLSSession) BalanceOfUnderlying(who common.Address) (*big.Int, error) {
-	return _MLS.Contract.BalanceOfUnderlying(&_MLS.CallOpts, who)
+// Solidity: function balanceOf(address who) view returns(uint256)
+func (_MLS *MLSSession) BalanceOf0(who common.Address) (*big.Int, error) {
+	return _MLS.Contract.BalanceOf0(&_MLS.CallOpts, who)
 }
 
-// BalanceOfUnderlying is a free data retrieval call binding the contract method 0x3af9e669.
+// BalanceOf0 is a free data retrieval call binding the contract method 0x70a08231.
 //
-// Solidity: function balanceOfUnderlying(address who) view returns(uint256)
-func (_MLS *MLSCallerSession) BalanceOfUnderlying(who common.Address) (*big.Int, error) {
-	return _MLS.Contract.BalanceOfUnderlying(&_MLS.CallOpts, who)
+// Solidity: function balanceOf(address who) view returns(uint256)
+func (_MLS *MLSCallerSession) BalanceOf0(who common.Address) (*big.Int, error) {
+	return _MLS.Contract.BalanceOf0(&_MLS.CallOpts, who)
 }
 
-// Burner is a free data retrieval call binding the contract method 0x27810b6e.
+// BalancePerShare is a free data retrieval call binding the contract method 0xa781a3fd.
 //
-// Solidity: function burner() view returns(address)
-func (_MLS *MLSCaller) Burner(opts *bind.CallOpts) (common.Address, error) {
+// Solidity: function balancePerShare() view returns(uint256)
+func (_MLS *MLSCaller) BalancePerShare(opts *bind.CallOpts) (*big.Int, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "burner")
+	err := _MLS.contract.Call(opts, &out, "balancePerShare")
 
 	if err != nil {
-		return *new(common.Address), err
+		return *new(*big.Int), err
 	}
 
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
 
 	return out0, err
 
 }
 
-// Burner is a free data retrieval call binding the contract method 0x27810b6e.
+// BalancePerShare is a free data retrieval call binding the contract method 0xa781a3fd.
 //
-// Solidity: function burner() view returns(address)
-func (_MLS *MLSSession) Burner() (common.Address, error) {
-	return _MLS.Contract.Burner(&_MLS.CallOpts)
+// Solidity: function balancePerShare() view returns(uint256)
+func (_MLS *MLSSession) BalancePerShare() (*big.Int, error) {
+	return _MLS.Contract.BalancePerShare(&_MLS.CallOpts)
 }
 
-// Burner is a free data retrieval call binding the contract method 0x27810b6e.
+// BalancePerShare is a free data retrieval call binding the contract method 0xa781a3fd.
 //
-// Solidity: function burner() view returns(address)
-func (_MLS *MLSCallerSession) Burner() (common.Address, error) {
-	return _MLS.Contract.Burner(&_MLS.CallOpts)
+// Solidity: function balancePerShare() view returns(uint256)
+func (_MLS *MLSCallerSession) BalancePerShare() (*big.Int, error) {
+	return _MLS.Contract.BalancePerShare(&_MLS.CallOpts)
+}
+
+// BalanceToShareDecimals is a free data retrieval call binding the contract method 0x35191a9d.
+//
+// Solidity: function balanceToShareDecimals() view returns(uint256)
+func (_MLS *MLSCaller) BalanceToShareDecimals(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "balanceToShareDecimals")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// BalanceToShareDecimals is a free data retrieval call binding the contract method 0x35191a9d.
+//
+// Solidity: function balanceToShareDecimals() view returns(uint256)
+func (_MLS *MLSSession) BalanceToShareDecimals() (*big.Int, error) {
+	return _MLS.Contract.BalanceToShareDecimals(&_MLS.CallOpts)
+}
+
+// BalanceToShareDecimals is a free data retrieval call binding the contract method 0x35191a9d.
+//
+// Solidity: function balanceToShareDecimals() view returns(uint256)
+func (_MLS *MLSCallerSession) BalanceToShareDecimals() (*big.Int, error) {
+	return _MLS.Contract.BalanceToShareDecimals(&_MLS.CallOpts)
+}
+
+// BalanceToShares is a free data retrieval call binding the contract method 0xd8ddf18f.
+//
+// Solidity: function balanceToShares(uint256 balance) view returns(uint256)
+func (_MLS *MLSCaller) BalanceToShares(opts *bind.CallOpts, balance *big.Int) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "balanceToShares", balance)
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// BalanceToShares is a free data retrieval call binding the contract method 0xd8ddf18f.
+//
+// Solidity: function balanceToShares(uint256 balance) view returns(uint256)
+func (_MLS *MLSSession) BalanceToShares(balance *big.Int) (*big.Int, error) {
+	return _MLS.Contract.BalanceToShares(&_MLS.CallOpts, balance)
+}
+
+// BalanceToShares is a free data retrieval call binding the contract method 0xd8ddf18f.
+//
+// Solidity: function balanceToShares(uint256 balance) view returns(uint256)
+func (_MLS *MLSCallerSession) BalanceToShares(balance *big.Int) (*big.Int, error) {
+	return _MLS.Contract.BalanceToShares(&_MLS.CallOpts, balance)
+}
+
+// BurnPaused is a free data retrieval call binding the contract method 0xd684534e.
+//
+// Solidity: function burnPaused() view returns(bool)
+func (_MLS *MLSCaller) BurnPaused(opts *bind.CallOpts) (bool, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "burnPaused")
+
+	if err != nil {
+		return *new(bool), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
+
+	return out0, err
+
+}
+
+// BurnPaused is a free data retrieval call binding the contract method 0xd684534e.
+//
+// Solidity: function burnPaused() view returns(bool)
+func (_MLS *MLSSession) BurnPaused() (bool, error) {
+	return _MLS.Contract.BurnPaused(&_MLS.CallOpts)
+}
+
+// BurnPaused is a free data retrieval call binding the contract method 0xd684534e.
+//
+// Solidity: function burnPaused() view returns(bool)
+func (_MLS *MLSCallerSession) BurnPaused() (bool, error) {
+	return _MLS.Contract.BurnPaused(&_MLS.CallOpts)
+}
+
+// Clock is a free data retrieval call binding the contract method 0x91ddadf4.
+//
+// Solidity: function clock() view returns(uint48)
+func (_MLS *MLSCaller) Clock(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "clock")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// Clock is a free data retrieval call binding the contract method 0x91ddadf4.
+//
+// Solidity: function clock() view returns(uint48)
+func (_MLS *MLSSession) Clock() (*big.Int, error) {
+	return _MLS.Contract.Clock(&_MLS.CallOpts)
+}
+
+// Clock is a free data retrieval call binding the contract method 0x91ddadf4.
+//
+// Solidity: function clock() view returns(uint48)
+func (_MLS *MLSCallerSession) Clock() (*big.Int, error) {
+	return _MLS.Contract.Clock(&_MLS.CallOpts)
 }
 
 // Decimals is a free data retrieval call binding the contract method 0x313ce567.
@@ -481,12 +760,43 @@ func (_MLS *MLSCallerSession) Decimals() (uint8, error) {
 	return _MLS.Contract.Decimals(&_MLS.CallOpts)
 }
 
-// FragmentToYam is a free data retrieval call binding the contract method 0x09c86403.
+// DefaultAdmin is a free data retrieval call binding the contract method 0x84ef8ffc.
 //
-// Solidity: function fragmentToYam(uint256 value) view returns(uint256)
-func (_MLS *MLSCaller) FragmentToYam(opts *bind.CallOpts, value *big.Int) (*big.Int, error) {
+// Solidity: function defaultAdmin() view returns(address)
+func (_MLS *MLSCaller) DefaultAdmin(opts *bind.CallOpts) (common.Address, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "fragmentToYam", value)
+	err := _MLS.contract.Call(opts, &out, "defaultAdmin")
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
+}
+
+// DefaultAdmin is a free data retrieval call binding the contract method 0x84ef8ffc.
+//
+// Solidity: function defaultAdmin() view returns(address)
+func (_MLS *MLSSession) DefaultAdmin() (common.Address, error) {
+	return _MLS.Contract.DefaultAdmin(&_MLS.CallOpts)
+}
+
+// DefaultAdmin is a free data retrieval call binding the contract method 0x84ef8ffc.
+//
+// Solidity: function defaultAdmin() view returns(address)
+func (_MLS *MLSCallerSession) DefaultAdmin() (common.Address, error) {
+	return _MLS.Contract.DefaultAdmin(&_MLS.CallOpts)
+}
+
+// DefaultAdminDelay is a free data retrieval call binding the contract method 0xcc8463c8.
+//
+// Solidity: function defaultAdminDelay() view returns(uint48)
+func (_MLS *MLSCaller) DefaultAdminDelay(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "defaultAdminDelay")
 
 	if err != nil {
 		return *new(*big.Int), err
@@ -498,26 +808,243 @@ func (_MLS *MLSCaller) FragmentToYam(opts *bind.CallOpts, value *big.Int) (*big.
 
 }
 
-// FragmentToYam is a free data retrieval call binding the contract method 0x09c86403.
+// DefaultAdminDelay is a free data retrieval call binding the contract method 0xcc8463c8.
 //
-// Solidity: function fragmentToYam(uint256 value) view returns(uint256)
-func (_MLS *MLSSession) FragmentToYam(value *big.Int) (*big.Int, error) {
-	return _MLS.Contract.FragmentToYam(&_MLS.CallOpts, value)
+// Solidity: function defaultAdminDelay() view returns(uint48)
+func (_MLS *MLSSession) DefaultAdminDelay() (*big.Int, error) {
+	return _MLS.Contract.DefaultAdminDelay(&_MLS.CallOpts)
 }
 
-// FragmentToYam is a free data retrieval call binding the contract method 0x09c86403.
+// DefaultAdminDelay is a free data retrieval call binding the contract method 0xcc8463c8.
 //
-// Solidity: function fragmentToYam(uint256 value) view returns(uint256)
-func (_MLS *MLSCallerSession) FragmentToYam(value *big.Int) (*big.Int, error) {
-	return _MLS.Contract.FragmentToYam(&_MLS.CallOpts, value)
+// Solidity: function defaultAdminDelay() view returns(uint48)
+func (_MLS *MLSCallerSession) DefaultAdminDelay() (*big.Int, error) {
+	return _MLS.Contract.DefaultAdminDelay(&_MLS.CallOpts)
 }
 
-// Frozen is a free data retrieval call binding the contract method 0x054f7d9c.
+// DefaultAdminDelayIncreaseWait is a free data retrieval call binding the contract method 0x022d63fb.
 //
-// Solidity: function frozen() view returns(bool)
-func (_MLS *MLSCaller) Frozen(opts *bind.CallOpts) (bool, error) {
+// Solidity: function defaultAdminDelayIncreaseWait() view returns(uint48)
+func (_MLS *MLSCaller) DefaultAdminDelayIncreaseWait(opts *bind.CallOpts) (*big.Int, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "frozen")
+	err := _MLS.contract.Call(opts, &out, "defaultAdminDelayIncreaseWait")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// DefaultAdminDelayIncreaseWait is a free data retrieval call binding the contract method 0x022d63fb.
+//
+// Solidity: function defaultAdminDelayIncreaseWait() view returns(uint48)
+func (_MLS *MLSSession) DefaultAdminDelayIncreaseWait() (*big.Int, error) {
+	return _MLS.Contract.DefaultAdminDelayIncreaseWait(&_MLS.CallOpts)
+}
+
+// DefaultAdminDelayIncreaseWait is a free data retrieval call binding the contract method 0x022d63fb.
+//
+// Solidity: function defaultAdminDelayIncreaseWait() view returns(uint48)
+func (_MLS *MLSCallerSession) DefaultAdminDelayIncreaseWait() (*big.Int, error) {
+	return _MLS.Contract.DefaultAdminDelayIncreaseWait(&_MLS.CallOpts)
+}
+
+// Delegates is a free data retrieval call binding the contract method 0x587cde1e.
+//
+// Solidity: function delegates(address account) view returns(address)
+func (_MLS *MLSCaller) Delegates(opts *bind.CallOpts, account common.Address) (common.Address, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "delegates", account)
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
+}
+
+// Delegates is a free data retrieval call binding the contract method 0x587cde1e.
+//
+// Solidity: function delegates(address account) view returns(address)
+func (_MLS *MLSSession) Delegates(account common.Address) (common.Address, error) {
+	return _MLS.Contract.Delegates(&_MLS.CallOpts, account)
+}
+
+// Delegates is a free data retrieval call binding the contract method 0x587cde1e.
+//
+// Solidity: function delegates(address account) view returns(address)
+func (_MLS *MLSCallerSession) Delegates(account common.Address) (common.Address, error) {
+	return _MLS.Contract.Delegates(&_MLS.CallOpts, account)
+}
+
+// GetPastTotalSupply is a free data retrieval call binding the contract method 0x8e539e8c.
+//
+// Solidity: function getPastTotalSupply(uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCaller) GetPastTotalSupply(opts *bind.CallOpts, timepoint *big.Int) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "getPastTotalSupply", timepoint)
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// GetPastTotalSupply is a free data retrieval call binding the contract method 0x8e539e8c.
+//
+// Solidity: function getPastTotalSupply(uint256 timepoint) view returns(uint256)
+func (_MLS *MLSSession) GetPastTotalSupply(timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.GetPastTotalSupply(&_MLS.CallOpts, timepoint)
+}
+
+// GetPastTotalSupply is a free data retrieval call binding the contract method 0x8e539e8c.
+//
+// Solidity: function getPastTotalSupply(uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCallerSession) GetPastTotalSupply(timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.GetPastTotalSupply(&_MLS.CallOpts, timepoint)
+}
+
+// GetPastVotes is a free data retrieval call binding the contract method 0x3a46b1a8.
+//
+// Solidity: function getPastVotes(address account, uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCaller) GetPastVotes(opts *bind.CallOpts, account common.Address, timepoint *big.Int) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "getPastVotes", account, timepoint)
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// GetPastVotes is a free data retrieval call binding the contract method 0x3a46b1a8.
+//
+// Solidity: function getPastVotes(address account, uint256 timepoint) view returns(uint256)
+func (_MLS *MLSSession) GetPastVotes(account common.Address, timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.GetPastVotes(&_MLS.CallOpts, account, timepoint)
+}
+
+// GetPastVotes is a free data retrieval call binding the contract method 0x3a46b1a8.
+//
+// Solidity: function getPastVotes(address account, uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCallerSession) GetPastVotes(account common.Address, timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.GetPastVotes(&_MLS.CallOpts, account, timepoint)
+}
+
+// GetRoleAdmin is a free data retrieval call binding the contract method 0x248a9ca3.
+//
+// Solidity: function getRoleAdmin(bytes32 role) view returns(bytes32)
+func (_MLS *MLSCaller) GetRoleAdmin(opts *bind.CallOpts, role [32]byte) ([32]byte, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "getRoleAdmin", role)
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// GetRoleAdmin is a free data retrieval call binding the contract method 0x248a9ca3.
+//
+// Solidity: function getRoleAdmin(bytes32 role) view returns(bytes32)
+func (_MLS *MLSSession) GetRoleAdmin(role [32]byte) ([32]byte, error) {
+	return _MLS.Contract.GetRoleAdmin(&_MLS.CallOpts, role)
+}
+
+// GetRoleAdmin is a free data retrieval call binding the contract method 0x248a9ca3.
+//
+// Solidity: function getRoleAdmin(bytes32 role) view returns(bytes32)
+func (_MLS *MLSCallerSession) GetRoleAdmin(role [32]byte) ([32]byte, error) {
+	return _MLS.Contract.GetRoleAdmin(&_MLS.CallOpts, role)
+}
+
+// GetVotes is a free data retrieval call binding the contract method 0x9ab24eb0.
+//
+// Solidity: function getVotes(address account) view returns(uint256)
+func (_MLS *MLSCaller) GetVotes(opts *bind.CallOpts, account common.Address) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "getVotes", account)
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// GetVotes is a free data retrieval call binding the contract method 0x9ab24eb0.
+//
+// Solidity: function getVotes(address account) view returns(uint256)
+func (_MLS *MLSSession) GetVotes(account common.Address) (*big.Int, error) {
+	return _MLS.Contract.GetVotes(&_MLS.CallOpts, account)
+}
+
+// GetVotes is a free data retrieval call binding the contract method 0x9ab24eb0.
+//
+// Solidity: function getVotes(address account) view returns(uint256)
+func (_MLS *MLSCallerSession) GetVotes(account common.Address) (*big.Int, error) {
+	return _MLS.Contract.GetVotes(&_MLS.CallOpts, account)
+}
+
+// GetVotes0 is a free data retrieval call binding the contract method 0xeb9019d4.
+//
+// Solidity: function getVotes(address account, uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCaller) GetVotes0(opts *bind.CallOpts, account common.Address, timepoint *big.Int) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "getVotes0", account, timepoint)
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// GetVotes0 is a free data retrieval call binding the contract method 0xeb9019d4.
+//
+// Solidity: function getVotes(address account, uint256 timepoint) view returns(uint256)
+func (_MLS *MLSSession) GetVotes0(account common.Address, timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.GetVotes0(&_MLS.CallOpts, account, timepoint)
+}
+
+// GetVotes0 is a free data retrieval call binding the contract method 0xeb9019d4.
+//
+// Solidity: function getVotes(address account, uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCallerSession) GetVotes0(account common.Address, timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.GetVotes0(&_MLS.CallOpts, account, timepoint)
+}
+
+// HasRole is a free data retrieval call binding the contract method 0x91d14854.
+//
+// Solidity: function hasRole(bytes32 role, address account) view returns(bool)
+func (_MLS *MLSCaller) HasRole(opts *bind.CallOpts, role [32]byte, account common.Address) (bool, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "hasRole", role, account)
 
 	if err != nil {
 		return *new(bool), err
@@ -529,173 +1056,49 @@ func (_MLS *MLSCaller) Frozen(opts *bind.CallOpts) (bool, error) {
 
 }
 
-// Frozen is a free data retrieval call binding the contract method 0x054f7d9c.
+// HasRole is a free data retrieval call binding the contract method 0x91d14854.
 //
-// Solidity: function frozen() view returns(bool)
-func (_MLS *MLSSession) Frozen() (bool, error) {
-	return _MLS.Contract.Frozen(&_MLS.CallOpts)
+// Solidity: function hasRole(bytes32 role, address account) view returns(bool)
+func (_MLS *MLSSession) HasRole(role [32]byte, account common.Address) (bool, error) {
+	return _MLS.Contract.HasRole(&_MLS.CallOpts, role, account)
 }
 
-// Frozen is a free data retrieval call binding the contract method 0x054f7d9c.
+// HasRole is a free data retrieval call binding the contract method 0x91d14854.
 //
-// Solidity: function frozen() view returns(bool)
-func (_MLS *MLSCallerSession) Frozen() (bool, error) {
-	return _MLS.Contract.Frozen(&_MLS.CallOpts)
+// Solidity: function hasRole(bytes32 role, address account) view returns(bool)
+func (_MLS *MLSCallerSession) HasRole(role [32]byte, account common.Address) (bool, error) {
+	return _MLS.Contract.HasRole(&_MLS.CallOpts, role, account)
 }
 
-// Gov is a free data retrieval call binding the contract method 0x12d43a51.
+// MintPaused is a free data retrieval call binding the contract method 0x7e4831d3.
 //
-// Solidity: function gov() view returns(address)
-func (_MLS *MLSCaller) Gov(opts *bind.CallOpts) (common.Address, error) {
+// Solidity: function mintPaused() view returns(bool)
+func (_MLS *MLSCaller) MintPaused(opts *bind.CallOpts) (bool, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "gov")
+	err := _MLS.contract.Call(opts, &out, "mintPaused")
 
 	if err != nil {
-		return *new(common.Address), err
+		return *new(bool), err
 	}
 
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
 
 	return out0, err
 
 }
 
-// Gov is a free data retrieval call binding the contract method 0x12d43a51.
+// MintPaused is a free data retrieval call binding the contract method 0x7e4831d3.
 //
-// Solidity: function gov() view returns(address)
-func (_MLS *MLSSession) Gov() (common.Address, error) {
-	return _MLS.Contract.Gov(&_MLS.CallOpts)
+// Solidity: function mintPaused() view returns(bool)
+func (_MLS *MLSSession) MintPaused() (bool, error) {
+	return _MLS.Contract.MintPaused(&_MLS.CallOpts)
 }
 
-// Gov is a free data retrieval call binding the contract method 0x12d43a51.
+// MintPaused is a free data retrieval call binding the contract method 0x7e4831d3.
 //
-// Solidity: function gov() view returns(address)
-func (_MLS *MLSCallerSession) Gov() (common.Address, error) {
-	return _MLS.Contract.Gov(&_MLS.CallOpts)
-}
-
-// InitSupply is a free data retrieval call binding the contract method 0x97d63f93.
-//
-// Solidity: function initSupply() view returns(uint256)
-func (_MLS *MLSCaller) InitSupply(opts *bind.CallOpts) (*big.Int, error) {
-	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "initSupply")
-
-	if err != nil {
-		return *new(*big.Int), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
-
-	return out0, err
-
-}
-
-// InitSupply is a free data retrieval call binding the contract method 0x97d63f93.
-//
-// Solidity: function initSupply() view returns(uint256)
-func (_MLS *MLSSession) InitSupply() (*big.Int, error) {
-	return _MLS.Contract.InitSupply(&_MLS.CallOpts)
-}
-
-// InitSupply is a free data retrieval call binding the contract method 0x97d63f93.
-//
-// Solidity: function initSupply() view returns(uint256)
-func (_MLS *MLSCallerSession) InitSupply() (*big.Int, error) {
-	return _MLS.Contract.InitSupply(&_MLS.CallOpts)
-}
-
-// InternalDecimals is a free data retrieval call binding the contract method 0x64dd48f5.
-//
-// Solidity: function internalDecimals() view returns(uint256)
-func (_MLS *MLSCaller) InternalDecimals(opts *bind.CallOpts) (*big.Int, error) {
-	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "internalDecimals")
-
-	if err != nil {
-		return *new(*big.Int), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
-
-	return out0, err
-
-}
-
-// InternalDecimals is a free data retrieval call binding the contract method 0x64dd48f5.
-//
-// Solidity: function internalDecimals() view returns(uint256)
-func (_MLS *MLSSession) InternalDecimals() (*big.Int, error) {
-	return _MLS.Contract.InternalDecimals(&_MLS.CallOpts)
-}
-
-// InternalDecimals is a free data retrieval call binding the contract method 0x64dd48f5.
-//
-// Solidity: function internalDecimals() view returns(uint256)
-func (_MLS *MLSCallerSession) InternalDecimals() (*big.Int, error) {
-	return _MLS.Contract.InternalDecimals(&_MLS.CallOpts)
-}
-
-// MaxScalingFactor is a free data retrieval call binding the contract method 0x11d3e6c4.
-//
-// Solidity: function maxScalingFactor() view returns(uint256)
-func (_MLS *MLSCaller) MaxScalingFactor(opts *bind.CallOpts) (*big.Int, error) {
-	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "maxScalingFactor")
-
-	if err != nil {
-		return *new(*big.Int), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
-
-	return out0, err
-
-}
-
-// MaxScalingFactor is a free data retrieval call binding the contract method 0x11d3e6c4.
-//
-// Solidity: function maxScalingFactor() view returns(uint256)
-func (_MLS *MLSSession) MaxScalingFactor() (*big.Int, error) {
-	return _MLS.Contract.MaxScalingFactor(&_MLS.CallOpts)
-}
-
-// MaxScalingFactor is a free data retrieval call binding the contract method 0x11d3e6c4.
-//
-// Solidity: function maxScalingFactor() view returns(uint256)
-func (_MLS *MLSCallerSession) MaxScalingFactor() (*big.Int, error) {
-	return _MLS.Contract.MaxScalingFactor(&_MLS.CallOpts)
-}
-
-// Minter is a free data retrieval call binding the contract method 0x07546172.
-//
-// Solidity: function minter() view returns(address)
-func (_MLS *MLSCaller) Minter(opts *bind.CallOpts) (common.Address, error) {
-	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "minter")
-
-	if err != nil {
-		return *new(common.Address), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-
-	return out0, err
-
-}
-
-// Minter is a free data retrieval call binding the contract method 0x07546172.
-//
-// Solidity: function minter() view returns(address)
-func (_MLS *MLSSession) Minter() (common.Address, error) {
-	return _MLS.Contract.Minter(&_MLS.CallOpts)
-}
-
-// Minter is a free data retrieval call binding the contract method 0x07546172.
-//
-// Solidity: function minter() view returns(address)
-func (_MLS *MLSCallerSession) Minter() (common.Address, error) {
-	return _MLS.Contract.Minter(&_MLS.CallOpts)
+// Solidity: function mintPaused() view returns(bool)
+func (_MLS *MLSCallerSession) MintPaused() (bool, error) {
+	return _MLS.Contract.MintPaused(&_MLS.CallOpts)
 }
 
 // Name is a free data retrieval call binding the contract method 0x06fdde03.
@@ -729,12 +1132,133 @@ func (_MLS *MLSCallerSession) Name() (string, error) {
 	return _MLS.Contract.Name(&_MLS.CallOpts)
 }
 
-// Nonces is a free data retrieval call binding the contract method 0x7ecebe00.
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
 //
-// Solidity: function nonces(address ) view returns(uint256)
-func (_MLS *MLSCaller) Nonces(opts *bind.CallOpts, arg0 common.Address) (*big.Int, error) {
+// Solidity: function owner() view returns(address)
+func (_MLS *MLSCaller) Owner(opts *bind.CallOpts) (common.Address, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "nonces", arg0)
+	err := _MLS.contract.Call(opts, &out, "owner")
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
+}
+
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+//
+// Solidity: function owner() view returns(address)
+func (_MLS *MLSSession) Owner() (common.Address, error) {
+	return _MLS.Contract.Owner(&_MLS.CallOpts)
+}
+
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+//
+// Solidity: function owner() view returns(address)
+func (_MLS *MLSCallerSession) Owner() (common.Address, error) {
+	return _MLS.Contract.Owner(&_MLS.CallOpts)
+}
+
+// PendingDefaultAdmin is a free data retrieval call binding the contract method 0xcf6eefb7.
+//
+// Solidity: function pendingDefaultAdmin() view returns(address newAdmin, uint48 schedule)
+func (_MLS *MLSCaller) PendingDefaultAdmin(opts *bind.CallOpts) (struct {
+	NewAdmin common.Address
+	Schedule *big.Int
+}, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "pendingDefaultAdmin")
+
+	outstruct := new(struct {
+		NewAdmin common.Address
+		Schedule *big.Int
+	})
+	if err != nil {
+		return *outstruct, err
+	}
+
+	outstruct.NewAdmin = *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	outstruct.Schedule = *abi.ConvertType(out[1], new(*big.Int)).(**big.Int)
+
+	return *outstruct, err
+
+}
+
+// PendingDefaultAdmin is a free data retrieval call binding the contract method 0xcf6eefb7.
+//
+// Solidity: function pendingDefaultAdmin() view returns(address newAdmin, uint48 schedule)
+func (_MLS *MLSSession) PendingDefaultAdmin() (struct {
+	NewAdmin common.Address
+	Schedule *big.Int
+}, error) {
+	return _MLS.Contract.PendingDefaultAdmin(&_MLS.CallOpts)
+}
+
+// PendingDefaultAdmin is a free data retrieval call binding the contract method 0xcf6eefb7.
+//
+// Solidity: function pendingDefaultAdmin() view returns(address newAdmin, uint48 schedule)
+func (_MLS *MLSCallerSession) PendingDefaultAdmin() (struct {
+	NewAdmin common.Address
+	Schedule *big.Int
+}, error) {
+	return _MLS.Contract.PendingDefaultAdmin(&_MLS.CallOpts)
+}
+
+// PendingDefaultAdminDelay is a free data retrieval call binding the contract method 0xa1eda53c.
+//
+// Solidity: function pendingDefaultAdminDelay() view returns(uint48 newDelay, uint48 schedule)
+func (_MLS *MLSCaller) PendingDefaultAdminDelay(opts *bind.CallOpts) (struct {
+	NewDelay *big.Int
+	Schedule *big.Int
+}, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "pendingDefaultAdminDelay")
+
+	outstruct := new(struct {
+		NewDelay *big.Int
+		Schedule *big.Int
+	})
+	if err != nil {
+		return *outstruct, err
+	}
+
+	outstruct.NewDelay = *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+	outstruct.Schedule = *abi.ConvertType(out[1], new(*big.Int)).(**big.Int)
+
+	return *outstruct, err
+
+}
+
+// PendingDefaultAdminDelay is a free data retrieval call binding the contract method 0xa1eda53c.
+//
+// Solidity: function pendingDefaultAdminDelay() view returns(uint48 newDelay, uint48 schedule)
+func (_MLS *MLSSession) PendingDefaultAdminDelay() (struct {
+	NewDelay *big.Int
+	Schedule *big.Int
+}, error) {
+	return _MLS.Contract.PendingDefaultAdminDelay(&_MLS.CallOpts)
+}
+
+// PendingDefaultAdminDelay is a free data retrieval call binding the contract method 0xa1eda53c.
+//
+// Solidity: function pendingDefaultAdminDelay() view returns(uint48 newDelay, uint48 schedule)
+func (_MLS *MLSCallerSession) PendingDefaultAdminDelay() (struct {
+	NewDelay *big.Int
+	Schedule *big.Int
+}, error) {
+	return _MLS.Contract.PendingDefaultAdminDelay(&_MLS.CallOpts)
+}
+
+// PreSyncSupply is a free data retrieval call binding the contract method 0x3141b2d7.
+//
+// Solidity: function preSyncSupply() view returns(uint96)
+func (_MLS *MLSCaller) PreSyncSupply(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "preSyncSupply")
 
 	if err != nil {
 		return *new(*big.Int), err
@@ -746,80 +1270,204 @@ func (_MLS *MLSCaller) Nonces(opts *bind.CallOpts, arg0 common.Address) (*big.In
 
 }
 
-// Nonces is a free data retrieval call binding the contract method 0x7ecebe00.
+// PreSyncSupply is a free data retrieval call binding the contract method 0x3141b2d7.
 //
-// Solidity: function nonces(address ) view returns(uint256)
-func (_MLS *MLSSession) Nonces(arg0 common.Address) (*big.Int, error) {
-	return _MLS.Contract.Nonces(&_MLS.CallOpts, arg0)
+// Solidity: function preSyncSupply() view returns(uint96)
+func (_MLS *MLSSession) PreSyncSupply() (*big.Int, error) {
+	return _MLS.Contract.PreSyncSupply(&_MLS.CallOpts)
 }
 
-// Nonces is a free data retrieval call binding the contract method 0x7ecebe00.
+// PreSyncSupply is a free data retrieval call binding the contract method 0x3141b2d7.
 //
-// Solidity: function nonces(address ) view returns(uint256)
-func (_MLS *MLSCallerSession) Nonces(arg0 common.Address) (*big.Int, error) {
-	return _MLS.Contract.Nonces(&_MLS.CallOpts, arg0)
+// Solidity: function preSyncSupply() view returns(uint96)
+func (_MLS *MLSCallerSession) PreSyncSupply() (*big.Int, error) {
+	return _MLS.Contract.PreSyncSupply(&_MLS.CallOpts)
 }
 
-// PendingGov is a free data retrieval call binding the contract method 0x25240810.
+// RebasePaused is a free data retrieval call binding the contract method 0x53ca9f24.
 //
-// Solidity: function pendingGov() view returns(address)
-func (_MLS *MLSCaller) PendingGov(opts *bind.CallOpts) (common.Address, error) {
+// Solidity: function rebasePaused() view returns(bool)
+func (_MLS *MLSCaller) RebasePaused(opts *bind.CallOpts) (bool, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "pendingGov")
+	err := _MLS.contract.Call(opts, &out, "rebasePaused")
 
 	if err != nil {
-		return *new(common.Address), err
+		return *new(bool), err
 	}
 
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
 
 	return out0, err
 
 }
 
-// PendingGov is a free data retrieval call binding the contract method 0x25240810.
+// RebasePaused is a free data retrieval call binding the contract method 0x53ca9f24.
 //
-// Solidity: function pendingGov() view returns(address)
-func (_MLS *MLSSession) PendingGov() (common.Address, error) {
-	return _MLS.Contract.PendingGov(&_MLS.CallOpts)
+// Solidity: function rebasePaused() view returns(bool)
+func (_MLS *MLSSession) RebasePaused() (bool, error) {
+	return _MLS.Contract.RebasePaused(&_MLS.CallOpts)
 }
 
-// PendingGov is a free data retrieval call binding the contract method 0x25240810.
+// RebasePaused is a free data retrieval call binding the contract method 0x53ca9f24.
 //
-// Solidity: function pendingGov() view returns(address)
-func (_MLS *MLSCallerSession) PendingGov() (common.Address, error) {
-	return _MLS.Contract.PendingGov(&_MLS.CallOpts)
+// Solidity: function rebasePaused() view returns(bool)
+func (_MLS *MLSCallerSession) RebasePaused() (bool, error) {
+	return _MLS.Contract.RebasePaused(&_MLS.CallOpts)
 }
 
-// Rebaser is a free data retrieval call binding the contract method 0x11fd8a83.
+// RewardsToSync is a free data retrieval call binding the contract method 0x7478c9e0.
 //
-// Solidity: function rebaser() view returns(address)
-func (_MLS *MLSCaller) Rebaser(opts *bind.CallOpts) (common.Address, error) {
+// Solidity: function rewardsToSync() view returns(uint96)
+func (_MLS *MLSCaller) RewardsToSync(opts *bind.CallOpts) (*big.Int, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "rebaser")
+	err := _MLS.contract.Call(opts, &out, "rewardsToSync")
 
 	if err != nil {
-		return *new(common.Address), err
+		return *new(*big.Int), err
 	}
 
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
 
 	return out0, err
 
 }
 
-// Rebaser is a free data retrieval call binding the contract method 0x11fd8a83.
+// RewardsToSync is a free data retrieval call binding the contract method 0x7478c9e0.
 //
-// Solidity: function rebaser() view returns(address)
-func (_MLS *MLSSession) Rebaser() (common.Address, error) {
-	return _MLS.Contract.Rebaser(&_MLS.CallOpts)
+// Solidity: function rewardsToSync() view returns(uint96)
+func (_MLS *MLSSession) RewardsToSync() (*big.Int, error) {
+	return _MLS.Contract.RewardsToSync(&_MLS.CallOpts)
 }
 
-// Rebaser is a free data retrieval call binding the contract method 0x11fd8a83.
+// RewardsToSync is a free data retrieval call binding the contract method 0x7478c9e0.
 //
-// Solidity: function rebaser() view returns(address)
-func (_MLS *MLSCallerSession) Rebaser() (common.Address, error) {
-	return _MLS.Contract.Rebaser(&_MLS.CallOpts)
+// Solidity: function rewardsToSync() view returns(uint96)
+func (_MLS *MLSCallerSession) RewardsToSync() (*big.Int, error) {
+	return _MLS.Contract.RewardsToSync(&_MLS.CallOpts)
+}
+
+// ShareDecimals is a free data retrieval call binding the contract method 0x3af8e5eb.
+//
+// Solidity: function shareDecimals() view returns(uint256)
+func (_MLS *MLSCaller) ShareDecimals(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "shareDecimals")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// ShareDecimals is a free data retrieval call binding the contract method 0x3af8e5eb.
+//
+// Solidity: function shareDecimals() view returns(uint256)
+func (_MLS *MLSSession) ShareDecimals() (*big.Int, error) {
+	return _MLS.Contract.ShareDecimals(&_MLS.CallOpts)
+}
+
+// ShareDecimals is a free data retrieval call binding the contract method 0x3af8e5eb.
+//
+// Solidity: function shareDecimals() view returns(uint256)
+func (_MLS *MLSCallerSession) ShareDecimals() (*big.Int, error) {
+	return _MLS.Contract.ShareDecimals(&_MLS.CallOpts)
+}
+
+// SharesOf is a free data retrieval call binding the contract method 0xf5eb42dc.
+//
+// Solidity: function sharesOf(address who) view returns(uint256)
+func (_MLS *MLSCaller) SharesOf(opts *bind.CallOpts, who common.Address) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "sharesOf", who)
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// SharesOf is a free data retrieval call binding the contract method 0xf5eb42dc.
+//
+// Solidity: function sharesOf(address who) view returns(uint256)
+func (_MLS *MLSSession) SharesOf(who common.Address) (*big.Int, error) {
+	return _MLS.Contract.SharesOf(&_MLS.CallOpts, who)
+}
+
+// SharesOf is a free data retrieval call binding the contract method 0xf5eb42dc.
+//
+// Solidity: function sharesOf(address who) view returns(uint256)
+func (_MLS *MLSCallerSession) SharesOf(who common.Address) (*big.Int, error) {
+	return _MLS.Contract.SharesOf(&_MLS.CallOpts, who)
+}
+
+// SharesToBalance is a free data retrieval call binding the contract method 0x53735f37.
+//
+// Solidity: function sharesToBalance(uint256 shares) view returns(uint256)
+func (_MLS *MLSCaller) SharesToBalance(opts *bind.CallOpts, shares *big.Int) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "sharesToBalance", shares)
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// SharesToBalance is a free data retrieval call binding the contract method 0x53735f37.
+//
+// Solidity: function sharesToBalance(uint256 shares) view returns(uint256)
+func (_MLS *MLSSession) SharesToBalance(shares *big.Int) (*big.Int, error) {
+	return _MLS.Contract.SharesToBalance(&_MLS.CallOpts, shares)
+}
+
+// SharesToBalance is a free data retrieval call binding the contract method 0x53735f37.
+//
+// Solidity: function sharesToBalance(uint256 shares) view returns(uint256)
+func (_MLS *MLSCallerSession) SharesToBalance(shares *big.Int) (*big.Int, error) {
+	return _MLS.Contract.SharesToBalance(&_MLS.CallOpts, shares)
+}
+
+// SupportsInterface is a free data retrieval call binding the contract method 0x01ffc9a7.
+//
+// Solidity: function supportsInterface(bytes4 interfaceId) view returns(bool)
+func (_MLS *MLSCaller) SupportsInterface(opts *bind.CallOpts, interfaceId [4]byte) (bool, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "supportsInterface", interfaceId)
+
+	if err != nil {
+		return *new(bool), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
+
+	return out0, err
+
+}
+
+// SupportsInterface is a free data retrieval call binding the contract method 0x01ffc9a7.
+//
+// Solidity: function supportsInterface(bytes4 interfaceId) view returns(bool)
+func (_MLS *MLSSession) SupportsInterface(interfaceId [4]byte) (bool, error) {
+	return _MLS.Contract.SupportsInterface(&_MLS.CallOpts, interfaceId)
+}
+
+// SupportsInterface is a free data retrieval call binding the contract method 0x01ffc9a7.
+//
+// Solidity: function supportsInterface(bytes4 interfaceId) view returns(bool)
+func (_MLS *MLSCallerSession) SupportsInterface(interfaceId [4]byte) (bool, error) {
+	return _MLS.Contract.SupportsInterface(&_MLS.CallOpts, interfaceId)
 }
 
 // Symbol is a free data retrieval call binding the contract method 0x95d89b41.
@@ -853,6 +1501,99 @@ func (_MLS *MLSCallerSession) Symbol() (string, error) {
 	return _MLS.Contract.Symbol(&_MLS.CallOpts)
 }
 
+// SyncEnd is a free data retrieval call binding the contract method 0x0b80d4f3.
+//
+// Solidity: function syncEnd() view returns(uint32)
+func (_MLS *MLSCaller) SyncEnd(opts *bind.CallOpts) (uint32, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "syncEnd")
+
+	if err != nil {
+		return *new(uint32), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(uint32)).(*uint32)
+
+	return out0, err
+
+}
+
+// SyncEnd is a free data retrieval call binding the contract method 0x0b80d4f3.
+//
+// Solidity: function syncEnd() view returns(uint32)
+func (_MLS *MLSSession) SyncEnd() (uint32, error) {
+	return _MLS.Contract.SyncEnd(&_MLS.CallOpts)
+}
+
+// SyncEnd is a free data retrieval call binding the contract method 0x0b80d4f3.
+//
+// Solidity: function syncEnd() view returns(uint32)
+func (_MLS *MLSCallerSession) SyncEnd() (uint32, error) {
+	return _MLS.Contract.SyncEnd(&_MLS.CallOpts)
+}
+
+// SyncStart is a free data retrieval call binding the contract method 0x07655464.
+//
+// Solidity: function syncStart() view returns(uint32)
+func (_MLS *MLSCaller) SyncStart(opts *bind.CallOpts) (uint32, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "syncStart")
+
+	if err != nil {
+		return *new(uint32), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(uint32)).(*uint32)
+
+	return out0, err
+
+}
+
+// SyncStart is a free data retrieval call binding the contract method 0x07655464.
+//
+// Solidity: function syncStart() view returns(uint32)
+func (_MLS *MLSSession) SyncStart() (uint32, error) {
+	return _MLS.Contract.SyncStart(&_MLS.CallOpts)
+}
+
+// SyncStart is a free data retrieval call binding the contract method 0x07655464.
+//
+// Solidity: function syncStart() view returns(uint32)
+func (_MLS *MLSCallerSession) SyncStart() (uint32, error) {
+	return _MLS.Contract.SyncStart(&_MLS.CallOpts)
+}
+
+// TotalShares is a free data retrieval call binding the contract method 0x3a98ef39.
+//
+// Solidity: function totalShares() view returns(uint256)
+func (_MLS *MLSCaller) TotalShares(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "totalShares")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// TotalShares is a free data retrieval call binding the contract method 0x3a98ef39.
+//
+// Solidity: function totalShares() view returns(uint256)
+func (_MLS *MLSSession) TotalShares() (*big.Int, error) {
+	return _MLS.Contract.TotalShares(&_MLS.CallOpts)
+}
+
+// TotalShares is a free data retrieval call binding the contract method 0x3a98ef39.
+//
+// Solidity: function totalShares() view returns(uint256)
+func (_MLS *MLSCallerSession) TotalShares() (*big.Int, error) {
+	return _MLS.Contract.TotalShares(&_MLS.CallOpts)
+}
+
 // TotalSupply is a free data retrieval call binding the contract method 0x18160ddd.
 //
 // Solidity: function totalSupply() view returns(uint256)
@@ -884,12 +1625,12 @@ func (_MLS *MLSCallerSession) TotalSupply() (*big.Int, error) {
 	return _MLS.Contract.TotalSupply(&_MLS.CallOpts)
 }
 
-// YamToFragment is a free data retrieval call binding the contract method 0xf18d9b63.
+// TotalSupplyAt is a free data retrieval call binding the contract method 0x981b24d0.
 //
-// Solidity: function yamToFragment(uint256 yam) view returns(uint256)
-func (_MLS *MLSCaller) YamToFragment(opts *bind.CallOpts, yam *big.Int) (*big.Int, error) {
+// Solidity: function totalSupplyAt(uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCaller) TotalSupplyAt(opts *bind.CallOpts, timepoint *big.Int) (*big.Int, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "yamToFragment", yam)
+	err := _MLS.contract.Call(opts, &out, "totalSupplyAt", timepoint)
 
 	if err != nil {
 		return *new(*big.Int), err
@@ -901,26 +1642,26 @@ func (_MLS *MLSCaller) YamToFragment(opts *bind.CallOpts, yam *big.Int) (*big.In
 
 }
 
-// YamToFragment is a free data retrieval call binding the contract method 0xf18d9b63.
+// TotalSupplyAt is a free data retrieval call binding the contract method 0x981b24d0.
 //
-// Solidity: function yamToFragment(uint256 yam) view returns(uint256)
-func (_MLS *MLSSession) YamToFragment(yam *big.Int) (*big.Int, error) {
-	return _MLS.Contract.YamToFragment(&_MLS.CallOpts, yam)
+// Solidity: function totalSupplyAt(uint256 timepoint) view returns(uint256)
+func (_MLS *MLSSession) TotalSupplyAt(timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.TotalSupplyAt(&_MLS.CallOpts, timepoint)
 }
 
-// YamToFragment is a free data retrieval call binding the contract method 0xf18d9b63.
+// TotalSupplyAt is a free data retrieval call binding the contract method 0x981b24d0.
 //
-// Solidity: function yamToFragment(uint256 yam) view returns(uint256)
-func (_MLS *MLSCallerSession) YamToFragment(yam *big.Int) (*big.Int, error) {
-	return _MLS.Contract.YamToFragment(&_MLS.CallOpts, yam)
+// Solidity: function totalSupplyAt(uint256 timepoint) view returns(uint256)
+func (_MLS *MLSCallerSession) TotalSupplyAt(timepoint *big.Int) (*big.Int, error) {
+	return _MLS.Contract.TotalSupplyAt(&_MLS.CallOpts, timepoint)
 }
 
-// YamsScalingFactor is a free data retrieval call binding the contract method 0xb6fa8576.
+// TotalSupplyRaw is a free data retrieval call binding the contract method 0x94086eca.
 //
-// Solidity: function yamsScalingFactor() view returns(uint256)
-func (_MLS *MLSCaller) YamsScalingFactor(opts *bind.CallOpts) (*big.Int, error) {
+// Solidity: function totalSupplyRaw() view returns(uint256)
+func (_MLS *MLSCaller) TotalSupplyRaw(opts *bind.CallOpts) (*big.Int, error) {
 	var out []interface{}
-	err := _MLS.contract.Call(opts, &out, "yamsScalingFactor")
+	err := _MLS.contract.Call(opts, &out, "totalSupplyRaw")
 
 	if err != nil {
 		return *new(*big.Int), err
@@ -932,123 +1673,70 @@ func (_MLS *MLSCaller) YamsScalingFactor(opts *bind.CallOpts) (*big.Int, error) 
 
 }
 
-// YamsScalingFactor is a free data retrieval call binding the contract method 0xb6fa8576.
+// TotalSupplyRaw is a free data retrieval call binding the contract method 0x94086eca.
 //
-// Solidity: function yamsScalingFactor() view returns(uint256)
-func (_MLS *MLSSession) YamsScalingFactor() (*big.Int, error) {
-	return _MLS.Contract.YamsScalingFactor(&_MLS.CallOpts)
+// Solidity: function totalSupplyRaw() view returns(uint256)
+func (_MLS *MLSSession) TotalSupplyRaw() (*big.Int, error) {
+	return _MLS.Contract.TotalSupplyRaw(&_MLS.CallOpts)
 }
 
-// YamsScalingFactor is a free data retrieval call binding the contract method 0xb6fa8576.
+// TotalSupplyRaw is a free data retrieval call binding the contract method 0x94086eca.
 //
-// Solidity: function yamsScalingFactor() view returns(uint256)
-func (_MLS *MLSCallerSession) YamsScalingFactor() (*big.Int, error) {
-	return _MLS.Contract.YamsScalingFactor(&_MLS.CallOpts)
+// Solidity: function totalSupplyRaw() view returns(uint256)
+func (_MLS *MLSCallerSession) TotalSupplyRaw() (*big.Int, error) {
+	return _MLS.Contract.TotalSupplyRaw(&_MLS.CallOpts)
 }
 
-// AcceptGov is a paid mutator transaction binding the contract method 0x4bda2e20.
+// TransferPaused is a free data retrieval call binding the contract method 0xfb2cb34e.
 //
-// Solidity: function _acceptGov() returns()
-func (_MLS *MLSTransactor) AcceptGov(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "_acceptGov")
+// Solidity: function transferPaused() view returns(bool)
+func (_MLS *MLSCaller) TransferPaused(opts *bind.CallOpts) (bool, error) {
+	var out []interface{}
+	err := _MLS.contract.Call(opts, &out, "transferPaused")
+
+	if err != nil {
+		return *new(bool), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
+
+	return out0, err
+
 }
 
-// AcceptGov is a paid mutator transaction binding the contract method 0x4bda2e20.
+// TransferPaused is a free data retrieval call binding the contract method 0xfb2cb34e.
 //
-// Solidity: function _acceptGov() returns()
-func (_MLS *MLSSession) AcceptGov() (*types.Transaction, error) {
-	return _MLS.Contract.AcceptGov(&_MLS.TransactOpts)
+// Solidity: function transferPaused() view returns(bool)
+func (_MLS *MLSSession) TransferPaused() (bool, error) {
+	return _MLS.Contract.TransferPaused(&_MLS.CallOpts)
 }
 
-// AcceptGov is a paid mutator transaction binding the contract method 0x4bda2e20.
+// TransferPaused is a free data retrieval call binding the contract method 0xfb2cb34e.
 //
-// Solidity: function _acceptGov() returns()
-func (_MLS *MLSTransactorSession) AcceptGov() (*types.Transaction, error) {
-	return _MLS.Contract.AcceptGov(&_MLS.TransactOpts)
+// Solidity: function transferPaused() view returns(bool)
+func (_MLS *MLSCallerSession) TransferPaused() (bool, error) {
+	return _MLS.Contract.TransferPaused(&_MLS.CallOpts)
 }
 
-// SetBurner is a paid mutator transaction binding the contract method 0x34c176b0.
+// AcceptDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xcefc1429.
 //
-// Solidity: function _setBurner(address burner_) returns()
-func (_MLS *MLSTransactor) SetBurner(opts *bind.TransactOpts, burner_ common.Address) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "_setBurner", burner_)
+// Solidity: function acceptDefaultAdminTransfer() returns()
+func (_MLS *MLSTransactor) AcceptDefaultAdminTransfer(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "acceptDefaultAdminTransfer")
 }
 
-// SetBurner is a paid mutator transaction binding the contract method 0x34c176b0.
+// AcceptDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xcefc1429.
 //
-// Solidity: function _setBurner(address burner_) returns()
-func (_MLS *MLSSession) SetBurner(burner_ common.Address) (*types.Transaction, error) {
-	return _MLS.Contract.SetBurner(&_MLS.TransactOpts, burner_)
+// Solidity: function acceptDefaultAdminTransfer() returns()
+func (_MLS *MLSSession) AcceptDefaultAdminTransfer() (*types.Transaction, error) {
+	return _MLS.Contract.AcceptDefaultAdminTransfer(&_MLS.TransactOpts)
 }
 
-// SetBurner is a paid mutator transaction binding the contract method 0x34c176b0.
+// AcceptDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xcefc1429.
 //
-// Solidity: function _setBurner(address burner_) returns()
-func (_MLS *MLSTransactorSession) SetBurner(burner_ common.Address) (*types.Transaction, error) {
-	return _MLS.Contract.SetBurner(&_MLS.TransactOpts, burner_)
-}
-
-// SetMinter is a paid mutator transaction binding the contract method 0x2373f091.
-//
-// Solidity: function _setMinter(address minter_) returns()
-func (_MLS *MLSTransactor) SetMinter(opts *bind.TransactOpts, minter_ common.Address) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "_setMinter", minter_)
-}
-
-// SetMinter is a paid mutator transaction binding the contract method 0x2373f091.
-//
-// Solidity: function _setMinter(address minter_) returns()
-func (_MLS *MLSSession) SetMinter(minter_ common.Address) (*types.Transaction, error) {
-	return _MLS.Contract.SetMinter(&_MLS.TransactOpts, minter_)
-}
-
-// SetMinter is a paid mutator transaction binding the contract method 0x2373f091.
-//
-// Solidity: function _setMinter(address minter_) returns()
-func (_MLS *MLSTransactorSession) SetMinter(minter_ common.Address) (*types.Transaction, error) {
-	return _MLS.Contract.SetMinter(&_MLS.TransactOpts, minter_)
-}
-
-// SetPendingGov is a paid mutator transaction binding the contract method 0x73f03dff.
-//
-// Solidity: function _setPendingGov(address pendingGov_) returns()
-func (_MLS *MLSTransactor) SetPendingGov(opts *bind.TransactOpts, pendingGov_ common.Address) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "_setPendingGov", pendingGov_)
-}
-
-// SetPendingGov is a paid mutator transaction binding the contract method 0x73f03dff.
-//
-// Solidity: function _setPendingGov(address pendingGov_) returns()
-func (_MLS *MLSSession) SetPendingGov(pendingGov_ common.Address) (*types.Transaction, error) {
-	return _MLS.Contract.SetPendingGov(&_MLS.TransactOpts, pendingGov_)
-}
-
-// SetPendingGov is a paid mutator transaction binding the contract method 0x73f03dff.
-//
-// Solidity: function _setPendingGov(address pendingGov_) returns()
-func (_MLS *MLSTransactorSession) SetPendingGov(pendingGov_ common.Address) (*types.Transaction, error) {
-	return _MLS.Contract.SetPendingGov(&_MLS.TransactOpts, pendingGov_)
-}
-
-// SetRebaser is a paid mutator transaction binding the contract method 0xfa8f3455.
-//
-// Solidity: function _setRebaser(address rebaser_) returns()
-func (_MLS *MLSTransactor) SetRebaser(opts *bind.TransactOpts, rebaser_ common.Address) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "_setRebaser", rebaser_)
-}
-
-// SetRebaser is a paid mutator transaction binding the contract method 0xfa8f3455.
-//
-// Solidity: function _setRebaser(address rebaser_) returns()
-func (_MLS *MLSSession) SetRebaser(rebaser_ common.Address) (*types.Transaction, error) {
-	return _MLS.Contract.SetRebaser(&_MLS.TransactOpts, rebaser_)
-}
-
-// SetRebaser is a paid mutator transaction binding the contract method 0xfa8f3455.
-//
-// Solidity: function _setRebaser(address rebaser_) returns()
-func (_MLS *MLSTransactorSession) SetRebaser(rebaser_ common.Address) (*types.Transaction, error) {
-	return _MLS.Contract.SetRebaser(&_MLS.TransactOpts, rebaser_)
+// Solidity: function acceptDefaultAdminTransfer() returns()
+func (_MLS *MLSTransactorSession) AcceptDefaultAdminTransfer() (*types.Transaction, error) {
+	return _MLS.Contract.AcceptDefaultAdminTransfer(&_MLS.TransactOpts)
 }
 
 // Approve is a paid mutator transaction binding the contract method 0x095ea7b3.
@@ -1072,6 +1760,27 @@ func (_MLS *MLSTransactorSession) Approve(spender common.Address, value *big.Int
 	return _MLS.Contract.Approve(&_MLS.TransactOpts, spender, value)
 }
 
+// BeginDefaultAdminTransfer is a paid mutator transaction binding the contract method 0x634e93da.
+//
+// Solidity: function beginDefaultAdminTransfer(address newAdmin) returns()
+func (_MLS *MLSTransactor) BeginDefaultAdminTransfer(opts *bind.TransactOpts, newAdmin common.Address) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "beginDefaultAdminTransfer", newAdmin)
+}
+
+// BeginDefaultAdminTransfer is a paid mutator transaction binding the contract method 0x634e93da.
+//
+// Solidity: function beginDefaultAdminTransfer(address newAdmin) returns()
+func (_MLS *MLSSession) BeginDefaultAdminTransfer(newAdmin common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.BeginDefaultAdminTransfer(&_MLS.TransactOpts, newAdmin)
+}
+
+// BeginDefaultAdminTransfer is a paid mutator transaction binding the contract method 0x634e93da.
+//
+// Solidity: function beginDefaultAdminTransfer(address newAdmin) returns()
+func (_MLS *MLSTransactorSession) BeginDefaultAdminTransfer(newAdmin common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.BeginDefaultAdminTransfer(&_MLS.TransactOpts, newAdmin)
+}
+
 // Burn is a paid mutator transaction binding the contract method 0xfcd3533c.
 //
 // Solidity: function burn(uint256 value, address refundee) returns(bool)
@@ -1093,130 +1802,109 @@ func (_MLS *MLSTransactorSession) Burn(value *big.Int, refundee common.Address) 
 	return _MLS.Contract.Burn(&_MLS.TransactOpts, value, refundee)
 }
 
-// DecreaseAllowance is a paid mutator transaction binding the contract method 0xa457c2d7.
+// CancelDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xd602b9fd.
 //
-// Solidity: function decreaseAllowance(address spender, uint256 subtractedValue) returns(bool)
-func (_MLS *MLSTransactor) DecreaseAllowance(opts *bind.TransactOpts, spender common.Address, subtractedValue *big.Int) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "decreaseAllowance", spender, subtractedValue)
+// Solidity: function cancelDefaultAdminTransfer() returns()
+func (_MLS *MLSTransactor) CancelDefaultAdminTransfer(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "cancelDefaultAdminTransfer")
 }
 
-// DecreaseAllowance is a paid mutator transaction binding the contract method 0xa457c2d7.
+// CancelDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xd602b9fd.
 //
-// Solidity: function decreaseAllowance(address spender, uint256 subtractedValue) returns(bool)
-func (_MLS *MLSSession) DecreaseAllowance(spender common.Address, subtractedValue *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.DecreaseAllowance(&_MLS.TransactOpts, spender, subtractedValue)
+// Solidity: function cancelDefaultAdminTransfer() returns()
+func (_MLS *MLSSession) CancelDefaultAdminTransfer() (*types.Transaction, error) {
+	return _MLS.Contract.CancelDefaultAdminTransfer(&_MLS.TransactOpts)
 }
 
-// DecreaseAllowance is a paid mutator transaction binding the contract method 0xa457c2d7.
+// CancelDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xd602b9fd.
 //
-// Solidity: function decreaseAllowance(address spender, uint256 subtractedValue) returns(bool)
-func (_MLS *MLSTransactorSession) DecreaseAllowance(spender common.Address, subtractedValue *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.DecreaseAllowance(&_MLS.TransactOpts, spender, subtractedValue)
+// Solidity: function cancelDefaultAdminTransfer() returns()
+func (_MLS *MLSTransactorSession) CancelDefaultAdminTransfer() (*types.Transaction, error) {
+	return _MLS.Contract.CancelDefaultAdminTransfer(&_MLS.TransactOpts)
 }
 
-// Freeze is a paid mutator transaction binding the contract method 0xb5bf15e5.
+// ChangeDefaultAdminDelay is a paid mutator transaction binding the contract method 0x649a5ec7.
 //
-// Solidity: function freeze(bool status) returns(bool)
-func (_MLS *MLSTransactor) Freeze(opts *bind.TransactOpts, status bool) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "freeze", status)
+// Solidity: function changeDefaultAdminDelay(uint48 newDelay) returns()
+func (_MLS *MLSTransactor) ChangeDefaultAdminDelay(opts *bind.TransactOpts, newDelay *big.Int) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "changeDefaultAdminDelay", newDelay)
 }
 
-// Freeze is a paid mutator transaction binding the contract method 0xb5bf15e5.
+// ChangeDefaultAdminDelay is a paid mutator transaction binding the contract method 0x649a5ec7.
 //
-// Solidity: function freeze(bool status) returns(bool)
-func (_MLS *MLSSession) Freeze(status bool) (*types.Transaction, error) {
-	return _MLS.Contract.Freeze(&_MLS.TransactOpts, status)
+// Solidity: function changeDefaultAdminDelay(uint48 newDelay) returns()
+func (_MLS *MLSSession) ChangeDefaultAdminDelay(newDelay *big.Int) (*types.Transaction, error) {
+	return _MLS.Contract.ChangeDefaultAdminDelay(&_MLS.TransactOpts, newDelay)
 }
 
-// Freeze is a paid mutator transaction binding the contract method 0xb5bf15e5.
+// ChangeDefaultAdminDelay is a paid mutator transaction binding the contract method 0x649a5ec7.
 //
-// Solidity: function freeze(bool status) returns(bool)
-func (_MLS *MLSTransactorSession) Freeze(status bool) (*types.Transaction, error) {
-	return _MLS.Contract.Freeze(&_MLS.TransactOpts, status)
+// Solidity: function changeDefaultAdminDelay(uint48 newDelay) returns()
+func (_MLS *MLSTransactorSession) ChangeDefaultAdminDelay(newDelay *big.Int) (*types.Transaction, error) {
+	return _MLS.Contract.ChangeDefaultAdminDelay(&_MLS.TransactOpts, newDelay)
 }
 
-// GovTransferFrom is a paid mutator transaction binding the contract method 0xdee27b23.
+// Delegate is a paid mutator transaction binding the contract method 0x5c19a95c.
 //
-// Solidity: function govTransferFrom(address from, address to, uint256 value) returns(bool)
-func (_MLS *MLSTransactor) GovTransferFrom(opts *bind.TransactOpts, from common.Address, to common.Address, value *big.Int) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "govTransferFrom", from, to, value)
+// Solidity: function delegate(address ) returns()
+func (_MLS *MLSTransactor) Delegate(opts *bind.TransactOpts, arg0 common.Address) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "delegate", arg0)
 }
 
-// GovTransferFrom is a paid mutator transaction binding the contract method 0xdee27b23.
+// Delegate is a paid mutator transaction binding the contract method 0x5c19a95c.
 //
-// Solidity: function govTransferFrom(address from, address to, uint256 value) returns(bool)
-func (_MLS *MLSSession) GovTransferFrom(from common.Address, to common.Address, value *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.GovTransferFrom(&_MLS.TransactOpts, from, to, value)
+// Solidity: function delegate(address ) returns()
+func (_MLS *MLSSession) Delegate(arg0 common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.Delegate(&_MLS.TransactOpts, arg0)
 }
 
-// GovTransferFrom is a paid mutator transaction binding the contract method 0xdee27b23.
+// Delegate is a paid mutator transaction binding the contract method 0x5c19a95c.
 //
-// Solidity: function govTransferFrom(address from, address to, uint256 value) returns(bool)
-func (_MLS *MLSTransactorSession) GovTransferFrom(from common.Address, to common.Address, value *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.GovTransferFrom(&_MLS.TransactOpts, from, to, value)
+// Solidity: function delegate(address ) returns()
+func (_MLS *MLSTransactorSession) Delegate(arg0 common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.Delegate(&_MLS.TransactOpts, arg0)
 }
 
-// IncreaseAllowance is a paid mutator transaction binding the contract method 0x39509351.
+// GrantRole is a paid mutator transaction binding the contract method 0x2f2ff15d.
 //
-// Solidity: function increaseAllowance(address spender, uint256 addedValue) returns(bool)
-func (_MLS *MLSTransactor) IncreaseAllowance(opts *bind.TransactOpts, spender common.Address, addedValue *big.Int) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "increaseAllowance", spender, addedValue)
+// Solidity: function grantRole(bytes32 role, address account) returns()
+func (_MLS *MLSTransactor) GrantRole(opts *bind.TransactOpts, role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "grantRole", role, account)
 }
 
-// IncreaseAllowance is a paid mutator transaction binding the contract method 0x39509351.
+// GrantRole is a paid mutator transaction binding the contract method 0x2f2ff15d.
 //
-// Solidity: function increaseAllowance(address spender, uint256 addedValue) returns(bool)
-func (_MLS *MLSSession) IncreaseAllowance(spender common.Address, addedValue *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.IncreaseAllowance(&_MLS.TransactOpts, spender, addedValue)
+// Solidity: function grantRole(bytes32 role, address account) returns()
+func (_MLS *MLSSession) GrantRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.GrantRole(&_MLS.TransactOpts, role, account)
 }
 
-// IncreaseAllowance is a paid mutator transaction binding the contract method 0x39509351.
+// GrantRole is a paid mutator transaction binding the contract method 0x2f2ff15d.
 //
-// Solidity: function increaseAllowance(address spender, uint256 addedValue) returns(bool)
-func (_MLS *MLSTransactorSession) IncreaseAllowance(spender common.Address, addedValue *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.IncreaseAllowance(&_MLS.TransactOpts, spender, addedValue)
+// Solidity: function grantRole(bytes32 role, address account) returns()
+func (_MLS *MLSTransactorSession) GrantRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.GrantRole(&_MLS.TransactOpts, role, account)
 }
 
-// Initialize is a paid mutator transaction binding the contract method 0x1624f6c6.
+// Initialize is a paid mutator transaction binding the contract method 0xe34fed82.
 //
-// Solidity: function initialize(string name_, string symbol_, uint8 decimals_) returns()
-func (_MLS *MLSTransactor) Initialize(opts *bind.TransactOpts, name_ string, symbol_ string, decimals_ uint8) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "initialize", name_, symbol_, decimals_)
+// Solidity: function initialize(string name_, string symbol_, uint8 decimals_, address gov_, uint256 initialSupply_, address burner, address minter, address rebaser) returns()
+func (_MLS *MLSTransactor) Initialize(opts *bind.TransactOpts, name_ string, symbol_ string, decimals_ uint8, gov_ common.Address, initialSupply_ *big.Int, burner common.Address, minter common.Address, rebaser common.Address) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "initialize", name_, symbol_, decimals_, gov_, initialSupply_, burner, minter, rebaser)
 }
 
-// Initialize is a paid mutator transaction binding the contract method 0x1624f6c6.
+// Initialize is a paid mutator transaction binding the contract method 0xe34fed82.
 //
-// Solidity: function initialize(string name_, string symbol_, uint8 decimals_) returns()
-func (_MLS *MLSSession) Initialize(name_ string, symbol_ string, decimals_ uint8) (*types.Transaction, error) {
-	return _MLS.Contract.Initialize(&_MLS.TransactOpts, name_, symbol_, decimals_)
+// Solidity: function initialize(string name_, string symbol_, uint8 decimals_, address gov_, uint256 initialSupply_, address burner, address minter, address rebaser) returns()
+func (_MLS *MLSSession) Initialize(name_ string, symbol_ string, decimals_ uint8, gov_ common.Address, initialSupply_ *big.Int, burner common.Address, minter common.Address, rebaser common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.Initialize(&_MLS.TransactOpts, name_, symbol_, decimals_, gov_, initialSupply_, burner, minter, rebaser)
 }
 
-// Initialize is a paid mutator transaction binding the contract method 0x1624f6c6.
+// Initialize is a paid mutator transaction binding the contract method 0xe34fed82.
 //
-// Solidity: function initialize(string name_, string symbol_, uint8 decimals_) returns()
-func (_MLS *MLSTransactorSession) Initialize(name_ string, symbol_ string, decimals_ uint8) (*types.Transaction, error) {
-	return _MLS.Contract.Initialize(&_MLS.TransactOpts, name_, symbol_, decimals_)
-}
-
-// Initialize0 is a paid mutator transaction binding the contract method 0x6c945221.
-//
-// Solidity: function initialize(string name_, string symbol_, uint8 decimals_, address initial_owner, uint256 initTotalSupply_) returns()
-func (_MLS *MLSTransactor) Initialize0(opts *bind.TransactOpts, name_ string, symbol_ string, decimals_ uint8, initial_owner common.Address, initTotalSupply_ *big.Int) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "initialize0", name_, symbol_, decimals_, initial_owner, initTotalSupply_)
-}
-
-// Initialize0 is a paid mutator transaction binding the contract method 0x6c945221.
-//
-// Solidity: function initialize(string name_, string symbol_, uint8 decimals_, address initial_owner, uint256 initTotalSupply_) returns()
-func (_MLS *MLSSession) Initialize0(name_ string, symbol_ string, decimals_ uint8, initial_owner common.Address, initTotalSupply_ *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.Initialize0(&_MLS.TransactOpts, name_, symbol_, decimals_, initial_owner, initTotalSupply_)
-}
-
-// Initialize0 is a paid mutator transaction binding the contract method 0x6c945221.
-//
-// Solidity: function initialize(string name_, string symbol_, uint8 decimals_, address initial_owner, uint256 initTotalSupply_) returns()
-func (_MLS *MLSTransactorSession) Initialize0(name_ string, symbol_ string, decimals_ uint8, initial_owner common.Address, initTotalSupply_ *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.Initialize0(&_MLS.TransactOpts, name_, symbol_, decimals_, initial_owner, initTotalSupply_)
+// Solidity: function initialize(string name_, string symbol_, uint8 decimals_, address gov_, uint256 initialSupply_, address burner, address minter, address rebaser) returns()
+func (_MLS *MLSTransactorSession) Initialize(name_ string, symbol_ string, decimals_ uint8, gov_ common.Address, initialSupply_ *big.Int, burner common.Address, minter common.Address, rebaser common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.Initialize(&_MLS.TransactOpts, name_, symbol_, decimals_, gov_, initialSupply_, burner, minter, rebaser)
 }
 
 // Mint is a paid mutator transaction binding the contract method 0x40c10f19.
@@ -1240,46 +1928,109 @@ func (_MLS *MLSTransactorSession) Mint(to common.Address, amount *big.Int) (*typ
 	return _MLS.Contract.Mint(&_MLS.TransactOpts, to, amount)
 }
 
-// Permit is a paid mutator transaction binding the contract method 0xd505accf.
+// PauseBurn is a paid mutator transaction binding the contract method 0x1be8db96.
 //
-// Solidity: function permit(address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) returns()
-func (_MLS *MLSTransactor) Permit(opts *bind.TransactOpts, owner common.Address, spender common.Address, value *big.Int, deadline *big.Int, v uint8, r [32]byte, s [32]byte) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "permit", owner, spender, value, deadline, v, r, s)
+// Solidity: function pauseBurn(bool status) returns(bool)
+func (_MLS *MLSTransactor) PauseBurn(opts *bind.TransactOpts, status bool) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "pauseBurn", status)
 }
 
-// Permit is a paid mutator transaction binding the contract method 0xd505accf.
+// PauseBurn is a paid mutator transaction binding the contract method 0x1be8db96.
 //
-// Solidity: function permit(address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) returns()
-func (_MLS *MLSSession) Permit(owner common.Address, spender common.Address, value *big.Int, deadline *big.Int, v uint8, r [32]byte, s [32]byte) (*types.Transaction, error) {
-	return _MLS.Contract.Permit(&_MLS.TransactOpts, owner, spender, value, deadline, v, r, s)
+// Solidity: function pauseBurn(bool status) returns(bool)
+func (_MLS *MLSSession) PauseBurn(status bool) (*types.Transaction, error) {
+	return _MLS.Contract.PauseBurn(&_MLS.TransactOpts, status)
 }
 
-// Permit is a paid mutator transaction binding the contract method 0xd505accf.
+// PauseBurn is a paid mutator transaction binding the contract method 0x1be8db96.
 //
-// Solidity: function permit(address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) returns()
-func (_MLS *MLSTransactorSession) Permit(owner common.Address, spender common.Address, value *big.Int, deadline *big.Int, v uint8, r [32]byte, s [32]byte) (*types.Transaction, error) {
-	return _MLS.Contract.Permit(&_MLS.TransactOpts, owner, spender, value, deadline, v, r, s)
+// Solidity: function pauseBurn(bool status) returns(bool)
+func (_MLS *MLSTransactorSession) PauseBurn(status bool) (*types.Transaction, error) {
+	return _MLS.Contract.PauseBurn(&_MLS.TransactOpts, status)
 }
 
-// Rebase is a paid mutator transaction binding the contract method 0x7af548c1.
+// PauseMint is a paid mutator transaction binding the contract method 0xf30e6e77.
 //
-// Solidity: function rebase(uint256 epoch, uint256 indexDelta, bool positive) returns(uint256)
-func (_MLS *MLSTransactor) Rebase(opts *bind.TransactOpts, epoch *big.Int, indexDelta *big.Int, positive bool) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "rebase", epoch, indexDelta, positive)
+// Solidity: function pauseMint(bool status) returns(bool)
+func (_MLS *MLSTransactor) PauseMint(opts *bind.TransactOpts, status bool) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "pauseMint", status)
 }
 
-// Rebase is a paid mutator transaction binding the contract method 0x7af548c1.
+// PauseMint is a paid mutator transaction binding the contract method 0xf30e6e77.
 //
-// Solidity: function rebase(uint256 epoch, uint256 indexDelta, bool positive) returns(uint256)
-func (_MLS *MLSSession) Rebase(epoch *big.Int, indexDelta *big.Int, positive bool) (*types.Transaction, error) {
-	return _MLS.Contract.Rebase(&_MLS.TransactOpts, epoch, indexDelta, positive)
+// Solidity: function pauseMint(bool status) returns(bool)
+func (_MLS *MLSSession) PauseMint(status bool) (*types.Transaction, error) {
+	return _MLS.Contract.PauseMint(&_MLS.TransactOpts, status)
 }
 
-// Rebase is a paid mutator transaction binding the contract method 0x7af548c1.
+// PauseMint is a paid mutator transaction binding the contract method 0xf30e6e77.
 //
-// Solidity: function rebase(uint256 epoch, uint256 indexDelta, bool positive) returns(uint256)
-func (_MLS *MLSTransactorSession) Rebase(epoch *big.Int, indexDelta *big.Int, positive bool) (*types.Transaction, error) {
-	return _MLS.Contract.Rebase(&_MLS.TransactOpts, epoch, indexDelta, positive)
+// Solidity: function pauseMint(bool status) returns(bool)
+func (_MLS *MLSTransactorSession) PauseMint(status bool) (*types.Transaction, error) {
+	return _MLS.Contract.PauseMint(&_MLS.TransactOpts, status)
+}
+
+// PauseRebase is a paid mutator transaction binding the contract method 0xf3ab777b.
+//
+// Solidity: function pauseRebase(bool status) returns(bool)
+func (_MLS *MLSTransactor) PauseRebase(opts *bind.TransactOpts, status bool) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "pauseRebase", status)
+}
+
+// PauseRebase is a paid mutator transaction binding the contract method 0xf3ab777b.
+//
+// Solidity: function pauseRebase(bool status) returns(bool)
+func (_MLS *MLSSession) PauseRebase(status bool) (*types.Transaction, error) {
+	return _MLS.Contract.PauseRebase(&_MLS.TransactOpts, status)
+}
+
+// PauseRebase is a paid mutator transaction binding the contract method 0xf3ab777b.
+//
+// Solidity: function pauseRebase(bool status) returns(bool)
+func (_MLS *MLSTransactorSession) PauseRebase(status bool) (*types.Transaction, error) {
+	return _MLS.Contract.PauseRebase(&_MLS.TransactOpts, status)
+}
+
+// PauseTransfer is a paid mutator transaction binding the contract method 0x1ecc17c4.
+//
+// Solidity: function pauseTransfer(bool status) returns(bool)
+func (_MLS *MLSTransactor) PauseTransfer(opts *bind.TransactOpts, status bool) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "pauseTransfer", status)
+}
+
+// PauseTransfer is a paid mutator transaction binding the contract method 0x1ecc17c4.
+//
+// Solidity: function pauseTransfer(bool status) returns(bool)
+func (_MLS *MLSSession) PauseTransfer(status bool) (*types.Transaction, error) {
+	return _MLS.Contract.PauseTransfer(&_MLS.TransactOpts, status)
+}
+
+// PauseTransfer is a paid mutator transaction binding the contract method 0x1ecc17c4.
+//
+// Solidity: function pauseTransfer(bool status) returns(bool)
+func (_MLS *MLSTransactorSession) PauseTransfer(status bool) (*types.Transaction, error) {
+	return _MLS.Contract.PauseTransfer(&_MLS.TransactOpts, status)
+}
+
+// RenounceRole is a paid mutator transaction binding the contract method 0x36568abe.
+//
+// Solidity: function renounceRole(bytes32 role, address account) returns()
+func (_MLS *MLSTransactor) RenounceRole(opts *bind.TransactOpts, role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "renounceRole", role, account)
+}
+
+// RenounceRole is a paid mutator transaction binding the contract method 0x36568abe.
+//
+// Solidity: function renounceRole(bytes32 role, address account) returns()
+func (_MLS *MLSSession) RenounceRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.RenounceRole(&_MLS.TransactOpts, role, account)
+}
+
+// RenounceRole is a paid mutator transaction binding the contract method 0x36568abe.
+//
+// Solidity: function renounceRole(bytes32 role, address account) returns()
+func (_MLS *MLSTransactorSession) RenounceRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.RenounceRole(&_MLS.TransactOpts, role, account)
 }
 
 // RescueTokens is a paid mutator transaction binding the contract method 0xcea9d26f.
@@ -1303,25 +2054,67 @@ func (_MLS *MLSTransactorSession) RescueTokens(token common.Address, to common.A
 	return _MLS.Contract.RescueTokens(&_MLS.TransactOpts, token, to, amount)
 }
 
-// SetRebase is a paid mutator transaction binding the contract method 0xaacffefb.
+// RevokeRole is a paid mutator transaction binding the contract method 0xd547741f.
 //
-// Solidity: function setRebase(uint256 epoch, uint256 value) returns(uint256)
-func (_MLS *MLSTransactor) SetRebase(opts *bind.TransactOpts, epoch *big.Int, value *big.Int) (*types.Transaction, error) {
-	return _MLS.contract.Transact(opts, "setRebase", epoch, value)
+// Solidity: function revokeRole(bytes32 role, address account) returns()
+func (_MLS *MLSTransactor) RevokeRole(opts *bind.TransactOpts, role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "revokeRole", role, account)
 }
 
-// SetRebase is a paid mutator transaction binding the contract method 0xaacffefb.
+// RevokeRole is a paid mutator transaction binding the contract method 0xd547741f.
 //
-// Solidity: function setRebase(uint256 epoch, uint256 value) returns(uint256)
-func (_MLS *MLSSession) SetRebase(epoch *big.Int, value *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.SetRebase(&_MLS.TransactOpts, epoch, value)
+// Solidity: function revokeRole(bytes32 role, address account) returns()
+func (_MLS *MLSSession) RevokeRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.RevokeRole(&_MLS.TransactOpts, role, account)
 }
 
-// SetRebase is a paid mutator transaction binding the contract method 0xaacffefb.
+// RevokeRole is a paid mutator transaction binding the contract method 0xd547741f.
 //
-// Solidity: function setRebase(uint256 epoch, uint256 value) returns(uint256)
-func (_MLS *MLSTransactorSession) SetRebase(epoch *big.Int, value *big.Int) (*types.Transaction, error) {
-	return _MLS.Contract.SetRebase(&_MLS.TransactOpts, epoch, value)
+// Solidity: function revokeRole(bytes32 role, address account) returns()
+func (_MLS *MLSTransactorSession) RevokeRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _MLS.Contract.RevokeRole(&_MLS.TransactOpts, role, account)
+}
+
+// RollbackDefaultAdminDelay is a paid mutator transaction binding the contract method 0x0aa6220b.
+//
+// Solidity: function rollbackDefaultAdminDelay() returns()
+func (_MLS *MLSTransactor) RollbackDefaultAdminDelay(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "rollbackDefaultAdminDelay")
+}
+
+// RollbackDefaultAdminDelay is a paid mutator transaction binding the contract method 0x0aa6220b.
+//
+// Solidity: function rollbackDefaultAdminDelay() returns()
+func (_MLS *MLSSession) RollbackDefaultAdminDelay() (*types.Transaction, error) {
+	return _MLS.Contract.RollbackDefaultAdminDelay(&_MLS.TransactOpts)
+}
+
+// RollbackDefaultAdminDelay is a paid mutator transaction binding the contract method 0x0aa6220b.
+//
+// Solidity: function rollbackDefaultAdminDelay() returns()
+func (_MLS *MLSTransactorSession) RollbackDefaultAdminDelay() (*types.Transaction, error) {
+	return _MLS.Contract.RollbackDefaultAdminDelay(&_MLS.TransactOpts)
+}
+
+// SyncSupply is a paid mutator transaction binding the contract method 0x8f490d70.
+//
+// Solidity: function syncSupply(uint256 epoch, uint256 newSupply, uint256 syncInterval) returns(bool)
+func (_MLS *MLSTransactor) SyncSupply(opts *bind.TransactOpts, epoch *big.Int, newSupply *big.Int, syncInterval *big.Int) (*types.Transaction, error) {
+	return _MLS.contract.Transact(opts, "syncSupply", epoch, newSupply, syncInterval)
+}
+
+// SyncSupply is a paid mutator transaction binding the contract method 0x8f490d70.
+//
+// Solidity: function syncSupply(uint256 epoch, uint256 newSupply, uint256 syncInterval) returns(bool)
+func (_MLS *MLSSession) SyncSupply(epoch *big.Int, newSupply *big.Int, syncInterval *big.Int) (*types.Transaction, error) {
+	return _MLS.Contract.SyncSupply(&_MLS.TransactOpts, epoch, newSupply, syncInterval)
+}
+
+// SyncSupply is a paid mutator transaction binding the contract method 0x8f490d70.
+//
+// Solidity: function syncSupply(uint256 epoch, uint256 newSupply, uint256 syncInterval) returns(bool)
+func (_MLS *MLSTransactorSession) SyncSupply(epoch *big.Int, newSupply *big.Int, syncInterval *big.Int) (*types.Transaction, error) {
+	return _MLS.Contract.SyncSupply(&_MLS.TransactOpts, epoch, newSupply, syncInterval)
 }
 
 // Transfer is a paid mutator transaction binding the contract method 0xa9059cbb.
@@ -1520,9 +2313,9 @@ func (_MLS *MLSFilterer) ParseApproval(log types.Log) (*MLSApproval, error) {
 	return event, nil
 }
 
-// MLSBurnIterator is returned from FilterBurn and is used to iterate over the raw logs and unpacked data for Burn events raised by the MLS contract.
-type MLSBurnIterator struct {
-	Event *MLSBurn // Event containing the contract specifics and raw log
+// MLSDefaultAdminDelayChangeCanceledIterator is returned from FilterDefaultAdminDelayChangeCanceled and is used to iterate over the raw logs and unpacked data for DefaultAdminDelayChangeCanceled events raised by the MLS contract.
+type MLSDefaultAdminDelayChangeCanceledIterator struct {
+	Event *MLSDefaultAdminDelayChangeCanceled // Event containing the contract specifics and raw log
 
 	contract *bind.BoundContract // Generic contract to use for unpacking event data
 	event    string              // Event name to use for unpacking event data
@@ -1536,7 +2329,7 @@ type MLSBurnIterator struct {
 // Next advances the iterator to the subsequent event, returning whether there
 // are any more events found. In case of a retrieval or parsing error, false is
 // returned and Error() can be queried for the exact failure.
-func (it *MLSBurnIterator) Next() bool {
+func (it *MLSDefaultAdminDelayChangeCanceledIterator) Next() bool {
 	// If the iterator failed, stop iterating
 	if it.fail != nil {
 		return false
@@ -1545,7 +2338,7 @@ func (it *MLSBurnIterator) Next() bool {
 	if it.done {
 		select {
 		case log := <-it.logs:
-			it.Event = new(MLSBurn)
+			it.Event = new(MLSDefaultAdminDelayChangeCanceled)
 			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 				it.fail = err
 				return false
@@ -1560,7 +2353,7 @@ func (it *MLSBurnIterator) Next() bool {
 	// Iterator still in progress, wait for either a data or an error event
 	select {
 	case log := <-it.logs:
-		it.Event = new(MLSBurn)
+		it.Event = new(MLSDefaultAdminDelayChangeCanceled)
 		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 			it.fail = err
 			return false
@@ -1576,43 +2369,40 @@ func (it *MLSBurnIterator) Next() bool {
 }
 
 // Error returns any retrieval or parsing error occurred during filtering.
-func (it *MLSBurnIterator) Error() error {
+func (it *MLSDefaultAdminDelayChangeCanceledIterator) Error() error {
 	return it.fail
 }
 
 // Close terminates the iteration process, releasing any pending underlying
 // resources.
-func (it *MLSBurnIterator) Close() error {
+func (it *MLSDefaultAdminDelayChangeCanceledIterator) Close() error {
 	it.sub.Unsubscribe()
 	return nil
 }
 
-// MLSBurn represents a Burn event raised by the MLS contract.
-type MLSBurn struct {
-	From     common.Address
-	Amount   *big.Int
-	Refundee common.Address
-	Raw      types.Log // Blockchain specific contextual infos
+// MLSDefaultAdminDelayChangeCanceled represents a DefaultAdminDelayChangeCanceled event raised by the MLS contract.
+type MLSDefaultAdminDelayChangeCanceled struct {
+	Raw types.Log // Blockchain specific contextual infos
 }
 
-// FilterBurn is a free log retrieval operation binding the contract event 0xdbdf9b8e4b75e75b162d151ec8fc7f0561cabab5fcccfa2600be62223e4300c4.
+// FilterDefaultAdminDelayChangeCanceled is a free log retrieval operation binding the contract event 0x2b1fa2edafe6f7b9e97c1a9e0c3660e645beb2dcaa2d45bdbf9beaf5472e1ec5.
 //
-// Solidity: event Burn(address from, uint256 amount, address refundee)
-func (_MLS *MLSFilterer) FilterBurn(opts *bind.FilterOpts) (*MLSBurnIterator, error) {
+// Solidity: event DefaultAdminDelayChangeCanceled()
+func (_MLS *MLSFilterer) FilterDefaultAdminDelayChangeCanceled(opts *bind.FilterOpts) (*MLSDefaultAdminDelayChangeCanceledIterator, error) {
 
-	logs, sub, err := _MLS.contract.FilterLogs(opts, "Burn")
+	logs, sub, err := _MLS.contract.FilterLogs(opts, "DefaultAdminDelayChangeCanceled")
 	if err != nil {
 		return nil, err
 	}
-	return &MLSBurnIterator{contract: _MLS.contract, event: "Burn", logs: logs, sub: sub}, nil
+	return &MLSDefaultAdminDelayChangeCanceledIterator{contract: _MLS.contract, event: "DefaultAdminDelayChangeCanceled", logs: logs, sub: sub}, nil
 }
 
-// WatchBurn is a free log subscription operation binding the contract event 0xdbdf9b8e4b75e75b162d151ec8fc7f0561cabab5fcccfa2600be62223e4300c4.
+// WatchDefaultAdminDelayChangeCanceled is a free log subscription operation binding the contract event 0x2b1fa2edafe6f7b9e97c1a9e0c3660e645beb2dcaa2d45bdbf9beaf5472e1ec5.
 //
-// Solidity: event Burn(address from, uint256 amount, address refundee)
-func (_MLS *MLSFilterer) WatchBurn(opts *bind.WatchOpts, sink chan<- *MLSBurn) (event.Subscription, error) {
+// Solidity: event DefaultAdminDelayChangeCanceled()
+func (_MLS *MLSFilterer) WatchDefaultAdminDelayChangeCanceled(opts *bind.WatchOpts, sink chan<- *MLSDefaultAdminDelayChangeCanceled) (event.Subscription, error) {
 
-	logs, sub, err := _MLS.contract.WatchLogs(opts, "Burn")
+	logs, sub, err := _MLS.contract.WatchLogs(opts, "DefaultAdminDelayChangeCanceled")
 	if err != nil {
 		return nil, err
 	}
@@ -1622,8 +2412,8 @@ func (_MLS *MLSFilterer) WatchBurn(opts *bind.WatchOpts, sink chan<- *MLSBurn) (
 			select {
 			case log := <-logs:
 				// New log arrived, parse the event and forward to the user
-				event := new(MLSBurn)
-				if err := _MLS.contract.UnpackLog(event, "Burn", log); err != nil {
+				event := new(MLSDefaultAdminDelayChangeCanceled)
+				if err := _MLS.contract.UnpackLog(event, "DefaultAdminDelayChangeCanceled", log); err != nil {
 					return err
 				}
 				event.Raw = log
@@ -1644,12 +2434,559 @@ func (_MLS *MLSFilterer) WatchBurn(opts *bind.WatchOpts, sink chan<- *MLSBurn) (
 	}), nil
 }
 
-// ParseBurn is a log parse operation binding the contract event 0xdbdf9b8e4b75e75b162d151ec8fc7f0561cabab5fcccfa2600be62223e4300c4.
+// ParseDefaultAdminDelayChangeCanceled is a log parse operation binding the contract event 0x2b1fa2edafe6f7b9e97c1a9e0c3660e645beb2dcaa2d45bdbf9beaf5472e1ec5.
 //
-// Solidity: event Burn(address from, uint256 amount, address refundee)
-func (_MLS *MLSFilterer) ParseBurn(log types.Log) (*MLSBurn, error) {
-	event := new(MLSBurn)
-	if err := _MLS.contract.UnpackLog(event, "Burn", log); err != nil {
+// Solidity: event DefaultAdminDelayChangeCanceled()
+func (_MLS *MLSFilterer) ParseDefaultAdminDelayChangeCanceled(log types.Log) (*MLSDefaultAdminDelayChangeCanceled, error) {
+	event := new(MLSDefaultAdminDelayChangeCanceled)
+	if err := _MLS.contract.UnpackLog(event, "DefaultAdminDelayChangeCanceled", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// MLSDefaultAdminDelayChangeScheduledIterator is returned from FilterDefaultAdminDelayChangeScheduled and is used to iterate over the raw logs and unpacked data for DefaultAdminDelayChangeScheduled events raised by the MLS contract.
+type MLSDefaultAdminDelayChangeScheduledIterator struct {
+	Event *MLSDefaultAdminDelayChangeScheduled // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *MLSDefaultAdminDelayChangeScheduledIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(MLSDefaultAdminDelayChangeScheduled)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(MLSDefaultAdminDelayChangeScheduled)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *MLSDefaultAdminDelayChangeScheduledIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *MLSDefaultAdminDelayChangeScheduledIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// MLSDefaultAdminDelayChangeScheduled represents a DefaultAdminDelayChangeScheduled event raised by the MLS contract.
+type MLSDefaultAdminDelayChangeScheduled struct {
+	NewDelay       *big.Int
+	EffectSchedule *big.Int
+	Raw            types.Log // Blockchain specific contextual infos
+}
+
+// FilterDefaultAdminDelayChangeScheduled is a free log retrieval operation binding the contract event 0xf1038c18cf84a56e432fdbfaf746924b7ea511dfe03a6506a0ceba4888788d9b.
+//
+// Solidity: event DefaultAdminDelayChangeScheduled(uint48 newDelay, uint48 effectSchedule)
+func (_MLS *MLSFilterer) FilterDefaultAdminDelayChangeScheduled(opts *bind.FilterOpts) (*MLSDefaultAdminDelayChangeScheduledIterator, error) {
+
+	logs, sub, err := _MLS.contract.FilterLogs(opts, "DefaultAdminDelayChangeScheduled")
+	if err != nil {
+		return nil, err
+	}
+	return &MLSDefaultAdminDelayChangeScheduledIterator{contract: _MLS.contract, event: "DefaultAdminDelayChangeScheduled", logs: logs, sub: sub}, nil
+}
+
+// WatchDefaultAdminDelayChangeScheduled is a free log subscription operation binding the contract event 0xf1038c18cf84a56e432fdbfaf746924b7ea511dfe03a6506a0ceba4888788d9b.
+//
+// Solidity: event DefaultAdminDelayChangeScheduled(uint48 newDelay, uint48 effectSchedule)
+func (_MLS *MLSFilterer) WatchDefaultAdminDelayChangeScheduled(opts *bind.WatchOpts, sink chan<- *MLSDefaultAdminDelayChangeScheduled) (event.Subscription, error) {
+
+	logs, sub, err := _MLS.contract.WatchLogs(opts, "DefaultAdminDelayChangeScheduled")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(MLSDefaultAdminDelayChangeScheduled)
+				if err := _MLS.contract.UnpackLog(event, "DefaultAdminDelayChangeScheduled", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseDefaultAdminDelayChangeScheduled is a log parse operation binding the contract event 0xf1038c18cf84a56e432fdbfaf746924b7ea511dfe03a6506a0ceba4888788d9b.
+//
+// Solidity: event DefaultAdminDelayChangeScheduled(uint48 newDelay, uint48 effectSchedule)
+func (_MLS *MLSFilterer) ParseDefaultAdminDelayChangeScheduled(log types.Log) (*MLSDefaultAdminDelayChangeScheduled, error) {
+	event := new(MLSDefaultAdminDelayChangeScheduled)
+	if err := _MLS.contract.UnpackLog(event, "DefaultAdminDelayChangeScheduled", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// MLSDefaultAdminTransferCanceledIterator is returned from FilterDefaultAdminTransferCanceled and is used to iterate over the raw logs and unpacked data for DefaultAdminTransferCanceled events raised by the MLS contract.
+type MLSDefaultAdminTransferCanceledIterator struct {
+	Event *MLSDefaultAdminTransferCanceled // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *MLSDefaultAdminTransferCanceledIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(MLSDefaultAdminTransferCanceled)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(MLSDefaultAdminTransferCanceled)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *MLSDefaultAdminTransferCanceledIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *MLSDefaultAdminTransferCanceledIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// MLSDefaultAdminTransferCanceled represents a DefaultAdminTransferCanceled event raised by the MLS contract.
+type MLSDefaultAdminTransferCanceled struct {
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterDefaultAdminTransferCanceled is a free log retrieval operation binding the contract event 0x8886ebfc4259abdbc16601dd8fb5678e54878f47b3c34836cfc51154a9605109.
+//
+// Solidity: event DefaultAdminTransferCanceled()
+func (_MLS *MLSFilterer) FilterDefaultAdminTransferCanceled(opts *bind.FilterOpts) (*MLSDefaultAdminTransferCanceledIterator, error) {
+
+	logs, sub, err := _MLS.contract.FilterLogs(opts, "DefaultAdminTransferCanceled")
+	if err != nil {
+		return nil, err
+	}
+	return &MLSDefaultAdminTransferCanceledIterator{contract: _MLS.contract, event: "DefaultAdminTransferCanceled", logs: logs, sub: sub}, nil
+}
+
+// WatchDefaultAdminTransferCanceled is a free log subscription operation binding the contract event 0x8886ebfc4259abdbc16601dd8fb5678e54878f47b3c34836cfc51154a9605109.
+//
+// Solidity: event DefaultAdminTransferCanceled()
+func (_MLS *MLSFilterer) WatchDefaultAdminTransferCanceled(opts *bind.WatchOpts, sink chan<- *MLSDefaultAdminTransferCanceled) (event.Subscription, error) {
+
+	logs, sub, err := _MLS.contract.WatchLogs(opts, "DefaultAdminTransferCanceled")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(MLSDefaultAdminTransferCanceled)
+				if err := _MLS.contract.UnpackLog(event, "DefaultAdminTransferCanceled", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseDefaultAdminTransferCanceled is a log parse operation binding the contract event 0x8886ebfc4259abdbc16601dd8fb5678e54878f47b3c34836cfc51154a9605109.
+//
+// Solidity: event DefaultAdminTransferCanceled()
+func (_MLS *MLSFilterer) ParseDefaultAdminTransferCanceled(log types.Log) (*MLSDefaultAdminTransferCanceled, error) {
+	event := new(MLSDefaultAdminTransferCanceled)
+	if err := _MLS.contract.UnpackLog(event, "DefaultAdminTransferCanceled", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// MLSDefaultAdminTransferScheduledIterator is returned from FilterDefaultAdminTransferScheduled and is used to iterate over the raw logs and unpacked data for DefaultAdminTransferScheduled events raised by the MLS contract.
+type MLSDefaultAdminTransferScheduledIterator struct {
+	Event *MLSDefaultAdminTransferScheduled // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *MLSDefaultAdminTransferScheduledIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(MLSDefaultAdminTransferScheduled)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(MLSDefaultAdminTransferScheduled)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *MLSDefaultAdminTransferScheduledIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *MLSDefaultAdminTransferScheduledIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// MLSDefaultAdminTransferScheduled represents a DefaultAdminTransferScheduled event raised by the MLS contract.
+type MLSDefaultAdminTransferScheduled struct {
+	NewAdmin       common.Address
+	AcceptSchedule *big.Int
+	Raw            types.Log // Blockchain specific contextual infos
+}
+
+// FilterDefaultAdminTransferScheduled is a free log retrieval operation binding the contract event 0x3377dc44241e779dd06afab5b788a35ca5f3b778836e2990bdb26a2a4b2e5ed6.
+//
+// Solidity: event DefaultAdminTransferScheduled(address indexed newAdmin, uint48 acceptSchedule)
+func (_MLS *MLSFilterer) FilterDefaultAdminTransferScheduled(opts *bind.FilterOpts, newAdmin []common.Address) (*MLSDefaultAdminTransferScheduledIterator, error) {
+
+	var newAdminRule []interface{}
+	for _, newAdminItem := range newAdmin {
+		newAdminRule = append(newAdminRule, newAdminItem)
+	}
+
+	logs, sub, err := _MLS.contract.FilterLogs(opts, "DefaultAdminTransferScheduled", newAdminRule)
+	if err != nil {
+		return nil, err
+	}
+	return &MLSDefaultAdminTransferScheduledIterator{contract: _MLS.contract, event: "DefaultAdminTransferScheduled", logs: logs, sub: sub}, nil
+}
+
+// WatchDefaultAdminTransferScheduled is a free log subscription operation binding the contract event 0x3377dc44241e779dd06afab5b788a35ca5f3b778836e2990bdb26a2a4b2e5ed6.
+//
+// Solidity: event DefaultAdminTransferScheduled(address indexed newAdmin, uint48 acceptSchedule)
+func (_MLS *MLSFilterer) WatchDefaultAdminTransferScheduled(opts *bind.WatchOpts, sink chan<- *MLSDefaultAdminTransferScheduled, newAdmin []common.Address) (event.Subscription, error) {
+
+	var newAdminRule []interface{}
+	for _, newAdminItem := range newAdmin {
+		newAdminRule = append(newAdminRule, newAdminItem)
+	}
+
+	logs, sub, err := _MLS.contract.WatchLogs(opts, "DefaultAdminTransferScheduled", newAdminRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(MLSDefaultAdminTransferScheduled)
+				if err := _MLS.contract.UnpackLog(event, "DefaultAdminTransferScheduled", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseDefaultAdminTransferScheduled is a log parse operation binding the contract event 0x3377dc44241e779dd06afab5b788a35ca5f3b778836e2990bdb26a2a4b2e5ed6.
+//
+// Solidity: event DefaultAdminTransferScheduled(address indexed newAdmin, uint48 acceptSchedule)
+func (_MLS *MLSFilterer) ParseDefaultAdminTransferScheduled(log types.Log) (*MLSDefaultAdminTransferScheduled, error) {
+	event := new(MLSDefaultAdminTransferScheduled)
+	if err := _MLS.contract.UnpackLog(event, "DefaultAdminTransferScheduled", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// MLSInitializedIterator is returned from FilterInitialized and is used to iterate over the raw logs and unpacked data for Initialized events raised by the MLS contract.
+type MLSInitializedIterator struct {
+	Event *MLSInitialized // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *MLSInitializedIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(MLSInitialized)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(MLSInitialized)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *MLSInitializedIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *MLSInitializedIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// MLSInitialized represents a Initialized event raised by the MLS contract.
+type MLSInitialized struct {
+	Version uint8
+	Raw     types.Log // Blockchain specific contextual infos
+}
+
+// FilterInitialized is a free log retrieval operation binding the contract event 0x7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498.
+//
+// Solidity: event Initialized(uint8 version)
+func (_MLS *MLSFilterer) FilterInitialized(opts *bind.FilterOpts) (*MLSInitializedIterator, error) {
+
+	logs, sub, err := _MLS.contract.FilterLogs(opts, "Initialized")
+	if err != nil {
+		return nil, err
+	}
+	return &MLSInitializedIterator{contract: _MLS.contract, event: "Initialized", logs: logs, sub: sub}, nil
+}
+
+// WatchInitialized is a free log subscription operation binding the contract event 0x7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498.
+//
+// Solidity: event Initialized(uint8 version)
+func (_MLS *MLSFilterer) WatchInitialized(opts *bind.WatchOpts, sink chan<- *MLSInitialized) (event.Subscription, error) {
+
+	logs, sub, err := _MLS.contract.WatchLogs(opts, "Initialized")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(MLSInitialized)
+				if err := _MLS.contract.UnpackLog(event, "Initialized", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseInitialized is a log parse operation binding the contract event 0x7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498.
+//
+// Solidity: event Initialized(uint8 version)
+func (_MLS *MLSFilterer) ParseInitialized(log types.Log) (*MLSInitialized, error) {
+	event := new(MLSInitialized)
+	if err := _MLS.contract.UnpackLog(event, "Initialized", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log
@@ -1791,681 +3128,6 @@ func (_MLS *MLSFilterer) ParseMint(log types.Log) (*MLSMint, error) {
 	return event, nil
 }
 
-// MLSNewBurnerIterator is returned from FilterNewBurner and is used to iterate over the raw logs and unpacked data for NewBurner events raised by the MLS contract.
-type MLSNewBurnerIterator struct {
-	Event *MLSNewBurner // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *MLSNewBurnerIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(MLSNewBurner)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(MLSNewBurner)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *MLSNewBurnerIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *MLSNewBurnerIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// MLSNewBurner represents a NewBurner event raised by the MLS contract.
-type MLSNewBurner struct {
-	OldBurner common.Address
-	NewBurner common.Address
-	Raw       types.Log // Blockchain specific contextual infos
-}
-
-// FilterNewBurner is a free log retrieval operation binding the contract event 0xac2c06b3d791902c7614efa70f7dd28e256a2c15bb89b24bfaab6d52423483a8.
-//
-// Solidity: event NewBurner(address oldBurner, address newBurner)
-func (_MLS *MLSFilterer) FilterNewBurner(opts *bind.FilterOpts) (*MLSNewBurnerIterator, error) {
-
-	logs, sub, err := _MLS.contract.FilterLogs(opts, "NewBurner")
-	if err != nil {
-		return nil, err
-	}
-	return &MLSNewBurnerIterator{contract: _MLS.contract, event: "NewBurner", logs: logs, sub: sub}, nil
-}
-
-// WatchNewBurner is a free log subscription operation binding the contract event 0xac2c06b3d791902c7614efa70f7dd28e256a2c15bb89b24bfaab6d52423483a8.
-//
-// Solidity: event NewBurner(address oldBurner, address newBurner)
-func (_MLS *MLSFilterer) WatchNewBurner(opts *bind.WatchOpts, sink chan<- *MLSNewBurner) (event.Subscription, error) {
-
-	logs, sub, err := _MLS.contract.WatchLogs(opts, "NewBurner")
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(MLSNewBurner)
-				if err := _MLS.contract.UnpackLog(event, "NewBurner", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParseNewBurner is a log parse operation binding the contract event 0xac2c06b3d791902c7614efa70f7dd28e256a2c15bb89b24bfaab6d52423483a8.
-//
-// Solidity: event NewBurner(address oldBurner, address newBurner)
-func (_MLS *MLSFilterer) ParseNewBurner(log types.Log) (*MLSNewBurner, error) {
-	event := new(MLSNewBurner)
-	if err := _MLS.contract.UnpackLog(event, "NewBurner", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
-}
-
-// MLSNewGovIterator is returned from FilterNewGov and is used to iterate over the raw logs and unpacked data for NewGov events raised by the MLS contract.
-type MLSNewGovIterator struct {
-	Event *MLSNewGov // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *MLSNewGovIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(MLSNewGov)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(MLSNewGov)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *MLSNewGovIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *MLSNewGovIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// MLSNewGov represents a NewGov event raised by the MLS contract.
-type MLSNewGov struct {
-	OldGov common.Address
-	NewGov common.Address
-	Raw    types.Log // Blockchain specific contextual infos
-}
-
-// FilterNewGov is a free log retrieval operation binding the contract event 0x1f14cfc03e486d23acee577b07bc0b3b23f4888c91fcdba5e0fef5a2549d5523.
-//
-// Solidity: event NewGov(address oldGov, address newGov)
-func (_MLS *MLSFilterer) FilterNewGov(opts *bind.FilterOpts) (*MLSNewGovIterator, error) {
-
-	logs, sub, err := _MLS.contract.FilterLogs(opts, "NewGov")
-	if err != nil {
-		return nil, err
-	}
-	return &MLSNewGovIterator{contract: _MLS.contract, event: "NewGov", logs: logs, sub: sub}, nil
-}
-
-// WatchNewGov is a free log subscription operation binding the contract event 0x1f14cfc03e486d23acee577b07bc0b3b23f4888c91fcdba5e0fef5a2549d5523.
-//
-// Solidity: event NewGov(address oldGov, address newGov)
-func (_MLS *MLSFilterer) WatchNewGov(opts *bind.WatchOpts, sink chan<- *MLSNewGov) (event.Subscription, error) {
-
-	logs, sub, err := _MLS.contract.WatchLogs(opts, "NewGov")
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(MLSNewGov)
-				if err := _MLS.contract.UnpackLog(event, "NewGov", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParseNewGov is a log parse operation binding the contract event 0x1f14cfc03e486d23acee577b07bc0b3b23f4888c91fcdba5e0fef5a2549d5523.
-//
-// Solidity: event NewGov(address oldGov, address newGov)
-func (_MLS *MLSFilterer) ParseNewGov(log types.Log) (*MLSNewGov, error) {
-	event := new(MLSNewGov)
-	if err := _MLS.contract.UnpackLog(event, "NewGov", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
-}
-
-// MLSNewMinterIterator is returned from FilterNewMinter and is used to iterate over the raw logs and unpacked data for NewMinter events raised by the MLS contract.
-type MLSNewMinterIterator struct {
-	Event *MLSNewMinter // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *MLSNewMinterIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(MLSNewMinter)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(MLSNewMinter)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *MLSNewMinterIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *MLSNewMinterIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// MLSNewMinter represents a NewMinter event raised by the MLS contract.
-type MLSNewMinter struct {
-	OldMinter common.Address
-	NewMinter common.Address
-	Raw       types.Log // Blockchain specific contextual infos
-}
-
-// FilterNewMinter is a free log retrieval operation binding the contract event 0x0b5e7be615a67a819aff3f47c967d1535cead1b98db60fafdcbf22dcaa8fa5a9.
-//
-// Solidity: event NewMinter(address oldMinter, address newMinter)
-func (_MLS *MLSFilterer) FilterNewMinter(opts *bind.FilterOpts) (*MLSNewMinterIterator, error) {
-
-	logs, sub, err := _MLS.contract.FilterLogs(opts, "NewMinter")
-	if err != nil {
-		return nil, err
-	}
-	return &MLSNewMinterIterator{contract: _MLS.contract, event: "NewMinter", logs: logs, sub: sub}, nil
-}
-
-// WatchNewMinter is a free log subscription operation binding the contract event 0x0b5e7be615a67a819aff3f47c967d1535cead1b98db60fafdcbf22dcaa8fa5a9.
-//
-// Solidity: event NewMinter(address oldMinter, address newMinter)
-func (_MLS *MLSFilterer) WatchNewMinter(opts *bind.WatchOpts, sink chan<- *MLSNewMinter) (event.Subscription, error) {
-
-	logs, sub, err := _MLS.contract.WatchLogs(opts, "NewMinter")
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(MLSNewMinter)
-				if err := _MLS.contract.UnpackLog(event, "NewMinter", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParseNewMinter is a log parse operation binding the contract event 0x0b5e7be615a67a819aff3f47c967d1535cead1b98db60fafdcbf22dcaa8fa5a9.
-//
-// Solidity: event NewMinter(address oldMinter, address newMinter)
-func (_MLS *MLSFilterer) ParseNewMinter(log types.Log) (*MLSNewMinter, error) {
-	event := new(MLSNewMinter)
-	if err := _MLS.contract.UnpackLog(event, "NewMinter", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
-}
-
-// MLSNewPendingGovIterator is returned from FilterNewPendingGov and is used to iterate over the raw logs and unpacked data for NewPendingGov events raised by the MLS contract.
-type MLSNewPendingGovIterator struct {
-	Event *MLSNewPendingGov // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *MLSNewPendingGovIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(MLSNewPendingGov)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(MLSNewPendingGov)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *MLSNewPendingGovIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *MLSNewPendingGovIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// MLSNewPendingGov represents a NewPendingGov event raised by the MLS contract.
-type MLSNewPendingGov struct {
-	OldPendingGov common.Address
-	NewPendingGov common.Address
-	Raw           types.Log // Blockchain specific contextual infos
-}
-
-// FilterNewPendingGov is a free log retrieval operation binding the contract event 0x6163d5b9efd962645dd649e6e48a61bcb0f9df00997a2398b80d135a9ab0c61e.
-//
-// Solidity: event NewPendingGov(address oldPendingGov, address newPendingGov)
-func (_MLS *MLSFilterer) FilterNewPendingGov(opts *bind.FilterOpts) (*MLSNewPendingGovIterator, error) {
-
-	logs, sub, err := _MLS.contract.FilterLogs(opts, "NewPendingGov")
-	if err != nil {
-		return nil, err
-	}
-	return &MLSNewPendingGovIterator{contract: _MLS.contract, event: "NewPendingGov", logs: logs, sub: sub}, nil
-}
-
-// WatchNewPendingGov is a free log subscription operation binding the contract event 0x6163d5b9efd962645dd649e6e48a61bcb0f9df00997a2398b80d135a9ab0c61e.
-//
-// Solidity: event NewPendingGov(address oldPendingGov, address newPendingGov)
-func (_MLS *MLSFilterer) WatchNewPendingGov(opts *bind.WatchOpts, sink chan<- *MLSNewPendingGov) (event.Subscription, error) {
-
-	logs, sub, err := _MLS.contract.WatchLogs(opts, "NewPendingGov")
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(MLSNewPendingGov)
-				if err := _MLS.contract.UnpackLog(event, "NewPendingGov", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParseNewPendingGov is a log parse operation binding the contract event 0x6163d5b9efd962645dd649e6e48a61bcb0f9df00997a2398b80d135a9ab0c61e.
-//
-// Solidity: event NewPendingGov(address oldPendingGov, address newPendingGov)
-func (_MLS *MLSFilterer) ParseNewPendingGov(log types.Log) (*MLSNewPendingGov, error) {
-	event := new(MLSNewPendingGov)
-	if err := _MLS.contract.UnpackLog(event, "NewPendingGov", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
-}
-
-// MLSNewRebaserIterator is returned from FilterNewRebaser and is used to iterate over the raw logs and unpacked data for NewRebaser events raised by the MLS contract.
-type MLSNewRebaserIterator struct {
-	Event *MLSNewRebaser // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *MLSNewRebaserIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(MLSNewRebaser)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(MLSNewRebaser)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *MLSNewRebaserIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *MLSNewRebaserIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// MLSNewRebaser represents a NewRebaser event raised by the MLS contract.
-type MLSNewRebaser struct {
-	OldRebaser common.Address
-	NewRebaser common.Address
-	Raw        types.Log // Blockchain specific contextual infos
-}
-
-// FilterNewRebaser is a free log retrieval operation binding the contract event 0x51f448520e2183de499e224808a409ee01a1f380edb2e8497572320c15030545.
-//
-// Solidity: event NewRebaser(address oldRebaser, address newRebaser)
-func (_MLS *MLSFilterer) FilterNewRebaser(opts *bind.FilterOpts) (*MLSNewRebaserIterator, error) {
-
-	logs, sub, err := _MLS.contract.FilterLogs(opts, "NewRebaser")
-	if err != nil {
-		return nil, err
-	}
-	return &MLSNewRebaserIterator{contract: _MLS.contract, event: "NewRebaser", logs: logs, sub: sub}, nil
-}
-
-// WatchNewRebaser is a free log subscription operation binding the contract event 0x51f448520e2183de499e224808a409ee01a1f380edb2e8497572320c15030545.
-//
-// Solidity: event NewRebaser(address oldRebaser, address newRebaser)
-func (_MLS *MLSFilterer) WatchNewRebaser(opts *bind.WatchOpts, sink chan<- *MLSNewRebaser) (event.Subscription, error) {
-
-	logs, sub, err := _MLS.contract.WatchLogs(opts, "NewRebaser")
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(MLSNewRebaser)
-				if err := _MLS.contract.UnpackLog(event, "NewRebaser", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParseNewRebaser is a log parse operation binding the contract event 0x51f448520e2183de499e224808a409ee01a1f380edb2e8497572320c15030545.
-//
-// Solidity: event NewRebaser(address oldRebaser, address newRebaser)
-func (_MLS *MLSFilterer) ParseNewRebaser(log types.Log) (*MLSNewRebaser, error) {
-	event := new(MLSNewRebaser)
-	if err := _MLS.contract.UnpackLog(event, "NewRebaser", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
-}
-
 // MLSRebaseIterator is returned from FilterRebase and is used to iterate over the raw logs and unpacked data for Rebase events raised by the MLS contract.
 type MLSRebaseIterator struct {
 	Event *MLSRebase // Event containing the contract specifics and raw log
@@ -2535,15 +3197,16 @@ func (it *MLSRebaseIterator) Close() error {
 
 // MLSRebase represents a Rebase event raised by the MLS contract.
 type MLSRebase struct {
-	Epoch                 *big.Int
-	PrevYamsScalingFactor *big.Int
-	NewYamsScalingFactor  *big.Int
-	Raw                   types.Log // Blockchain specific contextual infos
+	Epoch          *big.Int
+	CurrentSupply  *big.Int
+	NewSupply      *big.Int
+	RebaseInterval *big.Int
+	Raw            types.Log // Blockchain specific contextual infos
 }
 
-// FilterRebase is a free log retrieval operation binding the contract event 0xc6642d24d84e7f3d36ca39f5cce10e75639d9b158d5193aa350e2f900653e4c0.
+// FilterRebase is a free log retrieval operation binding the contract event 0x73fc076a6dc311c86aa8be0baa48f246eeb171cb2728ea07541508e63767d9de.
 //
-// Solidity: event Rebase(uint256 epoch, uint256 prevYamsScalingFactor, uint256 newYamsScalingFactor)
+// Solidity: event Rebase(uint256 epoch, uint256 currentSupply, uint256 newSupply, uint256 rebaseInterval)
 func (_MLS *MLSFilterer) FilterRebase(opts *bind.FilterOpts) (*MLSRebaseIterator, error) {
 
 	logs, sub, err := _MLS.contract.FilterLogs(opts, "Rebase")
@@ -2553,9 +3216,9 @@ func (_MLS *MLSFilterer) FilterRebase(opts *bind.FilterOpts) (*MLSRebaseIterator
 	return &MLSRebaseIterator{contract: _MLS.contract, event: "Rebase", logs: logs, sub: sub}, nil
 }
 
-// WatchRebase is a free log subscription operation binding the contract event 0xc6642d24d84e7f3d36ca39f5cce10e75639d9b158d5193aa350e2f900653e4c0.
+// WatchRebase is a free log subscription operation binding the contract event 0x73fc076a6dc311c86aa8be0baa48f246eeb171cb2728ea07541508e63767d9de.
 //
-// Solidity: event Rebase(uint256 epoch, uint256 prevYamsScalingFactor, uint256 newYamsScalingFactor)
+// Solidity: event Rebase(uint256 epoch, uint256 currentSupply, uint256 newSupply, uint256 rebaseInterval)
 func (_MLS *MLSFilterer) WatchRebase(opts *bind.WatchOpts, sink chan<- *MLSRebase) (event.Subscription, error) {
 
 	logs, sub, err := _MLS.contract.WatchLogs(opts, "Rebase")
@@ -2590,12 +3253,498 @@ func (_MLS *MLSFilterer) WatchRebase(opts *bind.WatchOpts, sink chan<- *MLSRebas
 	}), nil
 }
 
-// ParseRebase is a log parse operation binding the contract event 0xc6642d24d84e7f3d36ca39f5cce10e75639d9b158d5193aa350e2f900653e4c0.
+// ParseRebase is a log parse operation binding the contract event 0x73fc076a6dc311c86aa8be0baa48f246eeb171cb2728ea07541508e63767d9de.
 //
-// Solidity: event Rebase(uint256 epoch, uint256 prevYamsScalingFactor, uint256 newYamsScalingFactor)
+// Solidity: event Rebase(uint256 epoch, uint256 currentSupply, uint256 newSupply, uint256 rebaseInterval)
 func (_MLS *MLSFilterer) ParseRebase(log types.Log) (*MLSRebase, error) {
 	event := new(MLSRebase)
 	if err := _MLS.contract.UnpackLog(event, "Rebase", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// MLSRoleAdminChangedIterator is returned from FilterRoleAdminChanged and is used to iterate over the raw logs and unpacked data for RoleAdminChanged events raised by the MLS contract.
+type MLSRoleAdminChangedIterator struct {
+	Event *MLSRoleAdminChanged // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *MLSRoleAdminChangedIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(MLSRoleAdminChanged)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(MLSRoleAdminChanged)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *MLSRoleAdminChangedIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *MLSRoleAdminChangedIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// MLSRoleAdminChanged represents a RoleAdminChanged event raised by the MLS contract.
+type MLSRoleAdminChanged struct {
+	Role              [32]byte
+	PreviousAdminRole [32]byte
+	NewAdminRole      [32]byte
+	Raw               types.Log // Blockchain specific contextual infos
+}
+
+// FilterRoleAdminChanged is a free log retrieval operation binding the contract event 0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff.
+//
+// Solidity: event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)
+func (_MLS *MLSFilterer) FilterRoleAdminChanged(opts *bind.FilterOpts, role [][32]byte, previousAdminRole [][32]byte, newAdminRole [][32]byte) (*MLSRoleAdminChangedIterator, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var previousAdminRoleRule []interface{}
+	for _, previousAdminRoleItem := range previousAdminRole {
+		previousAdminRoleRule = append(previousAdminRoleRule, previousAdminRoleItem)
+	}
+	var newAdminRoleRule []interface{}
+	for _, newAdminRoleItem := range newAdminRole {
+		newAdminRoleRule = append(newAdminRoleRule, newAdminRoleItem)
+	}
+
+	logs, sub, err := _MLS.contract.FilterLogs(opts, "RoleAdminChanged", roleRule, previousAdminRoleRule, newAdminRoleRule)
+	if err != nil {
+		return nil, err
+	}
+	return &MLSRoleAdminChangedIterator{contract: _MLS.contract, event: "RoleAdminChanged", logs: logs, sub: sub}, nil
+}
+
+// WatchRoleAdminChanged is a free log subscription operation binding the contract event 0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff.
+//
+// Solidity: event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)
+func (_MLS *MLSFilterer) WatchRoleAdminChanged(opts *bind.WatchOpts, sink chan<- *MLSRoleAdminChanged, role [][32]byte, previousAdminRole [][32]byte, newAdminRole [][32]byte) (event.Subscription, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var previousAdminRoleRule []interface{}
+	for _, previousAdminRoleItem := range previousAdminRole {
+		previousAdminRoleRule = append(previousAdminRoleRule, previousAdminRoleItem)
+	}
+	var newAdminRoleRule []interface{}
+	for _, newAdminRoleItem := range newAdminRole {
+		newAdminRoleRule = append(newAdminRoleRule, newAdminRoleItem)
+	}
+
+	logs, sub, err := _MLS.contract.WatchLogs(opts, "RoleAdminChanged", roleRule, previousAdminRoleRule, newAdminRoleRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(MLSRoleAdminChanged)
+				if err := _MLS.contract.UnpackLog(event, "RoleAdminChanged", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseRoleAdminChanged is a log parse operation binding the contract event 0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff.
+//
+// Solidity: event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)
+func (_MLS *MLSFilterer) ParseRoleAdminChanged(log types.Log) (*MLSRoleAdminChanged, error) {
+	event := new(MLSRoleAdminChanged)
+	if err := _MLS.contract.UnpackLog(event, "RoleAdminChanged", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// MLSRoleGrantedIterator is returned from FilterRoleGranted and is used to iterate over the raw logs and unpacked data for RoleGranted events raised by the MLS contract.
+type MLSRoleGrantedIterator struct {
+	Event *MLSRoleGranted // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *MLSRoleGrantedIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(MLSRoleGranted)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(MLSRoleGranted)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *MLSRoleGrantedIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *MLSRoleGrantedIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// MLSRoleGranted represents a RoleGranted event raised by the MLS contract.
+type MLSRoleGranted struct {
+	Role    [32]byte
+	Account common.Address
+	Sender  common.Address
+	Raw     types.Log // Blockchain specific contextual infos
+}
+
+// FilterRoleGranted is a free log retrieval operation binding the contract event 0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d.
+//
+// Solidity: event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)
+func (_MLS *MLSFilterer) FilterRoleGranted(opts *bind.FilterOpts, role [][32]byte, account []common.Address, sender []common.Address) (*MLSRoleGrantedIterator, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var accountRule []interface{}
+	for _, accountItem := range account {
+		accountRule = append(accountRule, accountItem)
+	}
+	var senderRule []interface{}
+	for _, senderItem := range sender {
+		senderRule = append(senderRule, senderItem)
+	}
+
+	logs, sub, err := _MLS.contract.FilterLogs(opts, "RoleGranted", roleRule, accountRule, senderRule)
+	if err != nil {
+		return nil, err
+	}
+	return &MLSRoleGrantedIterator{contract: _MLS.contract, event: "RoleGranted", logs: logs, sub: sub}, nil
+}
+
+// WatchRoleGranted is a free log subscription operation binding the contract event 0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d.
+//
+// Solidity: event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)
+func (_MLS *MLSFilterer) WatchRoleGranted(opts *bind.WatchOpts, sink chan<- *MLSRoleGranted, role [][32]byte, account []common.Address, sender []common.Address) (event.Subscription, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var accountRule []interface{}
+	for _, accountItem := range account {
+		accountRule = append(accountRule, accountItem)
+	}
+	var senderRule []interface{}
+	for _, senderItem := range sender {
+		senderRule = append(senderRule, senderItem)
+	}
+
+	logs, sub, err := _MLS.contract.WatchLogs(opts, "RoleGranted", roleRule, accountRule, senderRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(MLSRoleGranted)
+				if err := _MLS.contract.UnpackLog(event, "RoleGranted", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseRoleGranted is a log parse operation binding the contract event 0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d.
+//
+// Solidity: event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)
+func (_MLS *MLSFilterer) ParseRoleGranted(log types.Log) (*MLSRoleGranted, error) {
+	event := new(MLSRoleGranted)
+	if err := _MLS.contract.UnpackLog(event, "RoleGranted", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// MLSRoleRevokedIterator is returned from FilterRoleRevoked and is used to iterate over the raw logs and unpacked data for RoleRevoked events raised by the MLS contract.
+type MLSRoleRevokedIterator struct {
+	Event *MLSRoleRevoked // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *MLSRoleRevokedIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(MLSRoleRevoked)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(MLSRoleRevoked)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *MLSRoleRevokedIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *MLSRoleRevokedIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// MLSRoleRevoked represents a RoleRevoked event raised by the MLS contract.
+type MLSRoleRevoked struct {
+	Role    [32]byte
+	Account common.Address
+	Sender  common.Address
+	Raw     types.Log // Blockchain specific contextual infos
+}
+
+// FilterRoleRevoked is a free log retrieval operation binding the contract event 0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b.
+//
+// Solidity: event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)
+func (_MLS *MLSFilterer) FilterRoleRevoked(opts *bind.FilterOpts, role [][32]byte, account []common.Address, sender []common.Address) (*MLSRoleRevokedIterator, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var accountRule []interface{}
+	for _, accountItem := range account {
+		accountRule = append(accountRule, accountItem)
+	}
+	var senderRule []interface{}
+	for _, senderItem := range sender {
+		senderRule = append(senderRule, senderItem)
+	}
+
+	logs, sub, err := _MLS.contract.FilterLogs(opts, "RoleRevoked", roleRule, accountRule, senderRule)
+	if err != nil {
+		return nil, err
+	}
+	return &MLSRoleRevokedIterator{contract: _MLS.contract, event: "RoleRevoked", logs: logs, sub: sub}, nil
+}
+
+// WatchRoleRevoked is a free log subscription operation binding the contract event 0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b.
+//
+// Solidity: event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)
+func (_MLS *MLSFilterer) WatchRoleRevoked(opts *bind.WatchOpts, sink chan<- *MLSRoleRevoked, role [][32]byte, account []common.Address, sender []common.Address) (event.Subscription, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var accountRule []interface{}
+	for _, accountItem := range account {
+		accountRule = append(accountRule, accountItem)
+	}
+	var senderRule []interface{}
+	for _, senderItem := range sender {
+		senderRule = append(senderRule, senderItem)
+	}
+
+	logs, sub, err := _MLS.contract.WatchLogs(opts, "RoleRevoked", roleRule, accountRule, senderRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(MLSRoleRevoked)
+				if err := _MLS.contract.UnpackLog(event, "RoleRevoked", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseRoleRevoked is a log parse operation binding the contract event 0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b.
+//
+// Solidity: event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)
+func (_MLS *MLSFilterer) ParseRoleRevoked(log types.Log) (*MLSRoleRevoked, error) {
+	event := new(MLSRoleRevoked)
+	if err := _MLS.contract.UnpackLog(event, "RoleRevoked", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log

@@ -59,7 +59,6 @@ type State struct {
 	gorm.Model
 	Height int64 `gorm:"not null"`
 	// both should be stored as strings to avoid precision loss
-	PrevRebaseFactor utils.BigInt `gorm:"not null;type:string"`
 	Underlying       utils.BigInt `gorm:"not null;type:string"`
 	Epoch            int64        `gorm:"not null"`
 }
@@ -120,7 +119,7 @@ func (m *MLS) InitializeState() {
 		m.Logger.Fatal(err)
 	}
 
-	m.Logger.Info(fmt.Sprintf("Number of state objects: %d", count))
+	m.Logger.Info(fmt.Sprintf("Numberr of state objects: %d", count))
 	if count == 1 {
 		m.Logger.Info("State already initialized")
 		if err := m.CurrentTx.Commit().Error; err != nil {
@@ -133,6 +132,7 @@ func (m *MLS) InitializeState() {
 
 	h, err := m.NodeAggregator.BlockNumber(m.Ctx)
 	if err != nil {
+		m.Logger.Info("Could not get block number")
 		m.Logger.Fatal(err)
 	}
 	h = h - uint64(m.Config.EVMReorgProtection)
@@ -146,12 +146,7 @@ func (m *MLS) InitializeState() {
 		Context:     m.Ctx,
 	}
 
-	prevRebaseFactor, err := m.MLSContract.YamsScalingFactor(opts)
-	if err != nil {
-		m.Logger.Fatal(err)
-	}
-
-	underlying, err := m.MLSContract.InitSupply(opts)
+	underlying, err := m.MLSContract.TotalShares(opts)
 	if err != nil {
 		m.Logger.Fatal(err)
 	}
@@ -214,11 +209,10 @@ func (m *MLS) InitializeState() {
 		}
 	}
 
-	m.Logger.Info(fmt.Sprintf("Initializing state with epoch %s, prevRebaseFactor %s, underlying %s, height %d", epoch, prevRebaseFactor.String(), underlying.String(), height))
+	m.Logger.Info(fmt.Sprintf("Initializing state with epoch %s, underlying %s, height %d", epoch, underlying.String(), height))
 
 	state := State{
 		Height:           int64(height),
-		PrevRebaseFactor: utils.BigInt(*prevRebaseFactor),
 		Underlying:       utils.BigInt(*underlying),
 		Epoch:            epoch.Int64(),
 	}
@@ -238,9 +232,8 @@ func (m *MLS) Start() {
 	m.DB.First(&state)
 
 	underlying := big.Int(state.Underlying)
-	prevRebaseFactor := big.Int(state.PrevRebaseFactor)
 
-	m.Logger.Info(fmt.Sprintf("Starting MLS at epoch %d, prevRebaseFactor %s, underlying %s, height %d", state.Epoch, prevRebaseFactor.String(), underlying.String(), state.Height))
+	m.Logger.Info(fmt.Sprintf("Starting MLS at epoch %d, underlying %s, height %d", state.Epoch, underlying.String(), state.Height))
 
 	height, err := m.NodeAggregator.BlockNumber(m.Ctx)
 	if err != nil {
