@@ -3,6 +3,7 @@ package utils
 import (
 	"fmt"
 	"runtime"
+	"strings"
 
 	log "github.com/sirupsen/logrus"
 
@@ -85,15 +86,26 @@ func (l *Logger) Error(v ...interface{}) {
 }
 
 func (l *Logger) Fatal(v ...interface{}) {
-	// Get the caller info (file and line number)
-	_, file, line, ok := runtime.Caller(1)
-	if !ok {
-		file = "???"
-		line = 0
+	// Prepare a buffer to capture the call stack
+	callers := make([]uintptr, 3)
+	n := runtime.Callers(2, callers[:]) // skip the first two callers
+	frames := runtime.CallersFrames(callers[:n])
+
+	// Build a string to represent the call stack
+	var callStack []string
+	for {
+		frame, more := frames.Next()
+		callStack = append(callStack, fmt.Sprintf("%s:%d %s", frame.File, frame.Line, frame.Function))
+		if !more {
+			break
+		}
 	}
 
-	// Include the caller info in the log message
-	msg := fmt.Sprintf("Fatal error at %s:%d: %s", file, line, fmt.Sprint(v...))
+	// Join the call stack into a single string
+	stackTrace := strings.Join(callStack, "\n")
+
+	// Include the stack trace in the log message
+	msg := fmt.Sprintf("Fatal error: %s\nCall stack:\n%s", fmt.Sprint(v...), stackTrace)
 
 	// Send the modified message
 	l.Send(msg)
