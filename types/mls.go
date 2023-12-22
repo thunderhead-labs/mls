@@ -35,6 +35,7 @@ type MLSConfig struct {
 	EVMReorgProtection      int64    `json:"evm_reorg_protection"`      // number of blocks before head that will be used as the latest block
 	OffchainReorgProtection int64    `json:"offchain_reorg_protection"` // reorg protection for the offchain chain
 	RebaseInterval          int64    `json:"rebase_interval"`           // number of blocks between rebase events
+	RebaseIntercept         int64    `json:"rebase_intercept"`          // number of blocks to add to there is an intercept
 	DBPath                  string   `json:"db_path"`                   // path to the database
 	ChainID                 int64    `json:"chain_id"`                  // chain id of the EVM chain
 }
@@ -59,8 +60,8 @@ type State struct {
 	gorm.Model
 	Height int64 `gorm:"not null"`
 	// both should be stored as strings to avoid precision loss
-	Underlying       utils.BigInt `gorm:"not null;type:string"`
-	Epoch            int64        `gorm:"not null"`
+	Underlying utils.BigInt `gorm:"not null;type:string"`
+	Epoch      int64        `gorm:"not null"`
 }
 
 // Create a new MLS instance
@@ -212,9 +213,9 @@ func (m *MLS) InitializeState() {
 	m.Logger.Info(fmt.Sprintf("Initializing state with epoch %s, underlying %s, height %d", epoch, underlying.String(), height))
 
 	state := State{
-		Height:           int64(height),
-		Underlying:       utils.BigInt(*underlying),
-		Epoch:            epoch.Int64(),
+		Height:     int64(height),
+		Underlying: utils.BigInt(*underlying),
+		Epoch:      epoch.Int64(),
 	}
 
 	if err := m.CurrentTx.Create(&state).Error; err != nil {
@@ -244,7 +245,7 @@ func (m *MLS) Start() {
 	// bar := progressbar.NewOptions(int((s + m.Config.RebaseInterval - s % m.Config.RebaseInterval) - s),
 	// progressbar.OptionSetDescription("Waiting for next rebase..."),
 	// )
-	bar := pb.StartNew(int((s + m.Config.RebaseInterval - s%m.Config.RebaseInterval) - s))
+	bar := pb.StartNew(int((s + m.Config.RebaseInterval - (s%m.Config.RebaseInterval - m.Config.RebaseIntercept)) - s))
 	bar.SetWidth(100)
 
 	// start the minter
@@ -276,7 +277,7 @@ func (m *MLS) Start() {
 
 		// if the rebaser is behind it will only do the latest rebase
 		safeHeight := int64(height) - m.Config.EVMReorgProtection
-		if safeHeight%m.Config.RebaseInterval == 0 {
+		if (safeHeight%m.Config.RebaseInterval - m.Config.RebaseIntercept) == 0 {
 			bar.Finish()
 
 			m.CurrentTx = m.DB.Begin()
