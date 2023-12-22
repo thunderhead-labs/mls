@@ -250,7 +250,6 @@ func (m *MLS) Start() {
 
 	// start the minter
 	for {
-		m.Logger.Info("test")
 		p := height
 		// get latest chain height
 		height, err = m.NodeAggregator.BlockNumber(m.Ctx)
