@@ -245,11 +245,12 @@ func (m *MLS) Start() {
 	// bar := progressbar.NewOptions(int((s + m.Config.RebaseInterval - s % m.Config.RebaseInterval) - s),
 	// progressbar.OptionSetDescription("Waiting for next rebase..."),
 	// )
-	bar := pb.StartNew(int((s + m.Config.RebaseInterval - (s%m.Config.RebaseInterval - m.Config.RebaseIntercept)) - s))
+	bar := pb.StartNew(int((s + m.Config.RebaseInterval - ((s+m.Config.RebaseIntercept)%m.Config.RebaseInterval)) - s))
 	bar.SetWidth(100)
 
 	// start the minter
 	for {
+		m.Logger.Info("test")
 		p := height
 		// get latest chain height
 		height, err = m.NodeAggregator.BlockNumber(m.Ctx)
@@ -277,7 +278,7 @@ func (m *MLS) Start() {
 
 		// if the rebaser is behind it will only do the latest rebase
 		safeHeight := int64(height) - m.Config.EVMReorgProtection
-		if (safeHeight%m.Config.RebaseInterval - m.Config.RebaseIntercept) == 0 {
+		if ((safeHeight+m.Config.RebaseIntercept)%m.Config.RebaseInterval) == 0 {
 			bar.Finish()
 
 			m.CurrentTx = m.DB.Begin()
