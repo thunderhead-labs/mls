@@ -3,6 +3,7 @@ package utils
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 	"math/big"
 	"reflect"
@@ -15,6 +16,7 @@ import (
 
 const (
 	consensusPercentage = 0.66
+	retries             = 5
 )
 
 // ClientAggregator is a struct that aggregates multiple clients, and makes sure they are in consensus. Additionally, if one fails it can still return a response. Implements ClientInterface
@@ -28,160 +30,208 @@ func NewClientAggregator(clients []*ethclient.Client) *Client {
 }
 
 func (c *Client) aggregateError(params []interface{}, fns []interface{}) error {
-	errs := make([]error, 0)
+	var e error
+	i := 0
 
-	for _, fn := range fns {
-		f := reflect.ValueOf(fn)
-		if f.Kind() != reflect.Func {
-			return errors.New("Not a function")
-		}
+	for i < retries {
+		e = func() error {
+			errs := make([]error, 0)
 
-		in := make([]reflect.Value, len(params))
-		for k, param := range params {
-			in[k] = reflect.ValueOf(param)
-		}
+			for _, fn := range fns {
+				f := reflect.ValueOf(fn)
+				if f.Kind() != reflect.Func {
+					return errors.New("Not a function")
+				}
 
-		out := f.Call(in)
+				in := make([]reflect.Value, len(params))
+				for k, param := range params {
+					in[k] = reflect.ValueOf(param)
+				}
 
-		if len(out) != 1 {
-			return errors.New("Function does not return 1 value")
-		}
+				out := f.Call(in)
 
-		err := out[0].Interface()
-		if err == nil {
-			errs = append(errs, nil)
+				if len(out) != 1 {
+					return errors.New("Function does not return 1 value")
+				}
+
+				err := out[0].Interface()
+				if err == nil {
+					errs = append(errs, nil)
+				} else {
+					errs = append(errs, err.(error))
+				}
+			}
+
+			// Iterate through the results and errors, if > 0.66 are the same and aren't nil, return that
+			count := 0
+			for _, err := range errs {
+				if err == nil {
+					count++
+				}
+			}
+
+			if float64(count)/float64(len(errs)) > consensusPercentage {
+				return nil
+			} else {
+				log.Println(errs)
+				return errors.New("Could not reach consensus, or > 0.33 of the nodes failed")
+			}
+		}()
+
+		if e == nil {
+			return nil
 		} else {
-			errs = append(errs, err.(error))
+			i++
 		}
 	}
 
-	// Iterate through the results and errors, if > 0.66 are the same and aren't nil, return that
-	count := 0
-	for _, err := range errs {
-		if err == nil {
-			count++
-		}
-	}
-
-	if float64(count)/float64(len(errs)) > consensusPercentage {
-		return nil
-	} else {
-		log.Println(errs)
-		return errors.New("Could not reach consensus, or > 0.33 of the nodes failed")
-	}
+	return errors.New(fmt.Sprintf("Could not reach consensus, or > 0.33 of the nodes failed after %d retries", retries))
 }
 
 // Helper function that takes in a list of functions that return a single value, and returns a single value
 func (c *Client) aggregateSingle(params []interface{}, fns []interface{}) (interface{}, error) {
-	results := make([]interface{}, 0)
-	errs := make([]error, 0)
+	var res interface{}
+	var e error
+	i := 0
 
-	for _, fn := range fns {
-		f := reflect.ValueOf(fn)
-		if f.Kind() != reflect.Func {
-			return nil, errors.New("Not a function")
-		}
+	for i < retries {
+		res, e = func() (interface{}, error) {
+			results := make([]interface{}, 0)
+			errs := make([]error, 0)
 
-		in := make([]reflect.Value, len(params))
-		for k, param := range params {
-			in[k] = reflect.ValueOf(param)
-		}
+			for _, fn := range fns {
+				f := reflect.ValueOf(fn)
+				if f.Kind() != reflect.Func {
+					return nil, errors.New("Not a function")
+				}
 
-		out := f.Call(in)
+				in := make([]reflect.Value, len(params))
+				for k, param := range params {
+					in[k] = reflect.ValueOf(param)
+				}
 
-		if len(out) != 2 {
-			return nil, errors.New("Function does not return 2 values")
-		}
+				out := f.Call(in)
 
-		results = append(results, out[0].Interface())
-		err := out[1].Interface()
-		if err != nil {
-			errs = append(errs, err.(error))
-		} else {
-			errs = append(errs, nil)
-		}
-	}
+				if len(out) != 2 {
+					return nil, errors.New("Function does not return 2 values")
+				}
 
-	// Iterate through the results and errors, if > 0.66 are the same and aren't nil, return that
-	for i, res := range results {
-		if res == nil || errs[i] != nil {
-			continue
-		}
-
-		count := 0
-		for _, res2 := range results {
-			if reflect.DeepEqual(res, res2) {
-				count++
+				results = append(results, out[0].Interface())
+				err := out[1].Interface()
+				if err != nil {
+					errs = append(errs, err.(error))
+				} else {
+					errs = append(errs, nil)
+				}
 			}
-		}
 
-		if float64(count)/float64(len(results)) > consensusPercentage {
+			// Iterate through the results and errors, if > 0.66 are the same and aren't nil, return that
+			for i, res := range results {
+				if res == nil || errs[i] != nil {
+					continue
+				}
+
+				count := 0
+				for _, res2 := range results {
+					if reflect.DeepEqual(res, res2) {
+						count++
+					}
+				}
+
+				if float64(count)/float64(len(results)) > consensusPercentage {
+					return res, nil
+				}
+			}
+
+			// If we get here, we didn't have a consensus, so return the most common error
+			log.Println(results)
+			log.Println(errs)
+			return nil, errors.New("Could not reach consensus, or > 0.33 of the nodes failed")
+		}()
+
+		if e == nil {
 			return res, nil
+		} else {
+			i++
 		}
 	}
 
-	// If we get here, we didn't have a consensus, so return the most common error
-	log.Println(results)
-	log.Println(errs)
-	return nil, errors.New("Could not reach consensus, or > 0.33 of the nodes failed")
+	return nil, errors.New(fmt.Sprintf("Could not reach consensus, or > 0.33 of the nodes failed after %d retries", retries))
 }
 
 // Helper function that takes in a list of functions that return two values, and returns two values
 func (c *Client) aggregateDouble(params []interface{}, fns []interface{}) (interface{}, interface{}, error) {
-	results1 := make([]interface{}, 0)
-	results2 := make([]interface{}, 0)
-	errs := make([]error, 0)
+	var res1 interface{}
+	var res2 interface{}
+	var e error
+	i := 0
 
-	for _, fn := range fns {
-		f := reflect.ValueOf(fn)
-		if f.Kind() != reflect.Func {
-			return nil, nil, errors.New("Not a function")
-		}
+	for i < retries {
+		res1, res2, e = func() (interface{}, interface{}, error) {
+			results1 := make([]interface{}, 0)
+			results2 := make([]interface{}, 0)
+			errs := make([]error, 0)
 
-		in := make([]reflect.Value, len(params))
-		for k, param := range params {
-			in[k] = reflect.ValueOf(param)
-		}
+			for _, fn := range fns {
+				f := reflect.ValueOf(fn)
+				if f.Kind() != reflect.Func {
+					return nil, nil, errors.New("Not a function")
+				}
 
-		out := f.Call(in)
+				in := make([]reflect.Value, len(params))
+				for k, param := range params {
+					in[k] = reflect.ValueOf(param)
+				}
 
-		if len(out) != 3 {
-			return nil, nil, errors.New("Function does not return 3 values")
-		}
+				out := f.Call(in)
 
-		results1 = append(results1, out[0].Interface())
-		results2 = append(results2, out[1].Interface())
-		err := out[2].Interface()
-		if err != nil {
-			errs = append(errs, err.(error))
-		} else {
-			errs = append(errs, nil)
-		}
-	}
+				if len(out) != 3 {
+					return nil, nil, errors.New("Function does not return 3 values")
+				}
 
-	// Iterate through the results and errors, if > 0.66 are the same and aren't nil, return that
-	for _, res := range results1 {
-		if res == nil {
-			continue
-		}
-
-		count := 0
-		for i, res2 := range results1 {
-			if reflect.DeepEqual(res, res2) && reflect.DeepEqual(results2[i], results2[i]) {
-				count++
+				results1 = append(results1, out[0].Interface())
+				results2 = append(results2, out[1].Interface())
+				err := out[2].Interface()
+				if err != nil {
+					errs = append(errs, err.(error))
+				} else {
+					errs = append(errs, nil)
+				}
 			}
-		}
 
-		if float64(count)/float64(len(results1)) > consensusPercentage {
-			return res, results2[count], nil
+			// Iterate through the results and errors, if > 0.66 are the same and aren't nil, return that
+			for _, res := range results1 {
+				if res == nil {
+					continue
+				}
+
+				count := 0
+				for i, res2 := range results1 {
+					if reflect.DeepEqual(res, res2) && reflect.DeepEqual(results2[i], results2[i]) {
+						count++
+					}
+				}
+
+				if float64(count)/float64(len(results1)) > consensusPercentage {
+					return res, results2[count], nil
+				}
+			}
+
+			// If we get here, we didn't have a consensus, so return the most common error
+			log.Println(results1)
+			log.Println(results2)
+			log.Println(errs)
+			return nil, nil, errors.New("Could not reach consensus, or > 0.33 of the nodes failed")
+		}()
+
+		if e == nil {
+			return res1, res2, nil
+		} else {
+			i++
 		}
 	}
 
-	// If we get here, we didn't have a consensus, so return the most common error
-	log.Println(results1)
-	log.Println(results2)
-	log.Println(errs)
-	return nil, nil, errors.New("Could not reach consensus, or > 0.33 of the nodes failed")
+	return nil, nil, errors.New(fmt.Sprintf("Could not reach consensus, or > 0.33 of the nodes failed after %d retries", retries))
 }
 
 // Implement all the methods of ethclient.Client
